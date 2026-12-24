@@ -1,0 +1,60 @@
+import Landau.Paper
+import NewBounds.AllMass
+import NewBounds.EscapeResult
+import NewBounds.SharpGap
+
+open Lean
+open Landau Landau.Velocity
+
+
+#print Landau.Paper.Admissible
+#print Landau.Paper.Solution
+#print Landau.Paper.production
+#print Landau.Paper.scaled
+#check Landau.Paper.no_wait
+#check Landau.Paper.comparison
+#check Landau.Paper.improved_comparison
+#print Improved.bound
+#print Landau.High.Better.denominator
+#check Improved.range
+#check Landau.High.Better.rate
+#check Landau.Paper.covariance_comparison
+#print Gap.fraction
+#print Gap.charge
+#print Gap.Penalized
+#check Gap.obstruction
+#check Gap.no_endpoint
+#print JQHL.SmoothInitial
+#print JQHL.supremum
+#print scaledSupremum
+#print Round.constrained
+#check Round.initial
+#check Round.optimal
+#print Escape.margin
+#print Escape.capped
+#check Escape.exhaust
+#check Escape.two_sided
+#check Escape.finite_separation
+
+noncomputable def oldDenominator (d : ℕ) : ℝ := 128*(d:ℝ)
+
+-- Restore the old denominator everywhere in the new type. Check the
+-- resulting *whole* proposition for alpha-equality with the old one.
+run_cmd do
+  let env := (← getEnv).toKernelEnv
+  let some old := env.find? ``Landau.Paper.comparison | throwError "missing comparison"
+  let some improved := env.find? ``Landau.Paper.improved_comparison | throwError "missing improved comparison"
+  let some value := env.find? ``oldDenominator | throwError "missing reference denominator"
+  let some (.lam _ _ body _) := value.value? true | throwError "missing reference lambda"
+  let restored := improved.type.replace fun e =>
+    if e.isAppOfArity ``Improved.bound 1 then some (body.instantiate1 e.appArg!) else none
+  if restored == improved.type then throwError "denominator did not change"
+  let helper := `oldDenominator._proof_1
+  let expanded := restored.replace fun e => do
+    guard (e.isConstOf helper)
+    let ci ← env.find? helper
+    guard ci.isTheorem
+    ci.value? true
+  unless expanded == old.type do throwError "unexpected difference in theorem types"
+  logInfo m!"Expanded the numeral proof in oldDenominator: {restored != expanded}"
+  logInfo "PASS. Restoring 128*d makes the entire improved comparison type alpha-equivalent to Paper.comparison."
