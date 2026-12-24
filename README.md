@@ -1,5 +1,7 @@
 # Landau–Maxwell entropy production in Lean 4
 
+[Read the two-page research brief (English PDF)](Brief/Report-en.pdf) · [View the Lean theorems](Brief/Results.lean)
+
 This repository records an AI-assisted formalization for the spatially homogeneous Landau equation with Maxwellian molecules. The comparison for the closed entropy production has multiplier `exp (-2*m*(t-s))` for mass `m > 0` and `0 ≤ s ≤ t`. The kernel is normalized by `1/(d-1)`. This is a source snapshot for independent verification. It makes no priority claim.
 
 ## Proof entry points
@@ -11,7 +13,7 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 - [Three summary theorems and eight axiom queries](Brief/Results.lean)
 - [Explicit limit, finite witness, and comparison of theorem types](Review/Checks.lean)
 
-The argument uses the derivative formula, coordinate-plane estimates and regularization of [Jiang, Qiu, Hao and Liu, §§3–4](https://arxiv.org/abs/2611.40863). Their §8 asks about removing the waiting time in [Tabary, Theorem 1.3](https://arxiv.org/abs/2601.03107). The source uses strengthened static estimates. The manuscripts are separate.
+The argument uses the derivative formula, coordinate-plane estimates and regularization of [Jiang, Qiu, Hao and Liu, §§3–4](https://arxiv.org/abs/2611.40863). Their §8 asks about removing the waiting time in [Tabary, Theorem 1.3](https://arxiv.org/abs/2601.03107). The source uses strengthened static estimates.
 
 ## Snapshot integrity
 
