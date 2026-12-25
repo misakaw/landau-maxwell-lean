@@ -21,14 +21,14 @@ set_option maxHeartbeats 450000
 
 variable {d : ℕ} {f : ℝ → V d → ℝ} {f₀ : V d → ℝ} {m s t : ℝ}
 
-/-- Formula (3) at every pair of times, including s = t and s = 0. -/
+/-- Exponential decay at every pair of times, including s = t and s = 0. -/
 theorem no_wait (hd : 2 ≤ d) (h : Solution f f₀) (hm : 0 < m)
     (hmass : (∫ v, f₀ v) = m) (hs : 0 ≤ s) (hst : s ≤ t) :
     production (f t) ≤ ENNReal.ofReal (Real.exp (-2*m*(t-s))) * production (f s) := by
   rw [production_eq (h.slices _ (hs.trans hst)),production_eq (h.slices _ hs)]
   exact (((solution_iff hd).mp h).landau_maxwell hm hmass).1 s t hs hst
 
-/-- Formula (3a), spelling out both branches of the rational bound. -/
+/-- The comparison with denominator 128*d, spelling out both branches of the rational bound. -/
 theorem comparison (hd : 2 ≤ d) (h : Solution f f₀) (hm : 0 < m)
     (hmass : (∫ v, f₀ v) = m) (hs : 0 ≤ s) (hst : s < t) :
     let y := scaled m (f s)

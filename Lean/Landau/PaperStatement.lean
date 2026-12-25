@@ -13,7 +13,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 This file imports only Mathlib. The kernel, test equation and production
 are specified here directly, before any result about the Landau equation
-is imported. See Paper.lean for the two-way identification and the proof.
+is imported. See PaperEquivalence.lean for the two-way identification and
+Paper.lean for the proof.
 -/
 
 namespace Landau.Paper

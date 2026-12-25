@@ -9,7 +9,8 @@ public import Landau.FourierPlanarEstimate
 /-!
 # Sharp entropy production decay for the Landau–Maxwell equation
 
-Main entry points are `JQHL.InitialValue.landau_maxwell` for (3)–(3a),
+Main entry points are `JQHL.InitialValue.landau_maxwell` for the exponential
+decay and the rational comparison,
 `JQHL.sharp_exponent` for optimality at arbitrary mass, and
 `JQHL.Slice.solve` for existence and uniqueness. These statements require
 no additional spectral, regularization or entropy assumptions.
@@ -27,14 +28,14 @@ variable {d : ℕ} {μ : Measure (Space d)} {ν ξ : Curve d} {t : ℝ}
 
 open Dynamics Atom
 
-/-- Equation (13) in either orientation. -/
+/-- The planar spectral estimate in either orientation of the axes. -/
 theorem planar_spectral_estimate : PlanarSpectralEstimate :=
   both_axes FourierBridge.planar_bound_01
 
 theorem static_estimate (hd : 2 ≤ d) : StaticEstimate d :=
   all_static hd (fun _ => planar_spectral_estimate)
 
-/-- Equation (6), including both nonpositive remainder terms. -/
+/-- The static inequality, including both nonpositive remainder terms. -/
 theorem StaticHypotheses.estimate {u : Space d → ℝ} (h : StaticHypotheses u) (hd : 2 ≤ d) :
     phi u (diffusion u) (order d) + 2 * (closedD (densityOf u)).toReal ≤
       -(closedD (densityOf u)).toReal ^ 2 / (64*d) - imbalance (diffusion u) ^ 2 / 128 :=
@@ -52,7 +53,7 @@ theorem JQHL.InitialValue.sharp (h : JQHL.InitialValue f ρ)
     (hm : 0 < ∫ v, ρ v) : SharpDecay f :=
   h.decay_of_static hm (static_estimate h.dim)
 
-/-- Equations (3) and (3a), the immediate finiteness and the equality case.
+/-- Exponential decay, the rational comparison, the immediate finiteness and the equality case.
 Here m is the mass of the initial datum. The dimension requirement is a
 field of the weak solution. See `comparison` for the infinite branch. -/
 theorem JQHL.InitialValue.landau_maxwell (h : JQHL.InitialValue f ρ)
@@ -76,7 +77,7 @@ theorem JQHL.Slice.solve (h : JQHL.Slice ρ) (hd : 2 ≤ d) (hm : 0 < ∫ v, ρ 
       ∀ g, JQHL.InitialValue g ρ → ∀ t, 0 ≤ t → f t =ᵐ[volume] g t :=
   h.solution_of_static hd hm (static_estimate hd)
 
-/-- Section 11 for general normalized initial measures, without a choice
+/-- Estimates for general normalized initial measures, without a choice
 of principal axes in the hypotheses. -/
 structure MeasureEstimates (ν : Curve d) : Prop where
   normalized : Normalized (ν 0)
@@ -110,7 +111,7 @@ theorem Normalized.solve (h₀ : Normalized μ) (hd : 2 ≤ d) :
   obtain ⟨ν,h,he,hu⟩ := h₀.wellPosed hd
   exact ⟨ν,h,he,hu,h.measure_estimates (he.symm ▸ h₀)⟩
 
-/-- Section 12 and (25), including the full constant term in entropy. -/
+/-- Short-time limits for finitely many atoms, including the full constant term in entropy. -/
 theorem Atom.Cloud.short_time {ι : Type*} [Fintype ι] {A : Cloud ι d}
     (hs : Normalized A.start) (hd : 2 ≤ d) :
     ∃ ν : Curve d, Weak ν ∧ ν 0 = A.start ∧
@@ -120,7 +121,7 @@ theorem Atom.Cloud.short_time {ι : Type*} [Fintype ι] {A : Cloud ι d}
       AtomicLimits ν A :=
   Atom.Cloud.solution hs hd (static_estimate hd)
 
-/-- Both fixed-time bounds and the collinear lower limit in (28). -/
+/-- Both fixed-time bounds and the short-time lower limit from collinear data. -/
 theorem supremum_bounds (hd : 2 ≤ d) : SupremumBounds d :=
   supremum_bounds_of_static hd (static_estimate hd)
 

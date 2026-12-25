@@ -21,8 +21,8 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `aaed363eb2119d27c3c345b8954cf78bcba5feea6b7fe278eed82b6920db0553` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `98d941cd5110f975e32b2d5ea6e179aa38edde038a74e292319c90afe38803e0` |
+| SHA256SUMS itself | `5efa8c6a868e2029255b853d20392916e1e057369a806bf69fa735d33bbff9fa` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `cf76d93191ff26e33e8f6e0e48ffd86fb1f210cae1347f27d45ba50211914515` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -37,7 +37,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the two small entry points. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the two small entry points. It then runs the semantic audit and replays the base library, all 110 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -70,8 +70,16 @@ with TemporaryDirectory() as tmp:
             subprocess.run(["lean", "--error=warning", "--root=" + str(root),
                             "-o", str(obj), str(files[name])], env=env, check=True)
             done.add(name)
+    # The audit reads source paths relative to the repository root.
     subprocess.run(["lean", "--error=warning", str(root / "SemanticAudit/Audit.lean")],
+                   env=env, cwd=root, check=True)
+    # leanchecker --fresh accepts a single module, so import everything into one.
+    replay = out / "Replay.lean"
+    replay.write_text("".join(f"import {name}\n" for name in ["Landau", *sorted(files)]),
+                      encoding="utf-8")
+    subprocess.run(["lean", "--root=" + str(out), "-o", str(out / "Replay.olean"), str(replay)],
                    env=env, check=True)
+    subprocess.run(["leanchecker", "--fresh", "-v", "Replay"], env=env, check=True)
 PY
 ```
 
