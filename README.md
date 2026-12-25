@@ -159,6 +159,12 @@ The four additional modules passed strict compilation and kernel replay. The axi
 
 [Line bridge theorem](Sharp/BridgeConvolution.lean) combines these steps. For a two-parameter convolution family with the stated measurability, positivity, normalization, boundedness and moment hypotheses, its Gaussian-weighted entropy is nondecreasing along every nonnegative ray. This proves the entropy comparison after the convolution representation is available. It does not construct a Brownian bridge, identify its conditional law or establish the positive-time estimate. The four additional modules passed compilation and kernel replay. All 517 public theorem and lemma queries across 187 Sharp modules returned only the three standard axioms.
 
+### Fourier criterion for the limiting entropy sign
+
+[FourierSplit](Sharp/FourierSplit.lean) uses uniqueness of characteristic functions to recover independent convolution increments when probability laws exist for both characteristic exponents. [FourierBridge](Sharp/FourierBridge.lean) proves the ray comparison and the sign of any existing derivative from this factorization, a bounded positive smoothing density of unit mass, second moment bounds and joint measurability. The factorization and existence of the particular noise laws for the Brownian bridge in the application remain to be verified.
+
+All four modules passed strict compilation and kernel replay. The audit now covers 523 public theorem and lemma statements in 191 Sharp modules. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -177,12 +183,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 646 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 650 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `350d5b4094b95981817d589fa7c430dc4d534a2bb3e724e91151da7051f10bfb` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `fb695947fa5f2485af30723e5b34afe5b02b5e285d8948b5d069347bc8a5a568` |
+| SHA256SUMS itself | `6b994174c73ff4c1ffef18f6b36b6f1d98570af8a9fc8ae3524261c411bc5faf` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `31088f890f1ddc5219d2f77e4fd5cb2829d1b45b2b09938eef3369391883f3c2` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -197,7 +203,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 305 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 309 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -212,7 +218,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 305
+assert len(files) == 309
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
