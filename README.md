@@ -52,6 +52,12 @@ Here the `T_i` are the initial covariance eigenvalues in principal coordinates. 
 
 [Duality](Sharp/Duality.lean) characterizes the closed Fisher bound by inequalities against bounded continuous tests, using the orthogonal projection in [TestProjection](Sharp/TestProjection.lean). [PullTest](Sharp/PullTest.lean) transports each test back to the initial law at fixed covariance. [AffineChannels](Sharp/AffineChannels.lean) supplies all the score identities for nonsingular affine Gaussians. [RateFromTrace](Sharp/RateFromTrace.lean) gives identities for the change of clock. All 70 Sharp modules in this stage passed kernel replay. A proof of the remaining inequality is still needed.
 
+### Centered source and logarithmic time cutoff
+
+[Centered](Sharp/Centered.lean) and [CenteredRate](Sharp/CenteredRate.lean) subtract the equilibrium contribution before estimating the signed source. [LogSlice](Sharp/LogSlice.lean) and [LogPass](Sharp/LogPass.lean) prove propagation for the weak solution from `log(16 d)/2` onward. The equivalence `gap_iff` retains the smaller of the two certified cutoff times. This gives a continuation result, with no assumption of finite initial Fisher information.
+
+[SourceSlice](Sharp/SourceSlice.lean) gives a second form of the signed source on regularized slices. [CoordinateRate](Sharp/CoordinateRate.lean) derives a local evolution identity and a differentiation criterion with explicit domination hypotheses. [ScaledDual](Sharp/ScaledDual.lean) proves that one continuous test of the initial law detects any strict violation at fixed covariance. The nine added modules passed kernel replay.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -70,12 +76,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 529 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 538 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `e295687d6e7772b82d986ee13aae8a47bd6971da6066303f07dad8409c10f983` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `179c961a8fb15e57db39df10b09cffd4f573f853cc575104dd2fe6ec2bc3684d` |
+| SHA256SUMS itself | `1f3ea04c9215d45b7290b73ed4e482b743a39b6d1fc3d9f59b8d117c433a00a5` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `7471585fe2f034732eb0a0493df18fb91931d9f88f70f5a280fbed1851b2eb3b` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -90,7 +96,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 188 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 197 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -105,7 +111,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 188
+assert len(files) == 197
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
