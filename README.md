@@ -133,6 +133,24 @@ For a normalized measure flow in principal coordinates and any positive time, [r
 
 The eight new modules passed strict compilation and kernel replay. At this stage, all 458 public theorem and lemma queries across the 158 Sharp modules reported only `propext`, `Classical.choice` and `Quot.sound`.
 
+### How much is lost by the common clock?
+
+[band_obstruction](Sharp/BandObstruction.lean) checks a limitation of the scalar upper bound used in [band_cost](Sharp/BandCost.lean). When `0 < s = 1 - exp(-2t) ≤ 1/20` and `0 ≤ δ ≤ d s/(d-1)`, even the best admissible choice of the scalar denominator in that formula gives an upper estimate strictly above `1+1/d`. This is a statement about the estimate alone. It gives no lower bound on the actual differential cost.
+
+[TiltClock](Sharp/TiltClock.lean) keeps the mean of the directional informations in the comparison. [RidgeStep](Sharp/RidgeStep.lean) supplies the exact rational inequalities used with this comparison. The ten modules in this step passed strict compilation and kernel replay.
+
+### An all-time cap when no direction carries more than half the energy
+
+[half_cap](Sharp/HalfCap.lean) proves for every normalized measure flow in principal coordinates in dimension at least two, with no restriction on positive time, that
+
+```text
+max_i T_i(0) ≤ d/2    implies    (exp(2t) - 1) D(t) ≤ d + 1.
+```
+
+[TraceAxis](Sharp/TraceAxis.lean) and [TiltPhysical](Sharp/TiltPhysical.lean) control the coupling between the directional quantities using the trace estimate on the actual regularized flow. [dominant_iff](Sharp/Dominant.lean) reduces the original equality to tests on full-rank atomic inputs with a unique direction carrying more than half of the initial energy. Its diffusivity δ must satisfy both `0 < δ < width d` and `δ < d (1 - exp(-2t))/(d-1)`. No uniform positive lower bound on δ is assumed. These remaining tests have not been proved.
+
+The four additional modules passed strict compilation and kernel replay. The axiom audit of 483 public theorems and lemmas across 172 Sharp modules reported only `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -151,12 +169,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 617 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 631 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `8febe12368c6b49753ebc8b7ebc757d35b8e3d8ebf66b911823a97e74de04d70` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `b16b6207293282f8e882cea51255e57d600439ee8ae2bba5ae502c7de36cd644` |
+| SHA256SUMS itself | `f21d9fc46aba69601424e6b23363b4abffff031a5cb59619aeb714fea96c8ef1` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `e3843bbad80938484e3e7797a4744331dcb659c3baed4d1a8b280afded2fb5fd` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -171,7 +189,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 276 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 290 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -186,7 +204,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 276
+assert len(files) == 290
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
