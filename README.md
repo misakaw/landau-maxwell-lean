@@ -12,17 +12,27 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 - [Improved denominator](NewBounds/Main.lean) and [finite nonradial witness](NewBounds/EscapeResult.lean)
 - [Three summary theorems and eight axiom queries](Brief/Results.lean)
 - [Explicit limit, finite witness, and comparison of theorem types](Review/Checks.lean)
+- [Two-beam lower bound and physical comparison](Beams/Results.lean)
+- [Conditional variances and explicit Taylor remainders](Beams/Moments.lean)
+
+## Two-beam lower bound
+
+In namespace `Landau.Velocity.Twin`, `bestConstant d` is the supremum over `t > 0` of `(exp (2*t) - 1) * S_d(t)`. Here `S_d` takes all smooth, strictly positive initial densities of mass one, mean zero and second moment `d`. For every `d ≥ 2`, `proposition_eight` proves `d + 1 ≤ bestConstant d ≤ Improved.bound d`. The theorem `paper_necessary` proves the same necessary lower bound on any candidate denominator in the full mass-dependent comparison, including infinite starting production.
+
+For each `0 < h < 1`, `beam_family` supplies a solution starting from two equally weighted Gaussians with covariance `h² I` and centers `±√(d(1-h²)) eᵢ`. Integrated production from `h` to `1` is at least `(d+1)/2 * log(1/h) - K` with `K` independent of `h`. The proof uses [Gaussian smoothing](Beams/Smooth.lean), [rescaled second moments](Beams/Scale.lean), [entropy estimates at both endpoints](Beams/Entropy.lean) and [the logarithmic integral bound](Beams/Integral.lean). It does not use the earlier pointwise short-time lower bound. The variance formulas and their remainders are checked separately. The optimal value of the all-time constant remains undetermined.
+
+[Statement audit](Beams/Statement.lean) defines the two suprema directly using `Landau.Paper.Solution` and `Landau.Paper.production` in the extended nonnegative reals. In namespace `Landau.Paper.TwoBeamAudit`, `same_class` and `same_production` identify the admissible data and the fixed-time supremum. The theorems `same_constant` and `extended_bounds` identify the all-time constant and prove both bounds and finiteness.
 
 The argument uses the derivative formula, coordinate-plane estimates and regularization of [Jiang, Qiu, Hao and Liu, §§3–4](https://arxiv.org/abs/2611.40863). Their §8 asks about removing the waiting time in [Tabary, Theorem 1.3](https://arxiv.org/abs/2601.03107). The source uses strengthened static estimates.
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 451 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 458 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `5efa8c6a868e2029255b853d20392916e1e057369a806bf69fa735d33bbff9fa` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `cf76d93191ff26e33e8f6e0e48ffd86fb1f210cae1347f27d45ba50211914515` |
+| SHA256SUMS itself | `e4298162d8db5a065ce271e0439f9032fa64e2ec00ab3efbd618ec3a633d94d4` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `a7f0dcc290b4bf79c69630aa8013d41c0e24362f72d7bafa2519f7eebc21cf07` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -37,7 +47,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the two small entry points. It then runs the semantic audit and replays the base library, all 110 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 117 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -47,12 +57,12 @@ import os, re, subprocess
 
 root = Path.cwd().parent
 files = {}
-for group in ("SemanticAudit", "NewBounds", "Brief", "Review"):
+for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams"):
     for path in (root / group).rglob("*.lean"):
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 110
+assert len(files) == 117
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
@@ -83,4 +93,4 @@ with TemporaryDirectory() as tmp:
 PY
 ```
 
-The original checks used the pinned Lean toolchain on Windows. The base library, semantic audit, NewBounds aggregate and Brief.Results were replayed together using `leanchecker --fresh`. The separate Review.Checks file was subsequently compiled with warnings treated as errors. The source snapshot does not include build caches or third-party sources.
+The original checks used the pinned Lean toolchain on Windows. The base library, semantic audit, NewBounds aggregate and Brief.Results were replayed together using `leanchecker --fresh`. The separate Review.Checks file was subsequently compiled with warnings treated as errors. The seven Beams modules were compiled with warnings treated as errors. All 20 axiom queries in `Beams.Results` and `Beams.Statement` report only `propext`, `Classical.choice` and `Quot.sound`. Running `leanchecker --fresh -v Beams.Results` replayed the new entry point and its imports from a fresh environment. The separate check `leanchecker -v Beams.Statement` replayed the physical statement over these imports. The source snapshot does not include build caches or third-party sources.
