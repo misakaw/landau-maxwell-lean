@@ -10,10 +10,17 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 - [No waiting time, optimal multiplier, and well-posedness](Lean/Landau/Paper.lean)
 - [Comparison with the normalized question](SemanticAudit/Verified.lean)
 - [Improved denominator](NewBounds/Main.lean) and [finite nonradial witness](NewBounds/EscapeResult.lean)
+- [Radial supremum for smooth initial data](NewBounds/Profile.lean) and [extension to admissible radial data](NewBounds/RoughRadial.lean)
 - [Three summary theorems and eight axiom queries](Brief/Results.lean)
 - [Explicit limit, finite witness, and comparison of theorem types](Review/Checks.lean)
 - [Two-beam lower bound and physical comparison](Beams/Results.lean)
 - [Conditional variances and explicit Taylor remainders](Beams/Moments.lean)
+
+## Radial supremum with an initial cap
+
+For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
+
+The theorem `rough_optimal` gives the value `u E / (1 + (1 - u) E / d)` for finite `E`, where `u = exp (-2*t)`. For infinite `E` the value is `d u / (1 - u)`. The theorem `rough_eq_smooth` identifies this supremum with the one over smooth, strictly positive initial data. The upper bound `rough_upper` applies to the full class, and `zero_attained` gives a standard Gaussian witness at cap zero.
 
 ## Two-beam lower bound
 
@@ -27,12 +34,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 458 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 459 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `e4298162d8db5a065ce271e0439f9032fa64e2ec00ab3efbd618ec3a633d94d4` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `a7f0dcc290b4bf79c69630aa8013d41c0e24362f72d7bafa2519f7eebc21cf07` |
+| SHA256SUMS itself | `00956545e40ab69508a3ba6517696ac8d7f35f8b597e8e6ad327dc8140b973ea` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `6fdf4f0c908b9f17bd38808a8c12a7c20ab3fc59ab32e8368c436fbfc0942af1` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -47,7 +54,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 117 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 118 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -62,7 +69,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams"):
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 117
+assert len(files) == 118
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
@@ -93,4 +100,4 @@ with TemporaryDirectory() as tmp:
 PY
 ```
 
-The original checks used the pinned Lean toolchain on Windows. The base library, semantic audit, NewBounds aggregate and Brief.Results were replayed together using `leanchecker --fresh`. The separate Review.Checks file was subsequently compiled with warnings treated as errors. The seven Beams modules were compiled with warnings treated as errors. All 20 axiom queries in `Beams.Results` and `Beams.Statement` report only `propext`, `Classical.choice` and `Quot.sound`. Running `leanchecker --fresh -v Beams.Results` replayed the new entry point and its imports from a fresh environment. The separate check `leanchecker -v Beams.Statement` replayed the physical statement over these imports. The source snapshot does not include build caches or third-party sources.
+The original checks used the pinned Lean toolchain on Windows. The base library, semantic audit, NewBounds aggregate and Brief.Results were replayed together using `leanchecker --fresh`. The separate Review.Checks file was subsequently compiled with warnings treated as errors. The seven Beams modules were compiled with warnings treated as errors. All 20 axiom queries in `Beams.Results` and `Beams.Statement` report only `propext`, `Classical.choice` and `Quot.sound`. Running `leanchecker --fresh -v Beams.Results` replayed the new entry point and its imports from a fresh environment. The separate check `leanchecker -v Beams.Statement` replayed the physical statement over these imports. The new module `NewBounds.RoughRadial` compiled with warnings treated as errors and passed `leanchecker -v NewBounds.RoughRadial` over the previously replayed imports. Its four axiom queries report only the same three axioms. The source snapshot does not include build caches or third-party sources.
