@@ -171,9 +171,27 @@ All four modules passed strict compilation and kernel replay. At that stage the 
 
 [SpectralBridge](Sharp/SpectralBridge.lean) proves that the Gaussian average of the one-dimensional entropy is finite and nondecreasing in the Euclidean radius of the starting point. The theorem `spectral_bridge` constructs the laws with the specified characteristic functions for every transverse dimension and every positive smoothing variance. It also proves the sign of each existing ray derivative. The theorem `endpoint_radial` transfers the comparison to any family with those characteristic functions for almost every endpoint at each starting point. It permits the exceptional set to depend on the starting point.
 
-Identifying this product with the conditional law of the actual Brownian bridge and controlling the positive-time Landau flow remain open steps in the formalization. These results do not establish the global sharp upper bound `Twin.bestConstant d ≤ d + 1`.
-
 The 17 new modules passed strict compilation and kernel replay. All 54 new public theorem and lemma queries returned only `propext`, `Classical.choice` and `Quot.sound`.
+
+### Brownian conditional law and joint entropy
+
+Let W have q independent standard real Brownian coordinates, and let N be an independent standard normal. With the endpoint listed first, the variables in [PathSpectrum](Sharp/PathSpectrum.lean) and [PathDensity](Sharp/PathDensity.lean) are
+
+```text
+(√2 W(1), N √(c + ∫₀¹ |z + √2 W(t)|² dt)).
+```
+
+[BrownianEnergy](Sharp/BrownianEnergy.lean) derives the almost sure energy expansion from the covariance of the pinned process, finite orthogonal projections, and matching expected energies. The coefficients have independent standard Gaussian finite-dimensional laws. [RawConditional](Sharp/RawConditional.lean) identifies the regular conditional distribution given the endpoint by proving independence of the pinned path statistics and the endpoint. The result uses mathlib's `IsBrownianReal` and `condDistrib`. The independent normal is realized on a product space.
+
+[BrownianSpectrum](Sharp/BrownianSpectrum.lean) establishes the sine product for Lebesgue-almost every endpoint for each z. The spectral identity allows c = 0. For c > 0, [BrownianPsi](Sharp/BrownianPsi.lean) proves the joint entropy decomposition and `brownianPsi_radial`, monotonicity in the radius of z. [JointEntropy](Sharp/JointEntropy.lean) checks absolute integrability before applying Fubini.
+
+### Positive time
+
+[PreciseCap2](Sharp/PreciseCap2.lean) and [PreciseCap3](Sharp/PreciseCap3.lean) prove the bound for normalized weak solutions when `s = 1 - exp(-2t)` satisfies `s ≥ 113/200` in dimension two or `s ≥ 108/125` in dimension three. [RefinedWindow](Sharp/RefinedWindow.lean) proves an equivalence between the original sharp equality and the tests left after these exclusions.
+
+The separate axial comparison uses [verified rational inequalities](Sharp/AxialRows.lean) and [a two-component differential comparison](Sharp/CooperativeBound.lean) with continuity at zero. For `x = 1 - exp(-t)`, [PositiveAxial](Sharp/PositiveAxial.lean) covers `0 < x ≤ 9/50` in dimension two and `0 < x ≤ 13/50` in dimension three, conditional on `ResidualFlow` and [ScoreData](Sharp/AxialScores.lean). [AxialCap](Sharp/AxialCap.lean) also requires domination of the physical dissipation by the information quantity in those identities. Deriving these hypotheses for the required flows and controlling all remaining positive times and dimensions are open steps in the formalization. The equality `Twin.bestConstant d = d + 1` remains unproved in this repository.
+
+The 63 modules in this update passed strict compilation and kernel replay over the pinned imports. The 157 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Radial supremum with an initial cap
 
@@ -193,12 +211,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 667 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 730 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `52ffc1b7ba5ab95de266d2371bebb273b2f691758c7ae15779c6b77f324ba89e` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `76e4699dc8cfe4c5e46f1c97f1c5363535db10f43e5a2cbac9a5423fb7333103` |
+| SHA256SUMS itself | `e586b1eda61d0dca32b452ecdd900d4f8a0f50f00dbf65f4c6f3a649a65bcd5c` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `3bab5555c39fbcf6686fd5a15ef8899b058e155cc5e539e6fc65d74c3d355a90` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -213,7 +231,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 326 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 389 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -228,7 +246,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 326
+assert len(files) == 389
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
