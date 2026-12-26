@@ -249,6 +249,24 @@ The 29 additional modules passed strict compilation and kernel replay over the p
 
 Ruling out this sequence remains open. The 3 additional modules passed strict compilation and kernel replay over the pinned imports. Across the four updates, 121 modules were checked and the 263 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
 
+### Entropy change under couplings of the actual laws
+
+[EntropyCoupling](Sharp/EntropyCoupling.lean) proves a finite-step inequality for any coupling of the two Gaussian-regularized marginals. [SmoothedSlope](Sharp/SmoothedSlope.lean) identifies the entropy difference quotient at **every** positive time. [TravelIdentity](Sharp/TravelIdentity.lean) then gives the exact velocity formula for a two-sided mean-square tangent.
+
+[TangentIdentity](Sharp/TangentIdentity.lean) removes the regularization. For a moment flow at t > 0 let Y have the law at t and let Y + h W(h) have the law at t + h for all sufficiently small nonzero h. If W(h) tends in mean square to V, optimal weak scores U exist on that probability space and
+
+```text
+dissipationAt ν t = Σᵢ E[Uᵢ Vᵢ].
+```
+
+The coordinate score convention in this formula is minus the logarithmic derivative. [SpreadLimit](Sharp/SpreadLimit.lean) and [VelocityError](Sharp/VelocityError.lean) control the error in each coordinate using the gap in the full weighted score cost. Existence of the tangent is a hypothesis of this identity.
+
+[RawSecant](Sharp/RawSecant.lean) and [Displacement](Sharp/Displacement.lean) also give one-sided bounds without a tangent. Fix the initial observation Y at time t and a bound on the mean square of the forward velocity. For all sufficiently small h > 0, the displacement cost exceeds any fixed number strictly below the dissipation, uniformly in the transports on that space with the stated speed bound. [ResidualSteps](Sharp/ResidualSteps.lean) uses the known covariance evolution to give a sufficient test based only on second moments of the positions and displacements. [Predictor](Sharp/Predictor.lean) allows nonlinear corrections given by finite Gaussian kernel sums, including the zero correction.
+
+[TransportTests](Sharp/TransportTests.lean) and [PredictorSteps](Sharp/PredictorSteps.lean) give **sufficient** conditions for the original sharp constant. The outstanding step is to produce couplings within the required cost on the remaining near-rank-one window or to exclude the critical trajectories by another argument. These tests have not been shown necessary. No such existence assertion has been added to the definition of the original constant.
+
+These 29 additional modules passed strict compilation and kernel replay over the pinned imports. Across the five updates, 150 new modules were checked and the 307 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -267,12 +285,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 788 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 817 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `6bc1ef6bbae7fadebd2929e4862e36d6468395aad6fa5dfb14c53fecc976c49d` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `ddaf89e4473e8a78068a3973b4636fdf10fdc686a8f6bb59522c05ea5e411b07` |
+| SHA256SUMS itself | `0d6f9d05432c75d7b0adf7d4074891342504dc9023bb1196931681207f751971` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `8082eae632cd78ad3e62f112b6394cbea483b687d5ecec45970b2819005e4cbc` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -287,7 +305,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 447 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 476 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -302,7 +320,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 447
+assert len(files) == 476
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
