@@ -161,9 +161,19 @@ The four additional modules passed strict compilation and kernel replay. The axi
 
 ### Fourier criterion for the limiting entropy sign
 
-[FourierSplit](Sharp/FourierSplit.lean) uses uniqueness of characteristic functions to recover independent convolution increments when probability laws exist for both characteristic exponents. [FourierBridge](Sharp/FourierBridge.lean) proves the ray comparison and the sign of any existing derivative from this factorization, a bounded positive smoothing density of unit mass, second moment bounds and joint measurability. The factorization and existence of the particular noise laws for the Brownian bridge in the application remain to be verified.
+[FourierSplit](Sharp/FourierSplit.lean) uses uniqueness of characteristic functions to recover independent convolution increments when probability laws exist for both characteristic exponents. [FourierBridge](Sharp/FourierBridge.lean) proves the ray comparison and the sign of any existing derivative from this factorization, a bounded positive smoothing density of unit mass, second moment bounds and joint measurability. The construction below discharges these hypotheses for the specified infinite product.
 
-All four modules passed strict compilation and kernel replay. The audit now covers 523 public theorem and lemma statements in 191 Sharp modules. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+All four modules passed strict compilation and kernel replay. At that stage the audit covered 523 public theorem and lemma statements in 191 Sharp modules. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+### Entropy of the infinite product model
+
+[SineProduct](Sharp/SineProduct.lean) defines the factors for the sine modes `j = n + 1` with scales `2/(j²π²)` and proves convergence of their product. [SpectralSign](Sharp/SpectralSign.lean) constructs the probability laws and proves uniqueness after smoothing by a Gaussian of any positive variance. The proof uses independent Gaussian products for the central factors and compound Poisson sums of symmetric Laplace jumps for the odd and even factors. It derives second moment bounds and joint measurability.
+
+[SpectralBridge](Sharp/SpectralBridge.lean) proves that the Gaussian average of the one-dimensional entropy is finite and nondecreasing in the Euclidean radius of the starting point. The theorem `spectral_bridge` constructs the laws with the specified characteristic functions for every transverse dimension and every positive smoothing variance. It also proves the sign of each existing ray derivative. The theorem `endpoint_radial` transfers the comparison to any family with those characteristic functions for almost every endpoint at each starting point. It permits the exceptional set to depend on the starting point.
+
+Identifying this product with the conditional law of the actual Brownian bridge and controlling the positive-time Landau flow remain open steps in the formalization. These results do not establish the global sharp upper bound `Twin.bestConstant d ≤ d + 1`.
+
+The 17 new modules passed strict compilation and kernel replay. All 54 new public theorem and lemma queries returned only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Radial supremum with an initial cap
 
@@ -183,12 +193,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 650 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 667 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `6b994174c73ff4c1ffef18f6b36b6f1d98570af8a9fc8ae3524261c411bc5faf` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `31088f890f1ddc5219d2f77e4fd5cb2829d1b45b2b09938eef3369391883f3c2` |
+| SHA256SUMS itself | `52ffc1b7ba5ab95de266d2371bebb273b2f691758c7ae15779c6b77f324ba89e` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `76e4699dc8cfe4c5e46f1c97f1c5363535db10f43e5a2cbac9a5423fb7333103` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -203,7 +213,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 309 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 326 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -218,7 +228,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 309
+assert len(files) == 326
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
