@@ -24,7 +24,7 @@ The equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` for all `d �
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
 - [Localization and the stochastic formulation](Sharp/Reduction.lean) proves that any strict violation in principal coordinates persists for bounded initial support at the same time and covariance. The proof uses [moment-preserving weights](Sharp/Reweight.lean) and [lower semicontinuity](Sharp/Transfer.lean).
 - [Minimum score cost](Sharp/Minimum.lean) gives an attained variational formula for the closed Fisher information. The exact remaining assertion is [BoundedScores](Sharp/Budget.lean). The theorem `Landau.Sharp.physical_reduction` establishes an equivalence with this assertion.
-- [Projection](Sharp/Criterion.lean) and [late-time continuation](Sharp/Continuation.lean) are conditional estimates. Their hypotheses still require proof for the actual flow.
+- [Projection](Sharp/Criterion.lean) and [the original late-time comparison](Sharp/Continuation.lean) have auxiliary hypotheses. [Cutoff](Sharp/Cutoff.lean) proves late-time continuation directly on normalized weak solutions by another argument.
 
 The 37 initial Sharp modules were compiled with warnings treated as errors and replayed with `leanchecker -v Sharp` over the project imports. A combined import and separate axiom queries for all 117 exported theorems and lemmas reported only `propext`, `Classical.choice` and `Quot.sound`. The numerical comparisons from the research work are outside this formal proof.
 
@@ -193,6 +193,22 @@ The separate axial comparison uses [verified rational inequalities](Sharp/AxialR
 
 The 63 modules in this update passed strict compilation and kernel replay over the pinned imports. The 157 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
 
+### A uniform cutoff for the remaining time interval
+
+[Cutoff](Sharp/Cutoff.lean) proves `cutoff_continue` for every normalized weak solution in dimensions d ≥ 2. Once the scaled dissipation is at most d + 1 at any time with s ≥ 13/16, it remains at most d + 1 at all later times. This implication does not give the starting bound at s = 13/16. The proof no longer needs a trajectory approximation or an assumed directional Fisher bound.
+
+[FullTrace](Sharp/FullTrace.lean) controls the trace of the Fisher information without any positive lower bound on initial diffusivity. The proof uses [directional comparison](Sharp/CovAxes.lean), [the variance of the regularized temperatures](Sharp/VarianceCold.lean) and [a cost bound](Sharp/CovCost.lean) valid separately for every regularization. [SliceContinue](Sharp/SliceContinue.lean) passes the positive-excursion estimate to the actual curve.
+
+[MovingWidth](Sharp/MovingWidth.lean) proves the bound at an early time for a standard moment flow if every initial directional diffusivity is at least
+
+```text
+(9/10 - m/20) (1+m) s / (1 - (1-m)s),    m = 1/(d-1).
+```
+
+This threshold is 17s/10 in the plane. [NarrowWindow](Sharp/NarrowWindow.lean) takes the minimum with the preceding bounds. In [Cutoff](Sharp/Cutoff.lean), `bounded_short_iff` and `cutoff_iff` each give a two-way reduction of the original sharp equality. The latter leaves the tests on the narrow window with s ≤ 13/16. They include arbitrarily small positive initial diffusivities. These remaining tests are open in Lean.
+
+The 26 additional modules passed strict compilation and kernel replay over the pinned imports. Across the two updates, 89 modules were checked and the 199 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -211,12 +227,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 730 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 756 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `e586b1eda61d0dca32b452ecdd900d4f8a0f50f00dbf65f4c6f3a649a65bcd5c` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `3bab5555c39fbcf6686fd5a15ef8899b058e155cc5e539e6fc65d74c3d355a90` |
+| SHA256SUMS itself | `547660457314ec832d558b390b8c533cb716b8910d1a3365ea5b59b1ad595d04` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `e82626713215a369155f1c0392a2f1345f3060bf6692a96ff0881bd45720db17` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -231,7 +247,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 389 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 415 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -246,7 +262,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 389
+assert len(files) == 415
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
