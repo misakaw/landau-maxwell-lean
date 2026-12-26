@@ -209,6 +209,38 @@ This threshold is 17s/10 in the plane. [NarrowWindow](Sharp/NarrowWindow.lean) t
 
 The 26 additional modules passed strict compilation and kernel replay over the pinned imports. Across the two updates, 89 modules were checked and the 199 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
 
+### Quantitative entropy growth of the Brownian mixture
+
+[BrownianGain](Sharp/BrownianGain.lean) proves a finite-increment estimate for the joint entropy defined in [BrownianPsi](Sharp/BrownianPsi.lean). For c > 0, h ≥ 0 and |w| ≥ |z|,
+
+```text
+2 (Ψ(c+h,w) - Ψ(c,z)) ≥ log(c+q+|z|²+h) - log(c+q+|z|²).
+```
+
+The proof applies [relative entropy contraction](Sharp/RelativeShift.lean) and uses the [exact average of the variance bound](Sharp/GainVariance.lean). [RankRay](Sharp/RankRay.lean) and [RaySlope](Sharp/RaySlope.lean) give a finite-increment and a lower right slope inequality when the transverse displacement scales by x and the extra variance by x². With u = qλ/n the lower slope at x = 1 is u/(3q+u+|b|²/k). These inequalities do not require differentiability. They apply to the limiting Brownian expression. A passage from the kinetic solution at positive times to this expression with controlled errors would require further estimates.
+
+### Fixed-time upper bounds
+
+[ExtremeCost](Sharp/ExtremeCost.lean) uses the chord between the two extreme initial temperatures to estimate the signed source. [CubicCost](Sharp/CubicCost.lean) integrates the resulting inequality. The following bounds hold for every normalized weak solution with no initial temperature cutoff, and also for the original fixed-time supremum.
+
+| Dimension | Sufficient condition on s = 1 − exp(−2t) | Upper bound | Lean file |
+| --- | --- | --- | --- |
+| 2 | s ≥ 271/500 | 3 | [ExtremeCap2](Sharp/ExtremeCap2.lean) |
+| 3 | s ≥ 821/1000 | 4 | [ExtremeCap3](Sharp/ExtremeCap3.lean) |
+| 4 | s ≥ 493/500 | 5 | [ExtremeCap4](Sharp/ExtremeCap4.lean) |
+
+### Exact limitation of the signed-source comparison
+
+[SliceComparison](Sharp/SliceComparison.lean) determines the smallest uniform overhead M in this particular scalar test, even if the comparison profile p varies in time. With q = d − 1, the test is feasible exactly when
+
+```text
+M ≥ (d/2) (√(1 + (4/d) (3 + 1/(2q))) - 1) > 1.
+```
+
+The test uses all algebraic pairs satisfying [SliceBounds](Sharp/BarrierObstruction.lean) at each time. [ColdOptimum](Sharp/ColdOptimum.lean) constructs an extremizing pair. [ExtremeLimit](Sharp/ExtremeLimit.lean) and [BarrierFloor](Sharp/BarrierFloor.lean) give the obstruction as time tends to zero. The proof allows bounded profiles with no limit at zero. The extremizing pair has no demonstrated realization on a kinetic trajectory. The result limits this comparison method. The sharp constant of the equation remains open in this formalization.
+
+The 29 additional modules passed strict compilation and kernel replay over the pinned imports. Across these three updates, 118 modules were checked and the 256 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -227,12 +259,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 756 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 785 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `547660457314ec832d558b390b8c533cb716b8910d1a3365ea5b59b1ad595d04` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `e82626713215a369155f1c0392a2f1345f3060bf6692a96ff0881bd45720db17` |
+| SHA256SUMS itself | `63a4bc70174968029993096e5bde9003fcc94a0f8586352e05f52c190f6c6f7c` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `803e0f2f11b96bba010c909e6141a9cdad4a2469c11e77527612e5eebd54e9be` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -247,7 +279,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 415 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 444 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -262,7 +294,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 415
+assert len(files) == 444
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
