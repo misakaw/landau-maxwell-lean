@@ -267,6 +267,18 @@ The coordinate score convention in this formula is minus the logarithmic derivat
 
 These 29 additional modules passed strict compilation and kernel replay over the pinned imports. Across the five updates, 150 new modules were checked and the 307 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
 
+### A time coupling and directional information for every positive time
+
+[ClockedFlow](Sharp/ClockedFlow.lean) constructs a coupling of the actual time marginals. [ClockTangent](Sharp/ClockTangent.lean) proves existence of a mean-square tangent at every positive time, even when the initial diffusion has a zero eigenvalue. The theorem `clock_entropy` identifies the closed production with its pairing against the minimum-cost scores. [ClockEnergy](Sharp/ClockEnergy.lean) bounds the total squared speed. [ClockAxisLimit](Sharp/ClockAxisLimit.lean) and [ClockCentered](Sharp/ClockCentered.lean) compute its directional and centered second moments.
+
+[ChordBessel](Sharp/ChordBessel.lean) projects compact test functions onto the additive signs of a finite walk with the rotation history held fixed. [ChordUniform](Sharp/ChordUniform.lean) and [ChordModes](Sharp/ChordModes.lean) pass the covariance estimates to the limit. This proves a reciprocal-chord bound on each directional Fisher information for a [single starting point](Sharp/ChordKernel.lean) and for [general initial laws](Sharp/ChordPhysical.lean). It does not require a Gaussian conditional-law assumption.
+
+[ChordGlobal](Sharp/ChordGlobal.lean) combines the velocity and score estimates. Its `chord_global_zero` is an unconditional upper bound for a normalized moment flow at every positive time. [ChordSplit](Sharp/ChordSplit.lean) sums the transverse bounds before estimating them. [ChordParabolic](Sharp/ChordParabolic.lean) computes the limits of these upper bounds as the initial covariance approaches rank one with time. The limits concern the bounds and need not be attained by the true scores.
+
+The finer [finite-support estimate](Sharp/ChordTagged.lean) uses the time derivative of a Gaussian convolution of each residual branch. At this stage this derivative is a hypothesis of `chord_finite_of_deriv`. [TagHeatDerivative27](Sharp/TagHeatDerivative27.lean) proves the derivative for each fixed Gaussian sample. [StrictBridge](Sharp/StrictBridge.lean) independently proves strict entropy gain in the Brownian model for a positive floor and a positive increment. The uniform upper bound with constant `d+1` remains open in this snapshot.
+
+All 97 new modules passed strict compilation and Lean kernel replay over their imports. A combined audit of all 455 Sharp modules reported only `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -285,12 +297,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 817 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 914 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `0d6f9d05432c75d7b0adf7d4074891342504dc9023bb1196931681207f751971` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `8082eae632cd78ad3e62f112b6394cbea483b687d5ecec45970b2819005e4cbc` |
+| SHA256SUMS itself | `9dad481b7144b38380aaeeecb8807f377318ddbb95bd1e70f4d947b52ae64642` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `76b89092fc997ee4bab5dfb4636c6b11a05a147c50b29e7e40ce861f65bd14b5` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -305,7 +317,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 476 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 573 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -320,7 +332,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 476
+assert len(files) == 573
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
