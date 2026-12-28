@@ -18,7 +18,7 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 
 ## Sharp all-time constant
 
-**[The sharp uniform constant over all positive times is 3 in dimension two](Sharp/Planar28Exact.lean)**. The fixed-time bound can be strictly smaller. See the [proof outline and theorem statements](#sharp-planar-constant-at-all-positive-times). For dimension three, [all initial laws supported on a line](#initial-laws-on-a-line-in-dimension-three) satisfy the bound 4. For `d ≥ 3`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below trace the proof in stages. Intermediate tests and conditional statements in dimension two are superseded by the final planar theorem.
+**[The sharp uniform constant over all positive times is 3 in dimension two](Sharp/Planar28Exact.lean)**. The fixed-time bound can be strictly smaller. See the [proof outline and theorem statements](#sharp-planar-constant-at-all-positive-times). In dimension three, [the sharp bound 4 holds for all data at short times and near lines at all times](Sharp/Early28Result.lean). For `d ≥ 3`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below trace the proof in stages. Intermediate tests and conditional statements in dimension two are superseded by the final planar theorem.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -759,8 +759,7 @@ initial diffusivity is at least $ct$. Consequently a
 [hypothetical sequence of violations](Sharp/Vicinity28Needed.lean)
 approaching line data has $t\to0$, scaled production tending to 4, and
 transverse energy $o(t)$ in suitable directions. The directions may vary
-with the data. No time-independent neighborhood without the ratio
-condition is claimed here. The unrestricted three-dimensional bound
+with the data. The [uniform theorem](Sharp/Early28Complete.lean) below removes the ratio condition. The unrestricted three-dimensional bound
 remains to be proved.
 
 ### Heat and initial-label perturbations
@@ -809,18 +808,67 @@ diffusivity to time.
 
 The [short-time implication](Sharp/Early28Small.lean) takes
 [Early.Expansion](Sharp/Early28Uniform.lean) as an explicit premise.
-The [resulting window](Sharp/Early28Window.lean) would cover all laws
-for a common small time interval and all times near lines. For any such
-window, [Window.equivalence](Sharp/Early28Finite.lean) reduces the
+This premise is [proved below](Sharp/Early28Complete.lean). For the
+[resulting window](Sharp/Early28Window.lean), [Window.equivalence](Sharp/Early28Finite.lean) reduces the
 unrestricted three-dimensional question to at most ten initial labels,
 with time and diffusivity both bounded away from zero. The
 [smooth lower witnesses](Sharp/Early28Original.lean) approach 4 inside
 any prescribed positive time horizon and transverse width.
 
 The four-dimensional [scalar comparison](Sharp/HigherBeam28HeatScalar.lean)
-specifies five local limits and their consequences. The corresponding
+uses five local limits, all [verified below](Sharp/HigherBeam28HeatLimits.lean). The corresponding
 positive-time upper bound in unrestricted dimension remains open in this
 development.
+
+### Uniform short times and a neighborhood of lines in dimension three
+
+The [moving-data estimates](Sharp/Response28SeriesLimits.lean) prove both
+slopes needed by [Early.expansion](Sharp/Early28Complete.lean). They hold
+also when the intermediate time divided by the terminal time tends to
+zero. There are numbers $a>0$ and $\varepsilon>0$ such that every
+normalized weak solution in dimension three satisfies the bound 4
+
+- at every $0<t\le a$, for **all** initial data, and
+- at every $t>0$ when some unit vector $w$ satisfies
+  $\int (|v|^2-(v\cdot w)^2)\,d\mu_0(v)\le\varepsilon$.
+
+Both thresholds are existential and independent of the solution. The
+[original smooth-data theorems](Sharp/Early28Result.lean) use the
+extended-real production integral. The same file proves that 4 is
+optimal on each of these classes separately. In particular, the
+all-time neighborhood requires no comparison of transverse energy
+with time.
+
+### A compact remaining maximum in dimension three
+
+Write $\delta=\min_i (3-T_i(0))/2$ in principal coordinates.
+The [time-dependent bound](Sharp/Middle28D3ScaleActual.lean) proves the
+cap when $\delta\ge(9/4)(1-e^{-2t})$ and $0<t\le-\log(37/50)$.
+[Continuation at arbitrary levels](Sharp/Slice28Above.lean) and
+[the compact maximum](Sharp/Early28Maximum.lean) give an identity for
+the **value** of the optimal constant. It is the maximum of 4 and the
+remaining compactified scores. For some $a,b>0$ the remaining search
+has at most ten labels and lies in
+
+$$
+a\le t\le-\log(37/50),\qquad
+b\le\delta\le\min\{1/5,(9/4)(1-e^{-2t})\}.
+$$
+
+[The compact domain](Sharp/Early28Band.lean) includes energy at
+vanishing weights. There is no velocity cutoff. [Early.reduction](Sharp/Early28Result.lean)
+also proves the equivalence with the pointwise assertion on the
+original smooth class. The maximum on the remaining region has yet
+to be bounded by 4.
+
+### Sharp short-time bound on lines in dimension four
+
+[The five limits](Sharp/HigherBeam28HeatLimits.lean) and the
+[polynomial barriers](Sharp/Four28Short.lean) give
+[Four.sharp](Sharp/Four28Local.lean). On a common interval $0<t\le a$
+the optimal uniform constant for normalized weak solutions with
+line-supported initial data in dimension four is 5. This conclusion
+concerns exact line support and a short interval.
 
 ## Radial supremum with an initial cap
 
@@ -840,12 +888,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1772 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1796 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `97d4cb0aa6edd771ca2ffced8f12a6dc2bd2a07dc957f9c91541d6584d4a9e83` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `2e1683d186c428f6879a696d66363e7ee7d53f357a86d34ac9fde1d12c76bf0f` |
+| SHA256SUMS itself | `728369dc57005990fa4c7b2797ac0e6143107ac5d6bb3dd370538c508ca07d85` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `db32988bad6b907d2ce39361a2225cb992abe38f1631bc0fcd5200e5ca55e355` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -860,7 +908,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1431 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1455 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -875,7 +923,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1431
+assert len(files) == 1455
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
