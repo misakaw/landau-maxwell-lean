@@ -628,9 +628,31 @@ choice of principal axis by uniqueness for the weak equation.
 [Arc.planar_of_weak](Sharp/Arc28Plane.lean) deduces the planar equality from
 two explicit hypotheses. The weak limit must be the physical kernel, and
 the finite trees must satisfy the derivative and integrability conditions
-in [FiniteCalculus](Sharp/Arc28Sharp.lean). The mixed derivative, its
-integrability estimates and the identification of the weak limit still
-need to be supplied.
+in [FiniteCalculus](Sharp/Arc28Sharp.lean).
+
+### Mixed derivative and one-step Fourier comparison
+
+[Arc.integrable_terms](Sharp/Arc28Finite.lean) proves all three fixed-time
+integrability statements in the finite Gaussian moment estimate. The
+[posterior gradient](Sharp/Arc28Posterior.lean) has polynomial growth.
+[Spatial integration by parts](Sharp/Arc28Integration.lean) therefore
+applies to the posterior time score. The log density and the time score
+are both quadratic in the observation. Their centered differences give
+the exact coordinate derivatives, which yields [compatibility](Sharp/Arc28Compatibility.lean)
+and the [pointwise time derivative](Sharp/Arc28Pointwise.lean).
+[Arc.planar_of_domination](Sharp/Arc28Finite.lean) now requires a local
+integrable majorant for this time derivative and the weak limit.
+
+[Pulse.step_change](Sharp/Pulse28Symbol.lean) computes the change of an
+individual Fourier wave in one discrete transition. The normalized change
+extends continuously to step zero and agrees there with the physical
+generator. Its norm is at most `(1 + 2 R) (1 + |v|²)` for squared
+frequencies at most `R`. [Pulse.jump_expected](Sharp/Pulse28Jump.lean)
+integrates the identity. [Pulse.physical_iteration](Sharp/Pulse28Physical.lean)
+converts the joint continuity and time remainder tests into convergence
+of the Fourier recursion for each starting point. The last theorem is
+conditional. Establishing both tests and relating the recursion to the
+finite mixture measures are separate steps.
 
 ## Radial supremum with an initial cap
 
@@ -650,12 +672,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1527 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1553 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `cbc6af91c33d6fac0d88221f758b11563edea998db833053a2dcdc24b80e06f3` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `c8493aae69daa17bf15036d24c634677d99b74abec3d754ab115cd418585d54c` |
+| SHA256SUMS itself | `f22774b3bab48101fae855f23cf395503fb33bf8bc0078083462ca7f073e87b1` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `11bc538f30e1d6c4ca9d59a96f6c35ac1c145619fab015459d000a2e9076aa48` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -670,7 +692,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1186 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1212 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -685,7 +707,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1186
+assert len(files) == 1212
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
