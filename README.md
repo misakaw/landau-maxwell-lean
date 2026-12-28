@@ -390,6 +390,10 @@ Let `μ` be a standard law in dimension `d ≥ 2`, choose a coordinate `j` with 
 
 The differentiated average also allows a separate finite averaging measure with second moments. The estimates are one-sided. They include `δ = 0`, unbounded supports, and unbounded `δ/t`. [ShiftMotion28Experiment](Sharp/ShiftMotion28Experiment.lean) proves the required sixth-moment estimate on the random linear response. [AlignFlow28](Sharp/AlignFlow28.lean) treats large axial labels by rotating the angular drivers. [AlignWide28](Sharp/AlignWide28.lean) treats large diffusivity ratios by translation. [AlignVerified28](Sharp/AlignVerified28.lean) converts these couplings into entropy comparisons. [ShiftUniformAll28](Sharp/ShiftUniformAll28.lean) combines both regimes with the tangent limit. This controls the transverse term and leaves the full positive-time upper bound unresolved.
 
+### Comparison with the axial Fisher information
+
+Put `S = 1 − exp(−2t)` and keep the preceding notation. [ShiftInformation28](Sharp/ShiftInformation28.lean) bounds the average conditional variance by `4 S² + 2 δ S`. For a finite cloud this yields `S² I_j ≥ 1/(4+2K)` whenever `δ ≤ K S`, where `I_j` averages the directional Fisher information of the individual point kernels. [ShiftAbsorbed28](Sharp/ShiftAbsorbed28.lean) gives `∂ₛ A(t,1) ≤ ε δ S I_j` for every `ε > 0`, every fixed `K ≥ 0`, and sufficiently small times, uniformly over the number, weights and locations of the points satisfying the standard moment conditions and this range of diffusivities. Here the derivative is in the transverse dilation parameter. [ShiftVelocity28](Sharp/ShiftVelocity28.lean) expresses that derivative for each label as an integral against the score using the same drivers as the time coupling. The estimate alone does not bound the remaining terms of the time derivative.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -408,12 +412,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1209 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1214 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `5c984ee81bc53fc72cad6e09a2d93104fdb357469af492dd9107a539bd3223e3` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `52f321dc5b2440faf8690a18f99e4a3cfbd4e693c0111310eb822a0828a8557b` |
+| SHA256SUMS itself | `a8b6314ffa7ae3a6d1ac0d10b5875ecf63714a062ca825b2d2f925a9736196c5` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `e4a3c54520cbdb8018b430635ed1083d0c4ddf06ca7baf16d20c811f1d8949d0` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -428,7 +432,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 868 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 873 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -443,7 +447,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 868
+assert len(files) == 873
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
