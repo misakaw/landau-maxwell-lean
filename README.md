@@ -1041,6 +1041,43 @@ throughout $76/77\le q\le 1$. The interpretation of these combinations
 as matrix costs and the identification of the moments with the
 physical evolution are separate proof obligations.
 
+### Finite rotations and the ten moment bounds
+
+At each step choose one of the two longitudinal–transverse planes and
+one of two signs, all four choices equally likely. Put
+$h=1-q_{i+1}/q_i$, $\rho=(1-h)^2$ and
+$e=\pm\sqrt{h(2-h)(1+\rho)}$. The
+[rotation rule](Sharp/TriMoment28Rotation.lean) carries a column or the
+five independent entries of a traceless covariance, together with their
+clock derivatives. [Grid.columns and Grid.covariances](Sharp/TriMoment28Carry.lean)
+identify these derivatives path by path. The
+[width parameter](Sharp/TriMoment28Root.lean) runs through
+$0<s\le77/1521$, covering $s=1-e^{-2t}$ when $1-e^{-t}\le1/39$.
+
+[Convergence](Sharp/TriMoment28Convergence.lean) uses a fourth-moment
+bound and a uniform estimate of the local error. The
+[finite tree](Sharp/TriMoment28Tree.lean) has the same averages as the
+recursion, also when the terminal clock moves with the mesh. The
+[ten polynomial statistics](Sharp/TriMoment28Input.lean) are
+identified with the earlier rows by a checked sparse expansion.
+For any sequence of meshes and clocks satisfying
+[Approach](Sharp/TriMoment28Limit.lean), their normalized expectations
+have limits with the following bounds.
+
+| Statistics in declaration order | Upper bounds |
+| --- | --- |
+| [Axial, transverse, angle, direct, fourth](Sharp/TriMoment28MeanBounds.lean) | $2/5,\ 59/100,\ 5/3,\ 89/1000,\ 3$ |
+| [Covariance, mixed, difference, transverse trace and its square](Sharp/TriMoment28CovBounds.lean) | $69/100,\ 31/100,\ 63/100,\ 7/4,\ 9/2$ |
+
+[The scalar comparison](Sharp/Pivot28Half.lean) relates these constants
+to the earlier budgets. Further results cover
+[normalization](Sharp/TriGauss28Normalize.lean), [Gaussian moments](Sharp/TriGauss28Moments.lean),
+[the derivative of a Gaussian with moving mean and covariance](Sharp/TriSpeed28Path.lean)
+and [differentiation of finite mixtures under analytic hypotheses](Sharp/TriBayes28Differential.lean).
+The remaining work includes passing from these estimates to the
+three entropy paths and identifying the actual transition kernel.
+The all-time upper bound in dimension three is still conditional.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1059,12 +1096,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1965 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2015 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `cec012269f5c6e87cc9e6242271942eeb4b401acb91d30fdeccafac908f83fcb` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `2a93d357ccabd0c76bb85ae6f16a981d146754bf3102da6346c081a9793165b7` |
+| SHA256SUMS itself | `a9b17a8aee95f445294bd094f09e6454d7451e28b697040712cb29940a18c7f7` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `fd55e6c9388ac542fc0d3e182f685e80f14a7167eeac4bbad11d04621dc301c6` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1079,7 +1116,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1624 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1674 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1094,7 +1131,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1624
+assert len(files) == 1674
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
