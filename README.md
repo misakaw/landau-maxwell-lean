@@ -18,7 +18,7 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 
 ## Sharp all-time constant under investigation
 
-The equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` for all `d ≥ 2` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The following reductions use the same normalization and preserve the full class of initial data.
+The equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` for all `d ≥ 2` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. The following reductions use the same normalization and preserve the full class of initial data.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -298,9 +298,37 @@ In a principal frame write `δ = (d - T_max)/(d - 1)`, where `T_max` is the larg
 
 [TagBranchSolution28](Sharp/TagBranchSolution28.lean) proves the derivative needed for the finite-support argument and transfers the resulting bound to arbitrary normalized moment flows. [TagRestartKernel28](Sharp/TagRestartKernel28.lean) constructs a common Markov transition between any two positive times for all labels of a finite initial law.
 
-[Moving.tag_eq](Sharp/MovingProject28.lean) identifies the rescaled affine system with an actual tagged branch. [Moving.component_limit](Sharp/MovingRegular28.lean) and [Moving.increment_limit](Sharp/MovingIncrement28.lean) give entropy convergence for convergent rescaled labels and diffusivity ratios. The limiting entropy comparison `Moving.TangentOrder` is a definition in this snapshot. Its proof, the unrestricted sharp short-time limit and the all-time equality remain open.
+[Moving.tag_eq](Sharp/MovingProject28.lean) identifies the rescaled affine system with an actual tagged branch. [Moving.component_limit](Sharp/MovingRegular28.lean) and [Moving.increment_limit](Sharp/MovingIncrement28.lean) give entropy convergence for convergent rescaled labels and diffusivity ratios. [TangentEntropy28](Sharp/TangentEntropy28.lean) proves the limiting entropy comparison `Moving.TangentOrder`.
 
 All 78 modules added in this update passed strict compilation and kernel replay over their imports. The combined audit of 533 Sharp modules found only `propext`, `Classical.choice` and `Quot.sound`.
+
+### The unrestricted sharp short-time limit
+
+For every integer `d ≥ 2`, [physical_short_time](Sharp/SharpStatement28.lean) proves
+
+```
+lim_{t ↓ 0} (exp(2t) - 1) sup_{f} D(f(t)) = d + 1.
+```
+
+The supremum ranges over the full smooth [testData](Beams/Statement.lean) class and uses the extended nonnegative integral `Paper.production`. The initial density may depend on time. The theorem `smooth_near_sharp` supplies smooth witnesses within any positive tolerance at every sufficiently small positive time. [sharp_short_time_weak](Sharp/SharpShortTime28.lean) gives the upper estimate with `d + 1 + ε` for all normalized weak solutions with one time threshold depending only on the dimension and the tolerance.
+
+The argument identifies the actual limiting diffusion. Write `q = d - 1`, `n = d/q`, `a = v_j`, `K = n + a²/q` and `z = v_⊥/√K`. Let `c ≥ 0` be the limiting ratio of the smallest initial diffusivity to time. For longitudinal and transverse terminal coordinates `(X,Y)` of this diffusion, [the normalized pair](Sharp/TangentShape28.lean)
+
+```
+(Y/√K, (X + a + a/(qK) (v_⊥ · Y + |Y|²/2))/√(2n/q))
+```
+
+has the law of
+
+```
+(√2 B₁, G √(2q + qc/n + ∫₀¹ |z + √2 Bᵣ|² dr)),
+```
+
+where `B` is standard q-dimensional Brownian motion and `G` is an independent standard normal. The proof uses [independent projections](Sharp/TangentIndep28.lean), [finite partitions](Sharp/TangentFinite28.lean) and [quadratic variation](Sharp/TangentQVLimit28.lean). [conditional_spectrum](Sharp/TangentSpectral28.lean) identifies the regular conditional law given the first coordinate `w` with the spectral density at parameters `|w + 2z|²` and `|w|²` for Lebesgue-almost every `w`.
+
+The [exact entropy identity](Sharp/TangentEntropy28.lean) and [strict comparison](Sharp/TangentStrictOrder28.lean) combine with [entropy loss for mixtures](Sharp/TagEntropy28Main.lean), [averaged moment control](Sharp/MovingEnergy28.lean) and the [reduction to moving labels](Sharp/MovingCriterion28.lean). This allows label velocities to escape and initial temperatures to degenerate. The limit alone leaves open the possibility of a strict excess at positive time.
+
+All 52 new modules passed strict compilation and kernel replay. The axiom check over 6,036 declarations in 585 Sharp modules found only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Radial supremum with an initial cap
 
@@ -320,12 +348,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 992 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1044 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `469e899c940d02bb72fb483a368c4926a53a92c81532879de9493b605adb1245` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `dea7decb07922ff44b9fdccd3e46304f64d4f068384a827adc9c61e780ac81cc` |
+| SHA256SUMS itself | `e6da356f75c39060fe09e4f554921301ad505ffba41e4257b46206cbea4d7fda` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `210e41debe079c1c27e1de527ef56fe7b5e9892d18a825f82fd3774a74d4885a` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -340,7 +368,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 651 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 703 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -355,7 +383,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 651
+assert len(files) == 703
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
