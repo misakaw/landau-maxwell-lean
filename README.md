@@ -346,6 +346,26 @@ If `C*_d > d+1`, [attain_fisher](Sharp/PeakCompactMax28.lean) produces a maximiz
 
 All 50 new modules passed strict compilation and kernel replay. The axiom check over 6,448 declarations in 635 Sharp modules found only `propext`, `Classical.choice` and `Quot.sound`.
 
+### Sharp short-time regimes under a transverse moment constraint
+
+For a normalized initial law, let $\delta$ be its least initial diffusivity. Equivalently, $(d-1)\delta$ is the minimum mean squared distance to a line through the origin. Write $S_d(b,t)$ for the supremum of $(e^{2t}-1)D(f_t)$ over the original six-condition smooth data with $\delta\ge b$. The definition in [ThinAway28](Sharp/ThinAway28.lean) uses the extended-real production before conversion to a finite real value. Taking $b=0$ leaves the entire smooth class.
+
+[CenterEndpoints28](Sharp/CenterEndpoints28.lean) proves both endpoint characterizations for arbitrary thresholds $0\le b(t)\le1$ as $t\downarrow0$.
+
+* `Center.sharp_iff` gives $S_d(b(t),t)\to d+1$ exactly when $b(t)/t\to0$.
+* `Center.elliptic_iff` gives $S_d(b(t),t)\to d$ exactly when $b(t)/t\to+\infty$.
+* `Center.between` gives uniform separation from both endpoints on $0<k\le b(t)/t\le K<\infty$. More precisely, if $b(t)/t\to c>0$, then
+  $d+d/(3d+(d-1)c)\le\liminf S_d(b(t),t)\le\limsup S_d(b(t),t)<d+1$.
+  Existence of a limit in the intermediate regime remains open here.
+
+[CenterBound28](Sharp/CenterBound28.lean) proves an explicit lower bound at every $t>0$. With $n=d/(d-1)$ the bound is
+$S_d(b,t)\ge d+n(1-b)^2 e^{-8nt}/(3n+b/t)$.
+The proof uses the [exact second moments](Sharp/CenterMoments28.lean) of a single visible atom with covariance retained in zero-weight coordinates, the directional information inequality, and [approximation at the boundary](Sharp/CenterBorder28.lean) of the original constraint. The endpoint $d+1$ uses a separate [entropy secant argument](Sharp/CenterLower28.lean).
+
+[ThinConcentration28](Sharp/ThinConcentration28.lean) proves a necessary condition for every short-time sequence of original smooth solutions with scaled production tending to $d+1$, from either side. There are unit directions along which the initial mean squared distances to the corresponding lines are $o(t)$. The proof joins a [strict gap on finite positive intervals](Sharp/MovingGap28.lean) with the [large-ratio estimate](Sharp/ThinOuter28.lean). [ThinCap28](Sharp/ThinCap28.lean) also localizes a possible violation to a shrinking range of ratios at small time.
+
+[ShiftTransfer28](Sharp/ShiftTransfer28.lean) gives a conditional criterion for controlling displacement derivatives via fixed secants. [PlaneAxis28](Sharp/PlaneAxis28.lean) computes the planar rank-one residuals for the linear time coupling. A global upper bound of $d+1$ for all positive times remains unproved in this snapshot.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -364,12 +384,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1094 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1128 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `65c6357832d4a66b41e6f69984329ada2a19f618c352616c5d12e574af6ce419` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `0b36f0278c26ace22554b26805bf38a812a2dd6702277ab0941700d3be9d40e3` |
+| SHA256SUMS itself | `8f4ddaff30b67808bd976557ebc43342428964c5b49cd3364993a7f0f0358a6d` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `6e80f8bcebfa0f80dd39b34a6e9c6b063c44e20e246fb19b9fa9d6558ec6bfcb` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -384,7 +404,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 753 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 787 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -399,7 +419,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 753
+assert len(files) == 787
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
