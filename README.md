@@ -18,7 +18,7 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 
 ## Sharp all-time constant
 
-**[The sharp uniform constant over all positive times is 3 in dimension two](Sharp/Planar28Exact.lean)**. The fixed-time bound can be strictly smaller. See the [proof outline and theorem statements](#sharp-planar-constant-at-all-positive-times). In dimension three, [the sharp bound 4 holds for all data at short times and near lines at all times](Sharp/Early28Result.lean). The bound also holds [for all data from time log(16/15) onward and in two explicit covariance ranges](Sharp/Charge28Result.lean). For `d ≥ 3`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below trace the proof in stages. Intermediate tests and conditional statements in dimension two are superseded by the final planar theorem.
+**[The sharp uniform constant over all positive times is 3 in dimension two](Sharp/Planar28Exact.lean)**. The fixed-time bound can be strictly smaller. See the [proof outline and theorem statements](#sharp-planar-constant-at-all-positive-times). In dimension three, [the sharp bound 4 holds for all data at short times and near lines at all times](Sharp/Early28Result.lean). The bound holds [for all data from time log(39/38) onward](Sharp/Boost28Result.lean) and [at all times under a transverse first-moment condition](Sharp/Half28All.lean). For `d ≥ 3`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below trace the proof in stages. Intermediate tests and conditional statements in dimension two are superseded by the final planar theorem.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -945,6 +945,43 @@ one label. The converse in the formal equivalence retains the strict
 production inequality. An entropy increase alone would not establish
 a counterexample. Ruling out the remaining violations is open here.
 
+## A smaller three-dimensional domain and a first-moment criterion
+
+Take $x=1-e^{-t}$ and let $\delta=(3-\lambda_{\max})/2$, where
+$\lambda_{\max}$ is the largest eigenvalue of the initial covariance
+in the mass-one, centered, trace-three normalization. The
+[revised heat correction](Sharp/Boost28Gauge.lean) and
+[polynomial inequalities](Sharp/Digits28BoostGrid.lean) give
+[the upper bound 4](Sharp/Boost28Weak.lean) for every normalized weak
+solution and for the original smooth class outside the open region
+$$
+0<x<1/39,\qquad x^3<\delta<\frac{43}{100}x-11x^2.
+$$
+In particular the estimate holds from $t=\log(39/38)$ on, and at
+every positive time if $\delta\ge1849/440000$.
+[Boost.reduction](Sharp/Boost28Result.lean) retains the exact compact
+maximum and the equivalence with the smooth problem on the smaller domain.
+
+For a unit principal eigenvector $w$ corresponding to $\lambda_{\max}$,
+write $R=|v-(w\cdot v)w|$. The [all-time bound](Sharp/Half28All.lean)
+also holds if $\sqrt{3}\,\mathbb E R\le 2\mathbb E R^2$.
+This includes laws with $R=0$ or $R\ge\sqrt{3}/2$ almost surely.
+[Half.sharp](Sharp/Half28Line.lean) gives the optimal constant 4
+on the first-moment class of normalized weak solutions.
+The lower bound on that class uses the line-supported beams.
+
+The proof [preserves an extra integrable continuous statistic](Sharp/Lift28Witness.lean)
+under finite reduction and [subtracts a centered Gaussian score](Sharp/Half28Response.lean)
+to show $(2H_i'(1))^2\le |v_{i,\perp}|^2/x$.
+The [joint reduction](Sharp/Half28Joint.lean) gives a necessary
+condition for a failure on the full class. A violating law of at
+most ten atoms would have to fail the two preceding entropy tests and
+the first-moment test simultaneously. The same exceptional label also obeys
+$$
+\frac{\delta^2(1+48x)^2}{576x}<u<\frac{256x}{(1+48x)^2}.
+$$
+These restrictions do not yet exclude every violation in dimension three.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -963,12 +1000,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1856 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1901 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `65a46d7ab3a409c8b5dcb558e2756b31fdb33821d8b1b1d1e7a3dcce79d35e05` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `33ee2609418218abe0a43e8d0d247e91da0dc2203a7bb42a2972ffde1ac5318e` |
+| SHA256SUMS itself | `f3aaa41088fefafc205aa1d8cc00f89c756647b0eb44c136b18f3253a49bc5e9` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `e3c737e3999b9a98bf1a9dbf9669dcd243e50f133ce110502976c35176337d02` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -983,7 +1020,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1515 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1560 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -998,7 +1035,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1515
+assert len(files) == 1560
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
