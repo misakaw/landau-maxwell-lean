@@ -378,6 +378,18 @@ The proof uses the [exact second moments](Sharp/CenterMoments28.lean) of a singl
 
 Write the starting velocity as `a e_j + sqrt(t) z w`, where `w_j = 0`. The entropy convention is `H = ∫ f log f`. [ShiftEven28](Sharp/ShiftEven28.lean) proves reflection symmetry in `z`. [ShiftControl28](Sharp/ShiftControl28.lean) deduces derivative bounds from a sixth-moment bound and an almost-sure bound on the random linear response. These hypotheses concern the response to a velocity perturbation. [ShiftRadial28](Sharp/ShiftRadial28.lean) gives radial monotonicity of the limiting entropy, including zero limiting diffusivity ratio. [ShiftBounded28](Sharp/ShiftBounded28.lean) transfers this to an upper bound tending to zero on positive entropy increments at fixed step, uniformly over compact axial and transverse ranges. This is a short-time assertion. The sharp upper bound at all positive times remains open in the formalization.
 
+### Uniform estimate for transverse velocities
+
+Let `μ` be a standard law in dimension `d ≥ 2`, choose a coordinate `j` with largest temperature, and write `δ = (d − T_j)/(d − 1)`. Keep the linear equation prescribed by `μ` fixed. Multiply just the transverse part of a starting point by `s`. Denote the kinetic entropy of the resulting point kernel at time `t` by `H(t,x,s)`, and its average over `x ~ μ` by `A(t,s)`. In particular, `A(t,1)` averages the entropies of the individual kernels.
+
+[ShiftMain28](Sharp/ShiftMain28.lean) proves that for every `ε > 0`, at all sufficiently small positive times depending only on `d, ε`,
+
+- `∂ₛ H(t,x,s) ≤ ε s |x⊥|²/t` for all starting points and `s ≥ 0`,
+- `∂ₛ A(t,1) ≤ ε (d − 1) δ/t`,
+- `A(t,v) − A(t,u) ≤ (ε/2) (v² − u²) (d − 1) δ/t` for `0 ≤ u ≤ v`.
+
+The differentiated average also allows a separate finite averaging measure with second moments. The estimates are one-sided. They include `δ = 0`, unbounded supports, and unbounded `δ/t`. [ShiftMotion28Experiment](Sharp/ShiftMotion28Experiment.lean) proves the required sixth-moment estimate on the random linear response. [AlignFlow28](Sharp/AlignFlow28.lean) treats large axial labels by rotating the angular drivers. [AlignWide28](Sharp/AlignWide28.lean) treats large diffusivity ratios by translation. [AlignVerified28](Sharp/AlignVerified28.lean) converts these couplings into entropy comparisons. [ShiftUniformAll28](Sharp/ShiftUniformAll28.lean) combines both regimes with the tangent limit. This controls the transverse term and leaves the full positive-time upper bound unresolved.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -396,12 +408,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1171 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1209 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `182e8a58ed4e1bd45f4424b2ef283829a5f515053210d81ad11f2cfe6c035def` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `d9a2d0d11aafda5b127f30ea121c7b9dea3f916e7eb583d61ff5c6e66287d86b` |
+| SHA256SUMS itself | `5c984ee81bc53fc72cad6e09a2d93104fdb357469af492dd9107a539bd3223e3` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `52f321dc5b2440faf8690a18f99e4a3cfbd4e693c0111310eb822a0828a8557b` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -416,7 +428,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 830 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 868 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -431,7 +443,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 830
+assert len(files) == 868
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
