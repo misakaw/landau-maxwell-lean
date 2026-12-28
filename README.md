@@ -790,6 +790,38 @@ In dimension four, [FastLateD4.d4_actual_continue_weak](Sharp/FastLate28MidD4.le
 propagates a bound of 5 from any positive time $a$ satisfying
 $1-e^{-2a}\ge 37/64$ to all later times. The bound at $a$ is a hypothesis.
 
+### A three-dimensional all-time range and a short-time reduction
+
+[FastLateD3Min.cap_all](Sharp/Middle28D3MinDiff.lean) proves the bound
+$\mathrm{ScaledD}\le 4$ at **every positive time** for a three-dimensional
+moment flow with $\min_i (3-T_i(0))/2\ge 1/5$. Here the $T_i(0)$ are the
+initial diagonal temperatures in a principal frame. Equivalently, the
+largest initial temperature is at most $13/5$.
+
+[Delta.forcing_eq](Sharp/Residual28Force.lean) decomposes the scalar
+error of the heat and label comparison. The
+[comparison theorem](Sharp/Residual28Estimate.lean) only needs control
+after summation against the evolving weights. In dimension three,
+[the two transverse terms](Sharp/Early28Spin.lean) can be combined before
+estimating them. The [terminal estimates](Sharp/Early28Slope.lean) keep
+the ordinary time scale separate from the ratio of the smallest initial
+diffusivity to time.
+
+The [short-time implication](Sharp/Early28Small.lean) takes
+[Early.Expansion](Sharp/Early28Uniform.lean) as an explicit premise.
+The [resulting window](Sharp/Early28Window.lean) would cover all laws
+for a common small time interval and all times near lines. For any such
+window, [Window.equivalence](Sharp/Early28Finite.lean) reduces the
+unrestricted three-dimensional question to at most ten initial labels,
+with time and diffusivity both bounded away from zero. The
+[smooth lower witnesses](Sharp/Early28Original.lean) approach 4 inside
+any prescribed positive time horizon and transverse width.
+
+The four-dimensional [scalar comparison](Sharp/HigherBeam28HeatScalar.lean)
+specifies five local limits and their consequences. The corresponding
+positive-time upper bound in unrestricted dimension remains open in this
+development.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -808,12 +840,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1732 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1772 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `1839aa9f33fa8c4a73dd0c6cba6e6632317776d80f16105a65ac0af5a6ad7d80` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `6565535a6cdf51b4f23b997b76cd265c3a2b622e7d6d3d9090e44442f978a1f4` |
+| SHA256SUMS itself | `97d4cb0aa6edd771ca2ffced8f12a6dc2bd2a07dc957f9c91541d6584d4a9e83` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `2e1683d186c428f6879a696d66363e7ee7d53f357a86d34ac9fde1d12c76bf0f` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -828,7 +860,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1391 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1431 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -843,7 +875,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1391
+assert len(files) == 1431
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
