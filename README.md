@@ -18,7 +18,7 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 
 ## Sharp all-time constant under investigation
 
-The equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` for all `d ≥ 2` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. The following reductions use the same normalization and preserve the full class of initial data.
+The equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` for all `d ≥ 2` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The following reductions use the same normalization and preserve the full class of initial data.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -330,6 +330,22 @@ The [exact entropy identity](Sharp/TangentEntropy28.lean) and [strict comparison
 
 All 52 new modules passed strict compilation and kernel replay. The axiom check over 6,036 declarations in 585 Sharp modules found only `propext`, `Classical.choice` and `Quot.sound`.
 
+### A compact maximum at every positive time
+
+For every `d ≥ 2` and `t > 0`, [physical_maximum](Sharp/PeakOriginal28.lean) gives an equality for the supremum over exactly the original six conditions in [testData](Beams/Statement.lean). Write `S_d(t)` for this supremum with the prefactor `exp(2t) − 1`. It is a maximum of the following Fisher expression on a finite union of compact sets.
+
+```text
+S_d(t) = max (exp(2t) − 1) (Fisher(u, M(t)) − d)
+```
+
+The [parameters](Sharp/PeakFrame28.lean) are at most `d² + d + 2` pairs `(p_k,y_k)`, with nonnegative masses of sum one, `Σ √p_k y_k = 0` and diagonal `T = Σ y_k y_kᵀ` of trace `d`. Every such point is a [limit of genuine normalized clouds](Sharp/PeakRotate28.lean). The visible initial law puts mass `p_k` at `y_k / √p_k` for each positive mass. A zero mass may still contribute to `T`. Its [covariance contribution](Sharp/PeakCovariance28.lean) stays in the prescribed temperature determining `M(t)`. The log density `u` is the [unique smooth representative](Sharp/PeakCompactMax28.lean) of the [physical evolution](Sharp/PeakPhysical28.lean) of the visible law with this temperature.
+
+The proof identifies the [Gaussian representation](Sharp/PeakHeat28.lean) and the [two-sided entropy derivative](Sharp/PeakFisher28.lean) at each positive time. [Convergence of the production](Sharp/PeakConverge28.lean) allows both the time and the initial atoms to vary. The [objective is jointly continuous](Sharp/PeakCompactMax28.lean) on the algebraic domain at positive times. [The optimal envelope](Sharp/PeakEnvelopeTime28.lean) extends continuously to zero with value `d+1`.
+
+If `C*_d > d+1`, [attain_fisher](Sharp/PeakCompactMax28.lean) produces a maximizing configuration at a positive time with `1 − exp(−2t) ≤ 13/16`. A maximizing configuration can lie on the boundary, so this does not assert attainment by smooth data. [physical_iff](Sharp/PeakOriginal28.lean) proves both directions of the reduction. The upper bound on the resulting Fisher expression remains open.
+
+All 50 new modules passed strict compilation and kernel replay. The axiom check over 6,448 declarations in 635 Sharp modules found only `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -348,12 +364,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1044 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1094 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `e6da356f75c39060fe09e4f554921301ad505ffba41e4257b46206cbea4d7fda` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `210e41debe079c1c27e1de527ef56fe7b5e9892d18a825f82fd3774a74d4885a` |
+| SHA256SUMS itself | `65c6357832d4a66b41e6f69984329ada2a19f618c352616c5d12e574af6ce419` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `0b36f0278c26ace22554b26805bf38a812a2dd6702277ab0941700d3be9d40e3` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -368,7 +384,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 703 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 753 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -383,7 +399,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 703
+assert len(files) == 753
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
