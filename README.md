@@ -1078,6 +1078,43 @@ The remaining work includes passing from these estimates to the
 three entropy paths and identifying the actual transition kernel.
 The all-time upper bound in dimension three is still conditional.
 
+### Finite estimates on compact intervals of positive width
+
+The [matrix representation](Sharp/TriMoment28Word.lean) gives a
+deterministic [covariance bound](Sharp/TriMoment28Range.lean) for every
+path. The two prescribed transverse temperatures may be unequal.
+For $|\eta|\le\delta/2$ the [change in covariance](Sharp/TriMoment28Restore.lean)
+lies between $-(\delta/3)\Sigma$ and $(\delta/3)\Sigma$. Here $\Sigma$
+is the conditional covariance for the pure rank-one prescription.
+[Positive definiteness](Sharp/TriMoment28Blend.lean) holds along the
+entire interpolation at positive time.
+
+The ten polynomial tests now have an additional margin of $(1-q)/200$
+in the limit. [Ready](Sharp/TriMoment28Ready.lean) expresses the bounds
+on the finite tree in terms of the rescaled means, corrected covariance
+velocities and the precision bound. For each $0<a\le b\le77/1521$,
+all sufficiently fine meshes satisfy the ten bounds with the original
+constants simultaneously for every $s\in[a,b]$. The proof uses the
+[exact signed trace](Sharp/TriMoment28RawCosts.lean) and the
+[mean costs](Sharp/TriMoment28PriceCols.lean).
+
+A separate sign at each step produces a sum of angles with variance at
+most $t$. The [discrete integration by parts estimate](Sharp/TriMoment28Stein.lean)
+has error at most $2C\sqrt{2/N}$ times this variance for a test with
+Taylor remainder bounded by $C|u-v|^2$. For arbitrary transverse
+directions, [axial fourth moments](Sharp/TriMoment28PolesFour.lean)
+and [transverse displacement moments](Sharp/TriMoment28Swing.lean)
+follow from finite recursions. No continuous rotation invariance is
+assumed for the four-point step.
+
+[Pivot.test_of_finite](Sharp/Pivot28FinitePaths.lean) reduces the
+remaining entropy estimate to approximate paths with vanishing errors
+and convergence of the terminal entropy derivatives. Bounds for
+[Gaussian posterior fluctuations](Sharp/TriGauss28Posterior.lean)
+and [matrix costs](Sharp/TriSpeed28Cost.lean) support this comparison.
+The construction of the paths and the limiting identification with
+the physical kernels remain to be completed.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1096,12 +1133,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2015 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2057 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `a9b17a8aee95f445294bd094f09e6454d7451e28b697040712cb29940a18c7f7` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `fd55e6c9388ac542fc0d3e182f685e80f14a7167eeac4bbad11d04621dc301c6` |
+| SHA256SUMS itself | `6cb698eb338bb016d301f36ba1be5ee5a47ff17c92c6b7a67686188353cd9244` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `5481f819661122817a7c90f27a2929f48edb6ac6b77f3470d9a273f62891c1b5` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1116,7 +1153,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1674 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1716 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1131,7 +1168,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1674
+assert len(files) == 1716
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
