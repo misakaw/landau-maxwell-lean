@@ -275,9 +275,32 @@ These 29 additional modules passed strict compilation and kernel replay over the
 
 [ChordGlobal](Sharp/ChordGlobal.lean) combines the velocity and score estimates. Its `chord_global_zero` is an unconditional upper bound for a normalized moment flow at every positive time. [ChordSplit](Sharp/ChordSplit.lean) sums the transverse bounds before estimating them. [ChordParabolic](Sharp/ChordParabolic.lean) computes the limits of these upper bounds as the initial covariance approaches rank one with time. The limits concern the bounds and need not be attained by the true scores.
 
-The finer [finite-support estimate](Sharp/ChordTagged.lean) uses the time derivative of a Gaussian convolution of each residual branch. At this stage this derivative is a hypothesis of `chord_finite_of_deriv`. [TagHeatDerivative27](Sharp/TagHeatDerivative27.lean) proves the derivative for each fixed Gaussian sample. [StrictBridge](Sharp/StrictBridge.lean) independently proves strict entropy gain in the Brownian model for a positive floor and a positive increment. The uniform upper bound with constant `d+1` remains open in this snapshot.
+The finer [finite-support estimate](Sharp/ChordTagged.lean) uses the time derivative of a Gaussian convolution of each residual branch. The derivative appears as a hypothesis of `chord_finite_of_deriv`. [TagHeatDerivative27](Sharp/TagHeatDerivative27.lean) handles a Gaussian sample centered at the starting point. [TagHeatAverage](Sharp/TagHeatAverage.lean) allows the Gaussian center to vary independently of that starting point. [StrictBridge](Sharp/StrictBridge.lean) independently proves strict entropy gain in the Brownian model for a positive floor and a positive increment. The uniform upper bound with constant `d+1` remains open in this snapshot.
 
 All 97 new modules passed strict compilation and Lean kernel replay over their imports. A combined audit of all 455 Sharp modules reported only `propext`, `Classical.choice` and `Quot.sound`.
+
+### Short-time bounds with moving initial data
+
+Write `S_d(t) = scaledSupremum d t` for the original fixed-time supremum multiplied by `exp(2t) - 1`. The initial density may depend on time. For every integer `d ≥ 2`, [Small.short_time_bounds](Sharp/SmallQuantitative28.lean) proves
+
+```text
+d + 1 ≤ liminf S_d(t) ≤ limsup S_d(t) ≤ d + 1 + 1/8    as t ↓ 0.
+```
+
+The upper estimate holds for every sufficiently small positive time, with a threshold that may depend on the dimension. It imposes no restriction on the initial covariance. The proof uses [the explicit speed formula](Sharp/AxisExplicit.lean), [a rational bound on the axial integral](Sharp/AxisRational28Bound.lean) and [uniformity in the diffusivity-to-time ratio](Sharp/SmallRationalUniform28.lean).
+
+In a principal frame write `δ = (d - T_max)/(d - 1)`, where `T_max` is the largest initial principal variance, and `L = 4d/(d - 1)`.
+
+- [Small.cap_outside](Sharp/SmallTunedTransfer28.lean) proves the sharp bound `d + 1` for normalized moment flows when `δ ≥ (7/25) L t` and time is sufficiently small.
+- [Tube.sharp_limit](Sharp/TubeLimit28.lean) proves that the supremum restricted to `δ ≤ η(t)` tends to `d + 1` after scaling, for every eventually positive function with `η(t)/t → 0`. [Tube.near_iff](Sharp/TubeClass28.lean) specifies the frame and variance condition. The lower bound uses smooth strictly positive approximations of two beams.
+- [Small.short_limit_iff](Sharp/SmallCritical28.lean) characterizes failure of the unrestricted limit by a sequence of normalized measures with at most `d² + d + 2` atoms. The excess stays strictly positive and `δ/(L t)` converges to some `r` with `0 < r < 7/25` and `120 r³ + 114 r² - 5 r ≤ 10`. Neither the weights nor the locations have to stay fixed.
+- [Small.price_cutoff_iff](Sharp/SmallPriceCutoff28.lean) gives an equivalent test for the all-time equality. It combines the previous time cutoff with a necessary inequality involving only the initial covariance and time.
+
+[TagBranchSolution28](Sharp/TagBranchSolution28.lean) proves the derivative needed for the finite-support argument and transfers the resulting bound to arbitrary normalized moment flows. [TagRestartKernel28](Sharp/TagRestartKernel28.lean) constructs a common Markov transition between any two positive times for all labels of a finite initial law.
+
+[Moving.tag_eq](Sharp/MovingProject28.lean) identifies the rescaled affine system with an actual tagged branch. [Moving.component_limit](Sharp/MovingRegular28.lean) and [Moving.increment_limit](Sharp/MovingIncrement28.lean) give entropy convergence for convergent rescaled labels and diffusivity ratios. The limiting entropy comparison `Moving.TangentOrder` is a definition in this snapshot. Its proof, the unrestricted sharp short-time limit and the all-time equality remain open.
+
+All 78 modules added in this update passed strict compilation and kernel replay over their imports. The combined audit of 533 Sharp modules found only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Radial supremum with an initial cap
 
@@ -297,12 +320,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 914 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 992 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `9dad481b7144b38380aaeeecb8807f377318ddbb95bd1e70f4d947b52ae64642` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `76b89092fc997ee4bab5dfb4636c6b11a05a147c50b29e7e40ce861f65bd14b5` |
+| SHA256SUMS itself | `469e899c940d02bb72fb483a368c4926a53a92c81532879de9493b605adb1245` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `dea7decb07922ff44b9fdccd3e46304f64d4f068384a827adc9c61e780ac81cc` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -317,7 +340,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 573 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 651 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -332,7 +355,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 573
+assert len(files) == 651
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
