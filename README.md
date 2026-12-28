@@ -427,6 +427,49 @@ Write `s = 1 - exp(-2t)`. The following results use the same normalization and m
 
 The equivalence `Planar.physical` preserves the original production and quantification over positive times. It suffices to check the [remaining six-point test](Sharp/PlaneHeat28Original.lean) with both time and diffusivity bounded away from zero. The unrestricted planar equality is still open in this formalization.
 
+### A single-label obstruction and a finite sufficient test
+
+Theorems `PlaneTilt.exact_test` and `PlaneTilt.exact_physical` in
+[PlaneTilt28Witness](Sharp/PlaneTilt28Witness.lean) sharpen the planar
+six-atom criterion. The original bound is equivalent to the restricted
+six-atom production test for a suitable positive cutoff. Each tested
+configuration must include a label that passes an additional entropy
+test. The production still refers to the entire cloud.
+
+More precisely, let $s=1-e^{-2t}$, $p=1-s$, $y=\delta/s$, where
+$\delta$ is the least diffusivity, in direction $j$. For a fixed label
+$v$, write $v_\perp=v-v_j e_j$. Let $F(b)$ be the kinetic entropy
+$\int f\log f$ of the time-$t$ kernel started at $v_j e_j+bv_\perp$
+with the prescribed matrix **held fixed**. The function and its matrix
+are defined in [PlaneTilt28Kernel](Sharp/PlaneTilt28Kernel.lean).
+A strict violation requires a label with
+
+$$
+F'(1)>\frac{|v_\perp|^2}{s(1+p)(1+p+yp^2)}
+ +s\left(\frac{21}{100}-\frac{s}{4}\right)\frac{2+|v|^2}{4}.
+$$
+
+[PlanePoint28](Sharp/PlanePoint28.lean) controls the square of the
+derivative by $2|v_\perp|^2/s$. Hence this label satisfies
+$s^3/250<|v_\perp|^2<55s$ and $s(2+|v|^2)<58$.
+The cutoff in the six-atom test puts these parameters in an explicit
+compact set depending on the cutoff.
+
+[PlaneTilt28Net](Sharp/PlaneTilt28Net.lean) proves
+`PlaneTilt.sample_criterion`. At a single sufficiently small uniform
+step $h>0$, a violation forces an excess
+$F(1+h)-F(1)-h|v_\perp|^2/(6s)>h\varepsilon/8$ at some point of
+any sufficiently fine net for one of the two axes. The proof establishes
+joint continuity, a uniform modulus in the sense of `Accurate`, and
+existence of finite nets. It does not compute the cutoff or mesh,
+or verify the sample inequalities. Excluding all such excesses would
+suffice for the bound. An excess alone would not prove a counterexample.
+
+In every dimension [ClockSimplex28](Sharp/ClockSimplex28.lean)
+bounds the projected clock residual at fixed projection coefficient
+by a mixture of axial two-beam residuals with weights $T_{ii}/d$.
+Permutation symmetry reduces these to two reference values.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -445,12 +488,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1360 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1381 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `b6d5b7ad2df07ef02f18db93729f1590709704417d8f2f578207ae47d3538547` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `b6f62d157b24bb8b69ecb7951edf90c564dafbb6a1bc182d811e825dd10c0288` |
+| SHA256SUMS itself | `79e24af0c7c4687208446d2dd485b4ec176497245568a80d0f0fe177b570b1ab` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `5e6b873a35bc3d566af90b6c982c24a027097dea8c892e5d628aecf87ac6af4f` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -465,7 +508,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1019 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1040 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -480,7 +523,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1019
+assert len(files) == 1040
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
