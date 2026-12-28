@@ -394,6 +394,14 @@ The differentiated average also allows a separate finite averaging measure with 
 
 Put `S = 1 − exp(−2t)` and keep the preceding notation. [ShiftInformation28](Sharp/ShiftInformation28.lean) bounds the average conditional variance by `4 S² + 2 δ S`. For a finite cloud this yields `S² I_j ≥ 1/(4+2K)` whenever `δ ≤ K S`, where `I_j` averages the directional Fisher information of the individual point kernels. [ShiftAbsorbed28](Sharp/ShiftAbsorbed28.lean) gives `∂ₛ A(t,1) ≤ ε δ S I_j` for every `ε > 0`, every fixed `K ≥ 0`, and sufficiently small times, uniformly over the number, weights and locations of the points satisfying the standard moment conditions and this range of diffusivities. Here the derivative is in the transverse dilation parameter. [ShiftVelocity28](Sharp/ShiftVelocity28.lean) expresses that derivative for each label as an integral against the score using the same drivers as the time coupling. The estimate alone does not bound the remaining terms of the time derivative.
 
+### Splitting off an independent Gaussian and computing the reference velocity
+
+[BlurSplit28](Sharp/BlurSplit28.lean) proves an identity for the actual prescribed point kernels. If both input laws are standard and their diagonal temperatures satisfy `T_i(mu) = delta + a^2 T_i(rho)` with `a^2 = 1-delta`, `a >= 0` and `delta > 0`, the kernel for `mu` from `a x` is the law of a sample from the kernel for `rho` from `x`, multiplied by `a`, plus an independent centered normal with covariance `delta * (1-exp(-2t)) Id`. No relation between the two initial distributions beyond these moment conditions is needed. [BlurAxis28](Sharp/BlurAxis28.lean) obtains this representation from a rank-one reference in dimension two when the least diffusivity belongs to `(0,1)`. [BlurEndpoint28](Sharp/BlurEndpoint28.lean) handles zero diffusivity by equality of point kernels.
+
+[BlurSection28](Sharp/BlurSection28.lean) computes the two-time coordinate products for each fixed starting point, including points outside the support. [BlurCov28](Sharp/BlurCov28.lean) averages them over the original labels with a different prescribed reference law. [BlurQuotient28](Sharp/BlurQuotient28.lean) and [BlurResidual28](Sharp/BlurResidual28.lean) give the strong mean-square time derivative of the scaled reference process and its projected residual. [ShiftVelocity28Cloud](Sharp/ShiftVelocity28Cloud.lean) identifies the entropy derivative under transverse dilation with the signed score pairing for finite clouds.
+
+[PlaneBudget28MarginIdentity](Sharp/PlaneBudget28MarginIdentity.lean) proves the scalar comparison for two explicit candidate envelopes when `0 < t` and `1-exp(-t) <= 3/25`. It uses the exact polynomial conversion and coefficient checks in [PlaneBudget28MarginJoin](Sharp/PlaneBudget28MarginJoin.lean). Bounding the true clock residuals by those envelopes is a separate analytical step. These results do not establish the sharp all-time upper bound.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -412,12 +420,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1214 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1251 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `a8b6314ffa7ae3a6d1ac0d10b5875ecf63714a062ca825b2d2f925a9736196c5` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `e4a3c54520cbdb8018b430635ed1083d0c4ddf06ca7baf16d20c811f1d8949d0` |
+| SHA256SUMS itself | `097c0002f5e23089d9d2f0181e05109e15a148fa6bb36cc8e082ef9cd70af354` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `30a1a87e15120cac64c3b3e17c0dbe6afab92d3e0eebbca28270ccc23f9d7337` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -432,7 +440,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 873 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 910 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -447,7 +455,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 873
+assert len(files) == 910
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
