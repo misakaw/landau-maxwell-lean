@@ -582,6 +582,36 @@ concrete Gaussian family and convergence of the entropy increments
 to those of the physical solution. The global sharp constant remains open
 in this formalization.
 
+### Differentiation of the finite rotation paths
+
+[Arc.sample_velocities](Sharp/Arc28Transport.lean) identifies the four
+derivative coordinates of every finite sign path with actual derivatives
+in `x = 1 - q^2`, multiplied by `2 q^2 (1-q)`.
+[Arc.smooth_sample](Sharp/Arc28Smooth.lean) proves smoothness at each
+positive point of the window. [Arc.Velocities.mean_deriv](Sharp/Arc28Mean.lean)
+and [Arc.Velocities.tensor](Sharp/Arc28Covar.lean) compute the derivatives
+after the local change of coordinates.
+
+[Arc.Sym.Pos.density_eq](Sharp/Arc28Density.lean) identifies the explicit
+Gaussian density with a nonsingular affine image of a standard Gaussian.
+[Arc.Proper.entropy_integrable](Sharp/Arc28Superpose.lean) proves
+integrability of the entropy of each finite mixture.
+[Arc.physical_relation](Sharp/Arc28Physical.lean) computes the entropy
+correction exactly. It is independent of the transverse amplitude and
+therefore cancels in its entropy difference.
+
+[Arc.path_statistics](Sharp/Arc28Family.lean) and
+[Arc.Sym.Pos.score_moments](Sharp/Arc28Gram.lean) match the mean,
+covariance and derivative parameters with the five entries of the
+Gaussian moment calculation. [ScoreMom28](Sharp/ScoreMom28.lean)
+checks the standard Gaussian fourth moments and the squared centered
+quadratic score. [AngleLaw28FourierLaw](Sharp/AngleLaw28FourierLaw.lean)
+proves uniform Euler error estimates for the Fourier weak equation
+given joint continuity of the generator.
+
+The identities on individual paths do not yet establish differentiation
+of the entropy integral or its convergence to the physical entropy.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -600,12 +630,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1481 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1506 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `ca157ebe6b8bb266913b83c0e9f7efaf60da0da43f9c5857fd5c7b23ea73d2e7` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `c3d23cfcb132ced2a6fbd8dc1edd5e619cca6ac95f02dec5dc140af4bc1ef710` |
+| SHA256SUMS itself | `e66872fe6538e5b6fcc85c6649f8384d365946b6f7fbbcc3be8310adf44e28a4` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `b1a1488148156beaa8527b357d37946523d773bda7401302e1cd8e1b427a9275` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -620,7 +650,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1140 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1165 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -635,7 +665,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1140
+assert len(files) == 1165
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
