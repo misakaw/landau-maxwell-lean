@@ -496,6 +496,37 @@ increment estimate. [TiltMixed.moment_bound](Sharp/TiltMixed28Square.lean)
 gives a posterior fluctuation bound retaining a mixed fourth moment.
 These reductions leave the positive-time tests open.
 
+### The planar estimate from finite mixtures
+
+[TiltMixed.estimate_mixture](Sharp/TiltMixed28Estimate.lean) bounds a
+weighted mixed score for finite mixtures in terms of twelve scalar
+statistics, including the total mass. It keeps the posterior term and
+the correlation with the second coordinate. The second moments of the
+labels in [cloud_labels](Sharp/TiltMixed28Labels.lean) are taken at the
+terminal time. The intermediate covariance need not match those labels.
+
+[TiltMixed.Targets.allowance](Sharp/TiltMixed28Targets.lean) and
+[from_moments](Sharp/TiltMixed28Limit.lean) give a sufficient route to
+the finite difference bound. Write `x = 1 - exp(-2t)` for the
+running time parameter and hold the terminal ratio `y = delta/x_final`
+fixed. The rate allowance is
+`(17/8 + 25*x/12)*sqrt(y)`. Its average from 0 to x is at most
+`(9/4)*sqrt(y)` for `x <= 3/25`. Two mean-value points and a subsequence
+argument suffice. For the entropy one only has to pass the four corner
+values, and the statistics may be evaluated along moving points.
+[TiltMixed.sufficient](Sharp/TiltMixed28Pass.lean) states the precise
+remaining implication. The finite-mixture differentiation, Gaussian
+moment identities, bounds along the rotation paths, convergence of
+their statistics, and identification with the physical entropy still
+have to be supplied for the approximations.
+
+[Transverse28Finite](Sharp/Transverse28Finite.lean) proves invariance
+of a linear law under orthogonal maps fixing the axis when the initial
+law is a point mass on that axis and all transverse coefficients agree.
+[AngleLaw28Wave](Sharp/AngleLaw28Wave.lean) computes the two planar
+Fourier symbols, and [AngleLaw28Weak](Sharp/AngleLaw28Weak.lean)
+gives a quadratic bound for the cutoff cosine generator.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -514,12 +545,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1398 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1428 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `8d6b74a958f7ed42b110d88ce9f58e128fbd9146eaea692919cd96f618114254` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `5633d74b3ca763be45e9bde9195099a2ddfde4fd64928fd7cf0f737f2d7b61a1` |
+| SHA256SUMS itself | `7c70179264c4bef722170c6187047592b265641ed561b2edf58fc2ebc6262254` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `d6e58b5908aed513ef5067210073d3bb9e71f5addb927c38c5d74aabd7813343` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -534,7 +565,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1057 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1087 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -549,7 +580,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1057
+assert len(files) == 1087
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
