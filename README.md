@@ -16,9 +16,9 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 - [Two-beam lower bound and physical comparison](Beams/Results.lean)
 - [Conditional variances and explicit Taylor remainders](Beams/Moments.lean)
 
-## Sharp all-time constant under investigation
+## Sharp all-time constant
 
-The equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` for all `d ≥ 2` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). In dimension two the [unconditional bounds](#unconditional-planar-bounds-and-the-remaining-window) leave a six-point test on a restricted interval. The following reductions use the same normalization and preserve the full class of initial data.
+**[The sharp uniform constant over all positive times is 3 in dimension two](Sharp/Planar28Exact.lean)**. The fixed-time bound can be strictly smaller. See the [proof outline and theorem statements](#sharp-planar-constant-at-all-positive-times). For `d ≥ 3`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below trace the proof in stages. Intermediate tests and conditional statements in dimension two are superseded by the final planar theorem.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -425,7 +425,7 @@ Write `s = 1 - exp(-2t)`. The following results use the same normalization and m
 - `Planar.near_rank_one` gives the exact all-time supremum 3 for every sufficiently narrow positive-width neighborhood of the rank-one covariance cone in the [smooth class](Sharp/TubeClass28.lean). The theorem guarantees a common positive width without specifying a numerical value.
 - [The signed Gaussian calculation](Sharp/PlaneHeat28Window.lean) retains a variance term before applying Young's inequality. For a standardized moment flow with smallest initial diffusivity δ, `Planar.necessary` shows that any violation requires `s < 3/25` and `5s³/4 < δ < s(3/5 - 4s) ≤ 9/400`. The upper cutoff 9/400 concerns possible violations. The width in the neighborhood theorem is a separate existential constant.
 
-The equivalence `Planar.physical` preserves the original production and quantification over positive times. It suffices to check the [remaining six-point test](Sharp/PlaneHeat28Original.lean) with both time and diffusivity bounded away from zero. The unrestricted planar equality is still open in this formalization.
+The equivalence `Planar.physical` preserves the original production and quantification over positive times. It suffices to check the [remaining six-point test](Sharp/PlaneHeat28Original.lean) with both time and diffusivity bounded away from zero. The [final planar theorem](Sharp/Planar28Exact.lean) settles this test.
 
 ### A single-label obstruction and a finite sufficient test
 
@@ -494,7 +494,7 @@ reduces that estimate to a four-term entropy difference at two strictly
 positive times. Its near-zero boundary argument only needs a one-sided
 increment estimate. [TiltMixed.moment_bound](Sharp/TiltMixed28Square.lean)
 gives a posterior fluctuation bound retaining a mixed fourth moment.
-These reductions leave the positive-time tests open.
+The finite-mixture argument below handles these positive-time tests.
 
 ### The planar estimate from finite mixtures
 
@@ -515,10 +515,7 @@ fixed. The rate allowance is
 argument suffice. For the entropy one only has to pass the four corner
 values, and the statistics may be evaluated along moving points.
 [TiltMixed.sufficient](Sharp/TiltMixed28Pass.lean) states the precise
-remaining implication. The finite-mixture differentiation, Gaussian
-moment identities, bounds along the rotation paths, convergence of
-their statistics, and identification with the physical entropy still
-have to be supplied for the approximations.
+implication used below.
 
 [Transverse28Finite](Sharp/Transverse28Finite.lean) proves invariance
 of a linear law under orthogonal maps fixing the axis when the initial
@@ -576,11 +573,6 @@ continuous generator on a compact set of frequencies.
 derives the pointwise score derivative under component identities.
 [Transverse28Cancel](Sharp/Transverse28Cancel.lean) removes transverse
 angular terms in the weak equation under rotational invariance.
-
-The planar sharp bound still needs the entropy derivatives for the
-concrete Gaussian family and convergence of the entropy increments
-to those of the physical solution. The global sharp constant remains open
-in this formalization.
 
 ### Differentiation of the finite rotation paths
 
@@ -650,9 +642,42 @@ generator. Its norm is at most `(1 + 2 R) (1 + |v|²)` for squared
 frequencies at most `R`. [Pulse.jump_expected](Sharp/Pulse28Jump.lean)
 integrates the identity. [Pulse.physical_iteration](Sharp/Pulse28Physical.lean)
 converts the joint continuity and time remainder tests into convergence
-of the Fourier recursion for each starting point. The last theorem is
-conditional. Establishing both tests and relating the recursion to the
-finite mixture measures are separate steps.
+of the Fourier recursion for each starting point. Both tests and the connection to
+the finite mixture measures are proved in the final step below.
+
+### Sharp planar constant at all positive times
+
+[Planar28Exact](Sharp/Planar28Exact.lean) proves both
+`Landau.Velocity.Twin.bestConstant 2 = 3` and
+`Landau.Paper.TwoBeamAudit.allTimes 2 = 3`. The second expression
+takes the supremum in the extended nonnegative reals throughout.
+For every solution in [testData](Beams/Statement.lean) and every
+$t>0$, the bound is
+$$
+(e^{2t}-1) D(f_t) \le 3 .
+$$
+There is no covariance cutoff or extra moment assumption.
+`Planar.weak_bound` includes normalized measure data.
+For each $\varepsilon>0$ and all sufficiently small $t>0$,
+`Planar.approach` supplies a smooth strictly positive admissible datum
+with scaled production above $3-\varepsilon$. The datum may depend
+on $t$ and $\varepsilon$.
+
+Two arguments discharge the hypotheses of [Arc.planar_of_weak](Sharp/Arc28Plane.lean).
+
+* [Arc.Bayes.calculus](Sharp/Arc28Done.lean) justifies differentiating the finite
+  Gaussian mixtures. A local integrable bound controls the mixed derivative
+  even when the branch likelihoods are small.
+* [Pulse.physical_weak](Sharp/Pulse28Conclusion.lean) identifies the limit
+  by characteristic functions. The [tree identity and joint continuity](Sharp/Pulse28Actual.lean),
+  the [time-integrated equation](Sharp/Pulse28Equation.lean) and a
+  [uniform first-order estimate](Sharp/AngleLaw28Time.lean) imply convergence
+  for the physical kernel starting at each velocity. The entropy limit
+  then follows from the variation and second-moment estimates above.
+
+The equality in every dimension $d\ge 3$ remains an open goal of this
+formalization. The all-dimensional sharp short-time limit already applies
+in that range.
 
 ## Radial supremum with an initial cap
 
@@ -664,7 +689,7 @@ The theorem `rough_optimal` gives the value `u E / (1 + (1 - u) E / d)` for fini
 
 In namespace `Landau.Velocity.Twin`, `bestConstant d` is the supremum over `t > 0` of `(exp (2*t) - 1) * S_d(t)`. Here `S_d` takes all smooth, strictly positive initial densities of mass one, mean zero and second moment `d`. For every `d ≥ 2`, `proposition_eight` proves `d + 1 ≤ bestConstant d ≤ Improved.bound d`. The theorem `paper_necessary` proves the same necessary lower bound on any candidate denominator in the full mass-dependent comparison, including infinite starting production.
 
-For each `0 < h < 1`, `beam_family` supplies a solution starting from two equally weighted Gaussians with covariance `h² I` and centers `±√(d(1-h²)) eᵢ`. Integrated production from `h` to `1` is at least `(d+1)/2 * log(1/h) - K` with `K` independent of `h`. The proof uses [Gaussian smoothing](Beams/Smooth.lean), [rescaled second moments](Beams/Scale.lean), [entropy estimates at both endpoints](Beams/Entropy.lean) and [the logarithmic integral bound](Beams/Integral.lean). It does not use the earlier pointwise short-time lower bound. The variance formulas and their remainders are checked separately. The optimal value of the all-time constant remains undetermined.
+For each `0 < h < 1`, `beam_family` supplies a solution starting from two equally weighted Gaussians with covariance `h² I` and centers `±√(d(1-h²)) eᵢ`. Integrated production from `h` to `1` is at least `(d+1)/2 * log(1/h) - K` with `K` independent of `h`. The proof uses [Gaussian smoothing](Beams/Smooth.lean), [rescaled second moments](Beams/Scale.lean), [entropy estimates at both endpoints](Beams/Entropy.lean) and [the logarithmic integral bound](Beams/Integral.lean). It does not use the earlier pointwise short-time lower bound. The variance formulas and their remainders are checked separately. The [planar upper bound](Sharp/Planar28Exact.lean) matches the lower bound in dimension two.
 
 [Statement audit](Beams/Statement.lean) defines the two suprema directly using `Landau.Paper.Solution` and `Landau.Paper.production` in the extended nonnegative reals. In namespace `Landau.Paper.TwoBeamAudit`, `same_class` and `same_production` identify the admissible data and the fixed-time supremum. The theorems `same_constant` and `extended_bounds` identify the all-time constant and prove both bounds and finiteness.
 
@@ -672,12 +697,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1553 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1570 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `f22774b3bab48101fae855f23cf395503fb33bf8bc0078083462ca7f073e87b1` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `11bc538f30e1d6c4ca9d59a96f6c35ac1c145619fab015459d000a2e9076aa48` |
+| SHA256SUMS itself | `d35fec0a3faa5c63a6b27fe2fdaf1f8987541497174f81503e321d202ad44754` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `833c58cb7841645e822a0a0a2d3420df00c09603a7b92c5fd033c7044b166377` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -692,7 +717,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1212 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1229 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -707,7 +732,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1212
+assert len(files) == 1229
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
