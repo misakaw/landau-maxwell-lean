@@ -18,7 +18,7 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 
 ## Sharp all-time constant
 
-**[The sharp uniform constant over all positive times is 3 in dimension two](Sharp/Planar28Exact.lean)**. The fixed-time bound can be strictly smaller. See the [proof outline and theorem statements](#sharp-planar-constant-at-all-positive-times). In dimension three, [the sharp bound 4 holds for all data at short times and near lines at all times](Sharp/Early28Result.lean). For `d ≥ 3`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below trace the proof in stages. Intermediate tests and conditional statements in dimension two are superseded by the final planar theorem.
+**[The sharp uniform constant over all positive times is 3 in dimension two](Sharp/Planar28Exact.lean)**. The fixed-time bound can be strictly smaller. See the [proof outline and theorem statements](#sharp-planar-constant-at-all-positive-times). In dimension three, [the sharp bound 4 holds for all data at short times and near lines at all times](Sharp/Early28Result.lean). The bound also holds [for all data from time log(16/15) onward and in two explicit covariance ranges](Sharp/Charge28Result.lean). For `d ≥ 3`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below trace the proof in stages. Intermediate tests and conditional statements in dimension two are superseded by the final planar theorem.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -870,6 +870,47 @@ the optimal uniform constant for normalized weak solutions with
 line-supported initial data in dimension four is 5. This conclusion
 concerns exact line support and a short interval.
 
+### An explicit positive-time bound in dimension three
+
+For **every normalized weak solution** the upper bound 4 now holds at
+all $t\ge\log(16/15)$, about 0.06454. The [same theorem for the
+original smooth class](Sharp/Charge28Result.lean) uses the extended-real
+production and the factor $\exp(2t)-1$.
+
+Set $x=1-e^{-t}$ and $\delta=(3-\lambda_{\max})/2$, with $\lambda_{\max}$
+the greatest initial principal temperature. At every positive time the
+bound holds if
+
+$$
+\delta\le x^3 \quad\text{or}\quad \delta\ge(9/10)x-11x^2 .
+$$
+
+In particular $\delta\ge81/4400$ suffices at all times. The
+[coordinate-free test](Sharp/Charge28Weak.lean) uses the initial energy
+orthogonal to a unit direction. Its minimum is $2\delta$.
+
+The [scalar comparison](Sharp/Charge28Cloud.lean) uses a heat correction,
+the two transverse terms [combined before estimation](Sharp/Toll28.lean)
+and a [terminal projection](Sharp/Prompt28Bound.lean). The differential
+and terminal inequalities are certified over whole intervals.
+[Integer digit bounds](Sharp/Digits28Calc.lean) and [four polynomial
+checks](Sharp/Digits28Grid.lean) let the kernel check the signs by exact
+arithmetic.
+
+For some $a,b>0$, a strict violation of the all-time conjecture is
+[equivalent](Sharp/Charge28Result.lean) to a strict violation on an
+ordinary standardized probability law with at most ten atoms satisfying
+
+$$
+a<t<\log(16/15),\qquad
+\max\{b,x^3\}<\delta<(9/10)x-11x^2.
+$$
+
+The [closed parameter set](Sharp/Charge28Lens.lean) also allows energy
+at vanishing weights. The maximum of 4 and the scores on that compact
+set is [exactly the all-time constant](Sharp/Charge28Peak.lean).
+Bounding that remaining maximum by 4 is still open in this proof.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -888,12 +929,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1796 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1833 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `728369dc57005990fa4c7b2797ac0e6143107ac5d6bb3dd370538c508ca07d85` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `db32988bad6b907d2ce39361a2225cb992abe38f1631bc0fcd5200e5ca55e355` |
+| SHA256SUMS itself | `0068efde03af6567ff3e08191988abd20e0d56f34cc90292f8f956bd1ab0fd2e` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `0db43df4cea04a48988f636627dd14895035ac8feb6e77f483e6b835efa586b1` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -908,7 +949,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1455 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1492 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -923,7 +964,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1455
+assert len(files) == 1492
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
