@@ -18,7 +18,7 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 
 ## Sharp all-time constant under investigation
 
-The equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` for all `d ≥ 2` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The following reductions use the same normalization and preserve the full class of initial data.
+The equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` for all `d ≥ 2` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). In dimension two the [unconditional bounds](#unconditional-planar-bounds-and-the-remaining-window) leave a six-point test on a restricted interval. The following reductions use the same normalization and preserve the full class of initial data.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -414,6 +414,19 @@ Put `S = 1 − exp(−2t)` and keep the preceding notation. [ShiftInformation28]
 
 [PlaneBox28Strip](Sharp/PlaneBox28Strip.lean) gives a conditional equivalence for the original extended-real production on the smooth class. It suffices to test standardized initial laws on at most six points with `5ε/12 < s < 3/10` and `max(ε, s³/2) < δ < min(1/6, 12s/5)`, where δ is the smallest initial diffusivity and ε is a fixed positive constant supplied by the theorem. There are no equal-weight or radius restrictions. [PlaneBox28Sharp](Sharp/PlaneBox28Sharp.lean) also treats a uniform neighborhood of rank-one covariance under the same conditions. These two results take three explicit inputs from [PlaneMix28Application](Sharp/PlaneMix28Application.lean), namely comparison for the actual beam residuals, convexity under diagonal mixing and propagation from `s = 9/25`. Checking the scalar supersolutions alone does not supply those inputs.
 
+### Unconditional planar bounds and the remaining window
+
+[PlaneProof28](Sharp/PlaneProof28.lean) discharges all three inputs of the previous reduction. The [two exact differential equations](Sharp/PlaneODE28HasDeriv.lean) and [continuity at zero](Sharp/PlaneCert28Initial.lean) establish comparison for the true rank-one residuals. [ClockConvex28](Sharp/ClockConvex28.lean) proves convexity at each fixed projection coefficient in every dimension. [PlaneLate28](Sharp/PlaneLate28.lean) proves propagation in dimension two from any starting time with `s ≥ 9/25`.
+
+Write `s = 1 - exp(-2t)`. The following results use the same normalization and make no higher-moment assumption.
+
+- `Planar.early` bounds the full smooth-class supremum by 3 at all sufficiently small positive times. The time threshold is uniform over initial data.
+- `Planar.original_after` gives the upper bound 3 for the original extended-real supremum at every time with `s ≥ 3/25`.
+- `Planar.near_rank_one` gives the exact all-time supremum 3 for every sufficiently narrow positive-width neighborhood of the rank-one covariance cone in the [smooth class](Sharp/TubeClass28.lean). The theorem guarantees a common positive width without specifying a numerical value.
+- [The signed Gaussian calculation](Sharp/PlaneHeat28Window.lean) retains a variance term before applying Young's inequality. For a standardized moment flow with smallest initial diffusivity δ, `Planar.necessary` shows that any violation requires `s < 3/25` and `5s³/4 < δ < s(3/5 - 4s) ≤ 9/400`. The upper cutoff 9/400 concerns possible violations. The width in the neighborhood theorem is a separate existential constant.
+
+The equivalence `Planar.physical` preserves the original production and quantification over positive times. It suffices to check the [remaining six-point test](Sharp/PlaneHeat28Original.lean) with both time and diffusivity bounded away from zero. The unrestricted planar equality is still open in this formalization.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -432,12 +445,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1327 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1360 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `1168084d40826b1e6c7c3eacddc21aed75d26929b83b5b1641205df65130a14a` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `dc9eae93f7d175d2385d30259cc9109baef6d3f64e04bb128f2bc0c37b215a49` |
+| SHA256SUMS itself | `b6d5b7ad2df07ef02f18db93729f1590709704417d8f2f578207ae47d3538547` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `b6f62d157b24bb8b69ecb7951edf90c564dafbb6a1bc182d811e825dd10c0288` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -452,7 +465,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 986 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1019 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -467,7 +480,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 986
+assert len(files) == 1019
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
