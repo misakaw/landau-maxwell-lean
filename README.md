@@ -609,8 +609,28 @@ quadratic score. [AngleLaw28FourierLaw](Sharp/AngleLaw28FourierLaw.lean)
 proves uniform Euler error estimates for the Fourier weak equation
 given joint continuity of the generator.
 
-The identities on individual paths do not yet establish differentiation
-of the entropy integral or its convergence to the physical entropy.
+### Entropy of the finite mixtures and the planar limit
+
+[Arc.analytic_integrals](Sharp/Arc28Gaussian.lean) evaluates the Gaussian
+integrals entering the moment estimate. [Arc.Slide.derivative](Sharp/Arc28Action.lean)
+differentiates the entropy when the component means move linearly. The
+proof translates each component to a fixed integration variable, supplies
+a common integrable bound and cancels the mean score by integration by
+parts. [Arc.entropy_line](Sharp/Arc28First.lean) applies the result to every
+positive finite tree depth.
+
+[Arc.physical_bv](Sharp/Arc28EnsembleBV.lean) bounds the spatial variation
+independently of tree depth. Together with the second moment identity this
+gives [entropy convergence under weak convergence](Sharp/Arc28Weak.lean).
+[Arc.kernel_order](Sharp/Arc28OrderLaw.lean) transfers the result to either
+choice of principal axis by uniqueness for the weak equation.
+
+[Arc.planar_of_weak](Sharp/Arc28Plane.lean) deduces the planar equality from
+two explicit hypotheses. The weak limit must be the physical kernel, and
+the finite trees must satisfy the derivative and integrability conditions
+in [FiniteCalculus](Sharp/Arc28Sharp.lean). The mixed derivative, its
+integrability estimates and the identification of the weak limit still
+need to be supplied.
 
 ## Radial supremum with an initial cap
 
@@ -630,12 +650,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1506 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1527 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `e66872fe6538e5b6fcc85c6649f8384d365946b6f7fbbcc3be8310adf44e28a4` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `b1a1488148156beaa8527b357d37946523d773bda7401302e1cd8e1b427a9275` |
+| SHA256SUMS itself | `cbc6af91c33d6fac0d88221f758b11563edea998db833053a2dcdc24b80e06f3` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `c8493aae69daa17bf15036d24c634677d99b74abec3d754ab115cd418585d54c` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -650,7 +670,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1165 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1186 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -665,7 +685,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1165
+assert len(files) == 1186
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
