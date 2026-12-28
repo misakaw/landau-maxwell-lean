@@ -911,6 +911,40 @@ at vanishing weights. The maximum of 4 and the scores on that compact
 set is [exactly the all-time constant](Sharp/Charge28Peak.lean).
 Bounding that remaining maximum by 4 is still open in this proof.
 
+### A necessary entropy increase for a three-dimensional violation
+
+In the remaining region above, fix a principal axis $k$ of highest
+temperature. Let $H_i(s)=\int p_{i,s}\log p_{i,s}$ where $p_{i,s}$
+is the transition density at time $t$ from $v_{i,k}e_k+s v_{i,\perp}$.
+The time-dependent diffusion coefficients stay fixed at those of the
+initial law, even when $s$ varies. The sign convention for $H_i$ is the
+negative of differential entropy.
+
+For a finite initial law with weights $p_i$, the
+[shifted estimate](Sharp/Slide28Cloud.lean) proves the cap 4 whenever
+$$
+\sum_i p_i H_i'(1)\le\left(\frac{1}{12x}+4\right)\delta .
+$$
+A [centered displacement estimate](Sharp/Slide28Step.lean) gives a
+second sufficient condition involving only two evaluations per label,
+$$
+\sum_i p_i\{H_i(9/8)-H_i(1)\}\le\left(\frac{1}{192x}+\frac12\right)\delta .
+$$
+
+[Slide.reduction](Sharp/Slide28Reduction.lean) proves that a global
+violation would yield a violating law with at most ten atoms where
+both inequalities fail. Moreover, some label of that law satisfies,
+with $u=|v_{i,\perp}|^2$ and a universal $A>0$,
+$$
+|v_{i,k}|<A,\qquad \delta^2 x<u<1024 x,\qquad
+H_i(9/8)-H_i(1)>
+\left(\frac{1}{768x}+\frac{3}{16}\right)u+\frac{\delta}{8}.
+$$
+The bound on the axial coordinate is existential and concerns that
+one label. The converse in the formal equivalence retains the strict
+production inequality. An entropy increase alone would not establish
+a counterexample. Ruling out the remaining violations is open here.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -929,12 +963,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1833 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1856 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `0068efde03af6567ff3e08191988abd20e0d56f34cc90292f8f956bd1ab0fd2e` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `0db43df4cea04a48988f636627dd14895035ac8feb6e77f483e6b835efa586b1` |
+| SHA256SUMS itself | `65a46d7ab3a409c8b5dcb558e2756b31fdb33821d8b1b1d1e7a3dcce79d35e05` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `33ee2609418218abe0a43e8d0d247e91da0dc2203a7bb42a2972ffde1ac5318e` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -949,7 +983,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1492 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1515 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -964,7 +998,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1492
+assert len(files) == 1515
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
