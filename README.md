@@ -18,7 +18,7 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 
 ## Sharp all-time constant
 
-**[The sharp uniform constant over all positive times is 3 in dimension two](Sharp/Planar28Exact.lean)**. The fixed-time bound can be strictly smaller. See the [proof outline and theorem statements](#sharp-planar-constant-at-all-positive-times). For `d ≥ 3`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below trace the proof in stages. Intermediate tests and conditional statements in dimension two are superseded by the final planar theorem.
+**[The sharp uniform constant over all positive times is 3 in dimension two](Sharp/Planar28Exact.lean)**. The fixed-time bound can be strictly smaller. See the [proof outline and theorem statements](#sharp-planar-constant-at-all-positive-times). For dimension three, [all initial laws supported on a line](#initial-laws-on-a-line-in-dimension-three) satisfy the bound 4. For `d ≥ 3`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below trace the proof in stages. Intermediate tests and conditional statements in dimension two are superseded by the final planar theorem.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -86,7 +86,7 @@ The new all-time estimate [middle_cap](Sharp/MiddleCap.lean) holds whenever the 
 
 This gives the proposed bound through the range `3 n² s/2 ≤ δ`, and for all times when `9 n² ≤ 16 δ - (8/3) δ²`. For example, [high_band](Sharp/WideTemperature.lean) suffices if `d ≥ 40` and every initial temperature is at most `1 + (d-1)/3`. Without any positive lower bound on initial diffusivities, a cap valid at any time from `log(10)/2` onward propagates forward.
 
-[core_tests_iff](Sharp/Core.lean) is an equivalence between the original sharp equality and the remaining tests on finitely supported initial measures. The time and covariance restrictions are consequences of the preceding bounds. The equivalence still requires proving the tests in this region, including the case of rank-one covariance. All six modules in this step passed compilation and kernel replay.
+[core_tests_iff](Sharp/Core.lean) is an equivalence between the original sharp equality and the remaining tests on finitely supported initial measures. The time and covariance restrictions are consequences of the preceding bounds. The later [three-dimensional line theorem](Sharp/Beam28Weak.lean) discharges the rank-one case of this test in dimension three. All six modules in this step passed compilation and kernel replay.
 
 ### A uniform additive upper bound in all dimensions
 
@@ -703,6 +703,37 @@ propagates the bound $d+1$ from an actual positive time $a$ with
 $1-e^{-2a}\ge 4/5$ to every later time for normalized weak solutions.
 The bound at $a$ is an explicit hypothesis.
 
+### Initial laws on a line in dimension three
+
+[Dual.Three.supported](Sharp/Beam28Weak.lean) proves
+$(e^{2t}-1)D(t)\le 4$ for **every positive time** for normalized weak solutions
+in dimension three whose initial velocities lie almost surely on a line
+through the origin. The direction is arbitrary. The same file gives the
+equivalent zero-transverse-energy form and the principal-axis version.
+The initial law may have unbounded support. No density or entropy bound at
+time zero is required for this statement. Positive transverse variance
+remains outside this theorem.
+
+[Dual.rich](Sharp/Beam28Rich.lean) proves the analytic hypotheses of the
+polynomial comparison in every dimension $d\ge 2$. It uses the actual
+[tagged moment equations](Sharp/MomentLaw28PolyLaw.lean), exponential
+moments and the [Fourier test for gradient closure](Sharp/GradDense28DetectFinal.lean).
+For a line in dimension three the [early comparison](Sharp/Beam28Three.lean)
+ends at $1-e^{-t}=13/50$. The [late estimate](Sharp/FastLate28D3Actual.lean)
+propagates the bound from $1-e^{-2t}=1131/2500$.
+[The endpoints coincide](Sharp/Beam28Gate.lean). The
+[finite-support reduction](Sharp/Beam28Lift.lean) preserves each diagonal
+second moment, and [the change of frame](Sharp/Beam28Frame.lean) returns
+to the original coordinates.
+
+For more general initial laws, [Dual.Turn.physical](Sharp/Coupon28Actual.lean)
+keeps an explicit cost for removing angular terms in the transverse block.
+It requires equal transverse comparison weights and a scalar cost inequality.
+[The extra cost](Sharp/Coupon28Exposure.lean) tends to zero at fixed time
+and fixed weights as the least diffusivity tends to zero.
+[Ray.action_rate](Sharp/Ray28Action.lean) transports the derivative with
+respect to the initial label along the forced polynomial equation.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -721,12 +752,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1613 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1688 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `dd8e46b1a1d7e27d754e76cedac19ada079a01284cb6166ce6511b6775703f3c` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `0bbfb895fadb44e102d43f026b6eb32ae0d60f592e13c68cc34aa6d68e026ab0` |
+| SHA256SUMS itself | `7c5a1cece76f76a112515b3473fb02abfa058dd564c47cd9472cf017eba2cde8` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `04baaa2d6eb0a844a10f30257945bf2d3ed6cac2cb4b8cd59c64422f7963d437` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -741,7 +772,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1272 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1347 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -756,7 +787,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1272
+assert len(files) == 1347
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
