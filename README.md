@@ -408,6 +408,12 @@ Put `S = 1 − exp(−2t)` and keep the preceding notation. [ShiftInformation28]
 
 [BlurReduction28](Sharp/BlurReduction28.lean) reduces a sharp uniform short-time upper bound in dimension two to two explicit input estimates. These are [ScoreControl](Sharp/BlurUniform28.lean) for the averaged kernel information and [ReferenceBounds](Sharp/BlurRails28.lean) for the two rank-one linear-clock residuals. Subject to these estimates, the reduction proves a margin of `(2/25)(exp(2t) - 1)` when the least diffusion is at most `(1 - exp(-2t))/10000`. The conclusion covers arbitrary moment flows. The reduction itself leaves the two estimates open and makes no all-time claim.
 
+### Planar comparison and the six-point test
+
+[BlurControl28](Sharp/BlurControl28.lean) proves the score estimate used above. [PlaneCert28Strict](Sharp/PlaneCert28Strict.lean) checks two strict differential inequalities for explicit supersolutions and a strict information margin when `0 < 1 - exp(-t) ≤ 1/5`. [PlaneBox28Combine](Sharp/PlaneBox28Combine.lean) certifies the scalar upper bound in four regions by polynomial identities, including all `3/10 ≤ s ≤ 9/25` with `s = 1 - exp(-2t)`.
+
+[PlaneBox28Strip](Sharp/PlaneBox28Strip.lean) gives a conditional equivalence for the original extended-real production on the smooth class. It suffices to test standardized initial laws on at most six points with `5ε/12 < s < 3/10` and `max(ε, s³/2) < δ < min(1/6, 12s/5)`, where δ is the smallest initial diffusivity and ε is a fixed positive constant supplied by the theorem. There are no equal-weight or radius restrictions. [PlaneBox28Sharp](Sharp/PlaneBox28Sharp.lean) also treats a uniform neighborhood of rank-one covariance under the same conditions. These two results take three explicit inputs from [PlaneMix28Application](Sharp/PlaneMix28Application.lean), namely comparison for the actual beam residuals, convexity under diagonal mixing and propagation from `s = 9/25`. Checking the scalar supersolutions alone does not supply those inputs.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -426,12 +432,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 1284 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 1327 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `0685b35598482393e58c980104c26fd02accbd11f5ca4297e708dc17db90bb3d` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `a1fc125a2cfcef23bf89e6affd958f6a4eebe8d83760200f31b571177d62688e` |
+| SHA256SUMS itself | `1168084d40826b1e6c7c3eacddc21aed75d26929b83b5b1641205df65130a14a` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `dc9eae93f7d175d2385d30259cc9109baef6d3f64e04bb128f2bc0c37b215a49` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -446,7 +452,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 943 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 986 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -461,7 +467,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 943
+assert len(files) == 986
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
