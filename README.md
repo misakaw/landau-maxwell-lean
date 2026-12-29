@@ -17,13 +17,13 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 - [Conditional variances and explicit Taylor remainders](Beams/Moments.lean)
 - [Sharp planar constant](Sharp/Planar28Exact.lean) and [sharp three-dimensional constant](Sharp/Spatial29Exact.lean)
 - [Sharp initial interval in every dimension](Sharp/SplitHeat29TangentExact.lean) and [stability near lines](Sharp/Peak29FixedCombined.lean)
-- [All initial data on an explicit interval](Sharp/SplitHeat29BandExact.lean)
+- [All initial data on an explicit interval](Sharp/SplitHeat29BandExact.lean) and [a transverse energy criterion](Sharp/SplitHeat29WingExact.lean)
 
 ## Sharp all-time constant
 
 **The sharp uniform constant over all positive times is [3 in dimension two](Sharp/Planar28Exact.lean) and [4 in dimension three](Sharp/Spatial29Exact.lean).** In both dimensions the proof gives the upper bound on normalized weak solutions, including singular initial data. Smooth positive solutions approach the constant as time tends to zero. See the [planar proof](#sharp-planar-constant-at-all-positive-times) and the [three-dimensional proof](#sharp-constant-at-all-positive-times-in-dimension-three).
 
-For `d ≥ 4`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal here. The [two-beam lower bound](Beams/Results.lean) and the [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) hold in every dimension `d ≥ 2`. The [sharp bound for all data on a uniform initial interval](Sharp/SplitHeat29TangentExact.lean) also holds in every dimension `d ≥ 2`. For `d ≥ 4` a [strict improvement near a line](Sharp/Peak29FixedCombined.lean) holds up to time `1/5`. The [unrestricted upper bound](Sharp/SplitHeat29BandExact.lean) holds for `1/10 ≤ 1 − exp(−2t) ≤ 1/3`. At every fixed positive time the supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below record the intermediate stages. Conditional reductions in dimensions two and three lead to the unconditional theorems linked above.
+For `d ≥ 4`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal here. The [two-beam lower bound](Beams/Results.lean) and the [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) hold in every dimension `d ≥ 2`. The [sharp bound for all data on a uniform initial interval](Sharp/SplitHeat29TangentExact.lean) also holds in every dimension `d ≥ 2`. For `d ≥ 4` a [strict improvement near a line](Sharp/Peak29FixedCombined.lean) holds up to time `1/5`. The [unrestricted upper bound](Sharp/SplitHeat29BandExact.lean) holds for `1/10 ≤ 1 − exp(−2t) ≤ 1/3`. For `0 < t ≤ 1/5`, a [possible violation](Sharp/SplitHeat29WingExact.lean) must have less than `1/320` of the energy transverse to some line. At every fixed positive time the supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below record the intermediate stages. Conditional reductions in dimensions two and three lead to the unconditional theorems linked above.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -1412,6 +1412,31 @@ polynomial inequalities on a closed parameter region and treats zero
 transverse energy within the same argument. Larger diffusivities are
 covered by the [moving temperature bound](Sharp/RampEarly.lean).
 
+### A transverse energy criterion at short times
+
+For $d\ge 2$ write $y=1-e^{-2t}$ and let $E(w)$ denote the initial
+mean squared distance from the line through a unit vector $w$.
+For $0<y\le1/3$ the upper bound $d+1$ holds if
+$8E(w)\ge d\,y(1-10y)$ for every unit $w$. In particular, $E(w)\ge d/320$
+for every unit $w$ suffices throughout this interval. This follows
+by maximizing the quadratic at $y=1/20$.
+
+[Wing.all_weak and Wing.physical_bound](Sharp/SplitHeat29WingExact.lean)
+apply to normalized weak solutions and to the original smooth data,
+respectively. For $d\ge4$, [Wing.failure](Sharp/SplitHeat29WingExact.lean)
+combines this estimate with the strict improvement near a line. A violation
+at $0<t\le1/5$ requires $0<y<1/10$ and **one** direction satisfying
+$b_d<E(w)<d\,y(1-10y)/8\le d/320$, where $b_d>0$ is independent of
+the solution. The proof does not show that this interval is empty.
+
+The [hot heat coefficient](Sharp/SplitHeat29WingScheme.lean) uses
+both the minimum initial diffusivity and the running clock. The
+[scalar estimate](Sharp/SplitHeat29WingSweep.lean) and
+[terminal comparison](Sharp/SplitHeat29WingFinish.lean) use
+[five polynomial certificates](Sharp/Pack29WingCert.lean). The
+[passage to arbitrary weak data](Sharp/SplitHeat29WingWeak.lean)
+preserves the initial principal moments.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1430,12 +1455,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2517 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2548 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `2fdfa873fa19286a5b65c3989c6dae9027535cfa2285ed9aa108c2093d5ae354` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `89191f4e3fb8e781a5b3925ccf3aee36bb312f2efcb46760a5fd2188d2084eb7` |
+| SHA256SUMS itself | `8aa50a1e2b74c8aa9acb8caeed06859b9e019e587716d816df4072b8e50f4d70` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `57ab0e2e8d0b2e49f2aafa5303e6ac579413675cd53f64a91640c7ee9dc20325` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1450,7 +1475,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2176 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2207 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1465,7 +1490,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2176
+assert len(files) == 2207
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
