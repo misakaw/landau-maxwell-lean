@@ -15,10 +15,13 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 - [Explicit limit, finite witness, and comparison of theorem types](Review/Checks.lean)
 - [Two-beam lower bound and physical comparison](Beams/Results.lean)
 - [Conditional variances and explicit Taylor remainders](Beams/Moments.lean)
+- [Sharp planar constant](Sharp/Planar28Exact.lean) and [sharp three-dimensional constant](Sharp/Spatial29Exact.lean)
 
 ## Sharp all-time constant
 
-**[The sharp uniform constant over all positive times is 3 in dimension two](Sharp/Planar28Exact.lean)**. The fixed-time bound can be strictly smaller. See the [proof outline and theorem statements](#sharp-planar-constant-at-all-positive-times). In dimension three, [the sharp bound 4 holds for all data at short times and near lines at all times](Sharp/Early28Result.lean). The bound holds [for all data from time log(39/38) onward](Sharp/Boost28Result.lean) and [at all times under a transverse first-moment condition](Sharp/Half28All.lean). For `d ≥ 3`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal in this repository. The two-beam theorem supplies the lower bound. The [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) is proved for the full smooth class. At every positive time the same supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below trace the proof in stages. Intermediate tests and conditional statements in dimension two are superseded by the final planar theorem.
+**The sharp uniform constant over all positive times is [3 in dimension two](Sharp/Planar28Exact.lean) and [4 in dimension three](Sharp/Spatial29Exact.lean).** In both dimensions the proof gives the upper bound on normalized weak solutions, including singular initial data. Smooth positive solutions approach the constant as time tends to zero. See the [planar proof](#sharp-planar-constant-at-all-positive-times) and the [three-dimensional proof](#sharp-constant-at-all-positive-times-in-dimension-three).
+
+For `d ≥ 4`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal here. The [two-beam lower bound](Beams/Results.lean) and the [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) hold in every dimension `d ≥ 2`. At every fixed positive time the supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below record the intermediate stages. Conditional reductions in dimensions two and three lead to the unconditional theorems linked above.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -189,7 +192,7 @@ Let W have q independent standard real Brownian coordinates, and let N be an ind
 
 [PreciseCap2](Sharp/PreciseCap2.lean) and [PreciseCap3](Sharp/PreciseCap3.lean) prove the bound for normalized weak solutions when `s = 1 - exp(-2t)` satisfies `s ≥ 113/200` in dimension two or `s ≥ 108/125` in dimension three. [RefinedWindow](Sharp/RefinedWindow.lean) proves an equivalence between the original sharp equality and the tests left after these exclusions.
 
-The separate axial comparison uses [verified rational inequalities](Sharp/AxialRows.lean) and [a two-component differential comparison](Sharp/CooperativeBound.lean) with continuity at zero. For `x = 1 - exp(-t)`, [PositiveAxial](Sharp/PositiveAxial.lean) covers `0 < x ≤ 9/50` in dimension two and `0 < x ≤ 13/50` in dimension three, conditional on `ResidualFlow` and [ScoreData](Sharp/AxialScores.lean). [AxialCap](Sharp/AxialCap.lean) also requires domination of the physical dissipation by the information quantity in those identities. Deriving these hypotheses for the required flows and controlling all remaining positive times and dimensions are open steps in the formalization. The equality `Twin.bestConstant d = d + 1` remains unproved in this repository.
+The separate axial comparison uses [verified rational inequalities](Sharp/AxialRows.lean) and [a two-component differential comparison](Sharp/CooperativeBound.lean) with continuity at zero. For `x = 1 - exp(-t)`, [PositiveAxial](Sharp/PositiveAxial.lean) covers `0 < x ≤ 9/50` in dimension two and `0 < x ≤ 13/50` in dimension three, conditional on `ResidualFlow` and [ScoreData](Sharp/AxialScores.lean). [AxialCap](Sharp/AxialCap.lean) also requires domination of the physical dissipation by the information quantity in those identities. The final proofs in dimensions two and three use other arguments. The unrestricted equality in higher dimensions remains open in this repository.
 
 The 63 modules in this update passed strict compilation and kernel replay over the pinned imports. The 157 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -205,7 +208,7 @@ The 63 modules in this update passed strict compilation and kernel replay over t
 (9/10 - m/20) (1+m) s / (1 - (1-m)s),    m = 1/(d-1).
 ```
 
-This threshold is 17s/10 in the plane. [NarrowWindow](Sharp/NarrowWindow.lean) takes the minimum with the preceding bounds. In [Cutoff](Sharp/Cutoff.lean), `bounded_short_iff` and `cutoff_iff` each give a two-way reduction of the original sharp equality. The latter leaves the tests on the narrow window with s ≤ 13/16. They include arbitrarily small positive initial diffusivities. These remaining tests are open in Lean.
+This threshold is 17s/10 in the plane. [NarrowWindow](Sharp/NarrowWindow.lean) takes the minimum with the preceding bounds. In [Cutoff](Sharp/Cutoff.lean), `bounded_short_iff` and `cutoff_iff` each give a two-way reduction of the original sharp equality. The latter leaves the tests on the narrow window with s ≤ 13/16. They include arbitrarily small positive initial diffusivities. The tests in dimensions two and three follow from the sharp results above.
 
 The 26 additional modules passed strict compilation and kernel replay over the pinned imports. Across the two updates, 89 modules were checked and the 199 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -237,7 +240,7 @@ The proof applies [relative entropy contraction](Sharp/RelativeShift.lean) and u
 M ≥ (d/2) (√(1 + (4/d) (3 + 1/(2q))) - 1) > 1.
 ```
 
-The test uses all algebraic pairs satisfying [SliceBounds](Sharp/BarrierObstruction.lean) at each time. [ColdOptimum](Sharp/ColdOptimum.lean) constructs an extremizing pair. [ExtremeLimit](Sharp/ExtremeLimit.lean) and [BarrierFloor](Sharp/BarrierFloor.lean) give the obstruction as time tends to zero. The proof allows bounded profiles with no limit at zero. The extremizing pair has no demonstrated realization on a kinetic trajectory. The result limits this comparison method. The sharp constant of the equation remains open in this formalization.
+The test uses all algebraic pairs satisfying [SliceBounds](Sharp/BarrierObstruction.lean) at each time. [ColdOptimum](Sharp/ColdOptimum.lean) constructs an extremizing pair. [ExtremeLimit](Sharp/ExtremeLimit.lean) and [BarrierFloor](Sharp/BarrierFloor.lean) give the obstruction as time tends to zero. The proof allows bounded profiles with no limit at zero. The extremizing pair has no demonstrated realization on a kinetic trajectory. The result limits this comparison method. The unrestricted sharp constant in dimensions four and above remains open in this formalization.
 
 The 29 additional modules passed strict compilation and kernel replay over the pinned imports. Across these three updates, 118 modules were checked and the 256 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -247,7 +250,7 @@ The 29 additional modules passed strict compilation and kernel replay over the p
 
 [CriticalTrajectory](Sharp/CriticalTrajectory.lean) proves `sharp_iff_no_critical_all`. In every dimension d ≥ 2 the original equality is equivalent to the absence of the following type of violation. One fixed standardized initial law supported on at most d²+d+2 points with interior data has a positive lower time and a fixed excess parameter k > 1. For all sufficiently large Gaussian regularization indices n, there is a time above that lower time with s < 13/16 (also s < 271/500 in the plane). The regularized initial law is in the narrow window at the sample time, the regularized scaled dissipation exceeds d + k, and the differential cost exceeds k + k²/d. The precise directional constraints are included in `ActiveSlice`. The sample time may depend on n. No common positive lower diffusivity across input laws is assumed.
 
-Ruling out this sequence remains open. The 3 additional modules passed strict compilation and kernel replay over the pinned imports. Across the four updates, 121 modules were checked and the 263 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
+In dimensions two and three the sharp theorems exclude such sequences. The exclusion in higher dimensions remains open here. The 3 additional modules passed strict compilation and kernel replay over the pinned imports. Across the four updates, 121 modules were checked and the 263 public theorem and lemma queries reported only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Entropy change under couplings of the actual laws
 
@@ -275,7 +278,7 @@ These 29 additional modules passed strict compilation and kernel replay over the
 
 [ChordGlobal](Sharp/ChordGlobal.lean) combines the velocity and score estimates. Its `chord_global_zero` is an unconditional upper bound for a normalized moment flow at every positive time. [ChordSplit](Sharp/ChordSplit.lean) sums the transverse bounds before estimating them. [ChordParabolic](Sharp/ChordParabolic.lean) computes the limits of these upper bounds as the initial covariance approaches rank one with time. The limits concern the bounds and need not be attained by the true scores.
 
-The finer [finite-support estimate](Sharp/ChordTagged.lean) uses the time derivative of a Gaussian convolution of each residual branch. The derivative appears as a hypothesis of `chord_finite_of_deriv`. [TagHeatDerivative27](Sharp/TagHeatDerivative27.lean) handles a Gaussian sample centered at the starting point. [TagHeatAverage](Sharp/TagHeatAverage.lean) allows the Gaussian center to vary independently of that starting point. [StrictBridge](Sharp/StrictBridge.lean) independently proves strict entropy gain in the Brownian model for a positive floor and a positive increment. The uniform upper bound with constant `d+1` remains open in this snapshot.
+The finer [finite-support estimate](Sharp/ChordTagged.lean) uses the time derivative of a Gaussian convolution of each residual branch. The derivative appears as a hypothesis of `chord_finite_of_deriv`. [TagHeatDerivative27](Sharp/TagHeatDerivative27.lean) handles a Gaussian sample centered at the starting point. [TagHeatAverage](Sharp/TagHeatAverage.lean) allows the Gaussian center to vary independently of that starting point. [StrictBridge](Sharp/StrictBridge.lean) independently proves strict entropy gain in the Brownian model for a positive floor and a positive increment. The uniform upper bound with constant `d+1` remains open here for `d ≥ 4`.
 
 All 97 new modules passed strict compilation and Lean kernel replay over their imports. A combined audit of all 455 Sharp modules reported only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -342,7 +345,7 @@ The [parameters](Sharp/PeakFrame28.lean) are at most `d² + d + 2` pairs `(p_k,y
 
 The proof identifies the [Gaussian representation](Sharp/PeakHeat28.lean) and the [two-sided entropy derivative](Sharp/PeakFisher28.lean) at each positive time. [Convergence of the production](Sharp/PeakConverge28.lean) allows both the time and the initial atoms to vary. The [objective is jointly continuous](Sharp/PeakCompactMax28.lean) on the algebraic domain at positive times. [The optimal envelope](Sharp/PeakEnvelopeTime28.lean) extends continuously to zero with value `d+1`.
 
-If `C*_d > d+1`, [attain_fisher](Sharp/PeakCompactMax28.lean) produces a maximizing configuration at a positive time with `1 − exp(−2t) ≤ 13/16`. A maximizing configuration can lie on the boundary, so this does not assert attainment by smooth data. [physical_iff](Sharp/PeakOriginal28.lean) proves both directions of the reduction. The upper bound on the resulting Fisher expression remains open.
+If `C*_d > d+1`, [attain_fisher](Sharp/PeakCompactMax28.lean) produces a maximizing configuration at a positive time with `1 − exp(−2t) ≤ 13/16`. A maximizing configuration can lie on the boundary, so this does not assert attainment by smooth data. [physical_iff](Sharp/PeakOriginal28.lean) proves both directions of the reduction. The unrestricted upper bound on this expression remains open here for `d ≥ 4`.
 
 All 50 new modules passed strict compilation and kernel replay. The axiom check over 6,448 declarations in 635 Sharp modules found only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -364,19 +367,19 @@ The proof uses the [exact second moments](Sharp/CenterMoments28.lean) of a singl
 
 [ThinConcentration28](Sharp/ThinConcentration28.lean) proves a necessary condition for every short-time sequence of original smooth solutions with scaled production tending to $d+1$, from either side. There are unit directions along which the initial mean squared distances to the corresponding lines are $o(t)$. The proof joins a [strict gap on finite positive intervals](Sharp/MovingGap28.lean) with the [large-ratio estimate](Sharp/ThinOuter28.lean). [ThinCap28](Sharp/ThinCap28.lean) also localizes a possible violation to a shrinking range of ratios at small time.
 
-[ShiftTransfer28](Sharp/ShiftTransfer28.lean) gives a conditional criterion for controlling displacement derivatives via fixed secants. [PlaneAxis28](Sharp/PlaneAxis28.lean) computes the planar rank-one residuals for the linear time coupling. A global upper bound of $d+1$ for all positive times remains unproved in this snapshot.
+[ShiftTransfer28](Sharp/ShiftTransfer28.lean) gives a conditional criterion for controlling displacement derivatives via fixed secants. [PlaneAxis28](Sharp/PlaneAxis28.lean) computes the planar rank-one residuals for the linear time coupling. A global upper bound of $d+1$ for higher dimensions remains unproved here.
 
 ### A smaller exact support bound
 
 [PeakReduce28](Sharp/PeakReduce28.lean) and [PeakReduce28Iterate](Sharp/PeakReduce28Iterate.lean) reduce the label count in the compact maximum to `1 + d + d*(d+1)/2` (ten labels in dimension three). For a fixed separating test, a linear dependence among the constant, first moments and symmetric second moments gives a direction in which to vary the weights. Choosing its sign so the test value does not decrease and stopping when a weight reaches zero preserves the entire covariance. Iteration gives a finite witness for every strict violation. Compactness then gives an exact maximum, retaining the energy of zero-mass labels in the limiting covariance.
 
-`Peak.physical_maximum_symmetric` proves equality with the scaled fixed-time supremum over the original smooth data. `Peak.physical_iff_symmetric` gives an equivalent test of the all-time upper bound using the reduced compact parameter space and the same time range. Neither theorem assumes finite support on the original solution side. The all-time bound itself is still open here.
+`Peak.physical_maximum_symmetric` proves equality with the scaled fixed-time supremum over the original smooth data. `Peak.physical_iff_symmetric` gives an equivalent test of the all-time upper bound using the reduced compact parameter space and the same time range. Neither theorem assumes finite support on the original solution side. The all-time bound itself is still open here for `d ≥ 4`.
 
 ### Point kernels and transverse derivatives
 
 [CommonLinear.unique](Sharp/LinearUnique28.lean) gives uniqueness of the linear equation for a fixed continuous, allowed coefficient. Its initial probability law may have any finite second moment. In particular, the prescribed coefficient can be kept fixed while the starting point varies. [LinearPoint28](Sharp/LinearPoint28.lean) and [LinearBoundary28](Sharp/LinearBoundary28.lean) give the Gaussian decomposition and the short-time entropy limit for such kernels.
 
-Write the starting velocity as `a e_j + sqrt(t) z w`, where `w_j = 0`. The entropy convention is `H = ∫ f log f`. [ShiftEven28](Sharp/ShiftEven28.lean) proves reflection symmetry in `z`. [ShiftControl28](Sharp/ShiftControl28.lean) deduces derivative bounds from a sixth-moment bound and an almost-sure bound on the random linear response. These hypotheses concern the response to a velocity perturbation. [ShiftRadial28](Sharp/ShiftRadial28.lean) gives radial monotonicity of the limiting entropy, including zero limiting diffusivity ratio. [ShiftBounded28](Sharp/ShiftBounded28.lean) transfers this to an upper bound tending to zero on positive entropy increments at fixed step, uniformly over compact axial and transverse ranges. This is a short-time assertion. The sharp upper bound at all positive times remains open in the formalization.
+Write the starting velocity as `a e_j + sqrt(t) z w`, where `w_j = 0`. The entropy convention is `H = ∫ f log f`. [ShiftEven28](Sharp/ShiftEven28.lean) proves reflection symmetry in `z`. [ShiftControl28](Sharp/ShiftControl28.lean) deduces derivative bounds from a sixth-moment bound and an almost-sure bound on the random linear response. These hypotheses concern the response to a velocity perturbation. [ShiftRadial28](Sharp/ShiftRadial28.lean) gives radial monotonicity of the limiting entropy, including zero limiting diffusivity ratio. [ShiftBounded28](Sharp/ShiftBounded28.lean) transfers this to an upper bound tending to zero on positive entropy increments at fixed step, uniformly over compact axial and transverse ranges. This is a short-time assertion. The sharp upper bound at all positive times remains open here for `d ≥ 4`.
 
 ### Uniform estimate for transverse velocities
 
@@ -759,8 +762,7 @@ initial diffusivity is at least $ct$. Consequently a
 [hypothetical sequence of violations](Sharp/Vicinity28Needed.lean)
 approaching line data has $t\to0$, scaled production tending to 4, and
 transverse energy $o(t)$ in suitable directions. The directions may vary
-with the data. The [uniform theorem](Sharp/Early28Complete.lean) below removes the ratio condition. The unrestricted three-dimensional bound
-remains to be proved.
+with the data. The [uniform theorem](Sharp/Early28Complete.lean) below removes the ratio condition.
 
 ### Heat and initial-label perturbations
 
@@ -909,7 +911,7 @@ $$
 The [closed parameter set](Sharp/Charge28Lens.lean) also allows energy
 at vanishing weights. The maximum of 4 and the scores on that compact
 set is [exactly the all-time constant](Sharp/Charge28Peak.lean).
-Bounding that remaining maximum by 4 is still open in this proof.
+The [three-dimensional theorem](Sharp/Spatial29Exact.lean) identifies this maximum as 4.
 
 ### A necessary entropy increase for a three-dimensional violation
 
@@ -943,7 +945,7 @@ $$
 The bound on the axial coordinate is existential and concerns that
 one label. The converse in the formal equivalence retains the strict
 production inequality. An entropy increase alone would not establish
-a counterexample. Ruling out the remaining violations is open here.
+a counterexample.
 
 ## A smaller three-dimensional domain and a first-moment criterion
 
@@ -980,7 +982,7 @@ the first-moment test simultaneously. The same exceptional label also obeys
 $$
 \frac{\delta^2(1+48x)^2}{576x}<u<\frac{256x}{(1+48x)^2}.
 $$
-These restrictions do not yet exclude every violation in dimension three.
+The final proof uses a different test to exclude violations throughout this window.
 
 ### A second entropy derivative test in dimension three
 
@@ -1010,9 +1012,8 @@ implies both the sharp constant 4 and the original smooth inequality.
 from three explicit scalar differential identities and bounds. The
 [axial comparison](Sharp/Pivot28Path.lean) requires only a nonpositive
 upper limit at zero and uses the damping term at nonnegative contacts.
-Constructing these paths for the actual kernels is still an open
-formalization step. The all-time equality in dimension three remains
-conditional.
+The proof below constructs approximate paths and takes a limit of
+their terminal derivatives.
 
 ### Closed moment equations for the three-dimensional comparison
 
@@ -1074,9 +1075,9 @@ to the earlier budgets. Further results cover
 [normalization](Sharp/TriGauss28Normalize.lean), [Gaussian moments](Sharp/TriGauss28Moments.lean),
 [the derivative of a Gaussian with moving mean and covariance](Sharp/TriSpeed28Path.lean)
 and [differentiation of finite mixtures under analytic hypotheses](Sharp/TriBayes28Differential.lean).
-The remaining work includes passing from these estimates to the
-three entropy paths and identifying the actual transition kernel.
-The all-time upper bound in dimension three is still conditional.
+These estimates enter the entropy paths through the
+[Gaussian derivative](Sharp/TriEntropy28Differential.lean) and the
+[four moment bounds](Sharp/TriGauss28PosteriorMixedMomentRecord.lean).
 
 ### Finite estimates on compact intervals of positive width
 
@@ -1112,8 +1113,8 @@ remaining entropy estimate to approximate paths with vanishing errors
 and convergence of the terminal entropy derivatives. Bounds for
 [Gaussian posterior fluctuations](Sharp/TriGauss28Posterior.lean)
 and [matrix costs](Sharp/TriSpeed28Cost.lean) support this comparison.
-The construction of the paths and the limiting identification with
-the physical kernels remain to be completed.
+The [limit theorem](Sharp/TriEntropy28Time.lean) identifies the
+terminal derivative with the physical one.
 
 ### Mean and covariance paths on the finite three-dimensional tree
 
@@ -1134,9 +1135,8 @@ bound both terms for the first path. The [physical mean](Sharp/TriMoment28Launch
 is affine in the transverse dilation after rescaling and translation.
 
 The [slope limit](Sharp/Pivot28Support.lean) is conditional on local
-pointwise convergence and a uniform quadratic support. The finite
-tree estimates do not yet establish convergence to the physical
-kernel or the full positive-time upper bound in dimension three.
+pointwise convergence and a uniform quadratic support. These two
+inputs are used to pass from the finite tree to the physical kernel.
 
 ### Entropy slopes and the three-dimensional rotation step
 
@@ -1214,7 +1214,7 @@ The [bounds for the Taylor test](Sharp/TriEntropy28Select.lean)
 are uniform on each closed interval away from zero.
 The [Gaussian envelope](Sharp/TriEntropy28Envelope.lean) uses only
 bounds on the mean, covariance and inverse covariance.
-The equality in this reduction still depends on all three inputs.
+All three inputs are established below.
 
 ### Two heat coefficients in the positive-time comparison
 
@@ -1239,6 +1239,42 @@ $0\le j\le 1/2$, where $j$ represents $1/(d-1)$.
 A finite-time scalar comparison is still needed to deduce the sharp
 bound from this method.
 
+### Sharp constant at all positive times in dimension three
+
+[Spatial29Exact](Sharp/Spatial29Exact.lean) proves
+`Landau.Velocity.Twin.bestConstant 3 = 4` and
+`Landau.Paper.TwoBeamAudit.allTimes 3 = 4`. The entry points in
+`Landau.Sharp.Spatial` separate the following statements.
+
+* `weak_bound` gives the upper bound for every normalized weak solution
+  at every positive time, including solutions with singular initial data.
+* `bound` gives the inequality for the original `testData` class with
+  the entropy production in extended nonnegative reals.
+* `approach` produces a smooth admissible witness within any prescribed
+  positive error of 4 at each sufficiently small positive time.
+  This proves optimality of the uniform constant. The theorem does
+  not assert equality of the fixed-time supremum with 4 at every time.
+* `sharp` and `exact_value` give the equalities for the real and
+  extended-real suprema, respectively.
+
+In the remaining near-line region the proof controls a derivative of
+the entropy under transverse dilation of the initial labels. It uses
+[convergence for the actual law](Sharp/TriEntropy28Time.lean) and
+three finite Gaussian estimates. A [change of variables](Sharp/TriEntropy28Change.lean)
+and the [moving frame](Sharp/TriEntropy28Moving.lean) give the
+[derivative of the score pairing](Sharp/TriEntropy28Differential.lean).
+The [posterior moment bounds](Sharp/TriGauss28PosteriorMixedMomentRecord.lean)
+control the covariance terms. For the angular test, the
+[first derivative](Sharp/TriEntropy28TaylorAngularDerivative.lean)
+equals a [differentiable Gaussian integral](Sharp/TriEntropy28TaylorSlopeValue.lean).
+An integrable bound for its derivative gives the
+[uniform second-order remainder](Sharp/TriEntropy28TaylorFinal.lean).
+
+[TriEntropy28Smooth](Sharp/TriEntropy28Smooth.lean) applies these
+estimates to arbitrary finite clouds. The residual window is a case
+in the proof. Neither its time cutoff nor a covariance restriction
+appears among the hypotheses of the final upper bound.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1249,7 +1285,7 @@ The theorem `rough_optimal` gives the value `u E / (1 + (1 - u) E / d)` for fini
 
 In namespace `Landau.Velocity.Twin`, `bestConstant d` is the supremum over `t > 0` of `(exp (2*t) - 1) * S_d(t)`. Here `S_d` takes all smooth, strictly positive initial densities of mass one, mean zero and second moment `d`. For every `d ≥ 2`, `proposition_eight` proves `d + 1 ≤ bestConstant d ≤ Improved.bound d`. The theorem `paper_necessary` proves the same necessary lower bound on any candidate denominator in the full mass-dependent comparison, including infinite starting production.
 
-For each `0 < h < 1`, `beam_family` supplies a solution starting from two equally weighted Gaussians with covariance `h² I` and centers `±√(d(1-h²)) eᵢ`. Integrated production from `h` to `1` is at least `(d+1)/2 * log(1/h) - K` with `K` independent of `h`. The proof uses [Gaussian smoothing](Beams/Smooth.lean), [rescaled second moments](Beams/Scale.lean), [entropy estimates at both endpoints](Beams/Entropy.lean) and [the logarithmic integral bound](Beams/Integral.lean). It does not use the earlier pointwise short-time lower bound. The variance formulas and their remainders are checked separately. The [planar upper bound](Sharp/Planar28Exact.lean) matches the lower bound in dimension two.
+For each `0 < h < 1`, `beam_family` supplies a solution starting from two equally weighted Gaussians with covariance `h² I` and centers `±√(d(1-h²)) eᵢ`. Integrated production from `h` to `1` is at least `(d+1)/2 * log(1/h) - K` with `K` independent of `h`. The proof uses [Gaussian smoothing](Beams/Smooth.lean), [rescaled second moments](Beams/Scale.lean), [entropy estimates at both endpoints](Beams/Entropy.lean) and [the logarithmic integral bound](Beams/Integral.lean). It does not use the earlier pointwise short-time lower bound. The variance formulas and their remainders are checked separately. The [planar upper bound](Sharp/Planar28Exact.lean) and the [three-dimensional upper bound](Sharp/Spatial29Exact.lean) match the lower bound in their respective dimensions.
 
 [Statement audit](Beams/Statement.lean) defines the two suprema directly using `Landau.Paper.Solution` and `Landau.Paper.production` in the extended nonnegative reals. In namespace `Landau.Paper.TwoBeamAudit`, `same_class` and `same_production` identify the admissible data and the fixed-time supremum. The theorems `same_constant` and `extended_bounds` identify the all-time constant and prove both bounds and finiteness.
 
@@ -1257,12 +1293,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2240 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2264 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `9c0dd8da879733a1c37625351ed20f964e4f630c2fc9a7c358329cade333d4af` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `047673c8cde7514aeee065f1018b6617bdd5400b65fd9632f709f68cdcfcd067` |
+| SHA256SUMS itself | `1507bef536d53e86f1712bd41bb9e5289ac0404238fd3a66bc2ae4aed108cfe1` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `bd0f79303824353e140300d38dd12e64ffed071b81d714c14083d8724c6f305e` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1277,7 +1313,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1899 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1923 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1292,7 +1328,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1899
+assert len(files) == 1923
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
