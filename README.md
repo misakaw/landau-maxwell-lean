@@ -1695,6 +1695,45 @@ needed for these estimates. [Finite mixtures](Sharp/Seed29Mixture.lean)
 recover the ordinary and signed polynomial integrals of the endpoint
 packet under the respective hypotheses.
 
+### Finite rotations recover the signed physical score
+
+[Flux.payment](Sharp/Flux29Payment.lean) proves, for every fixed
+finite cloud with standard initial law, $d\ge2$, $T>0$ and coordinate
+$k$, convergence of the weighted Gaussian mixture actions to the
+actual payment $\mathcal P$ in the short-time estimate. It applies
+to every sequence of strictly increasing grids whose maximum
+step tends to zero. The [uniform grid](Sharp/Flux29Even.lean) is
+an explicit choice. [Flux.uniform](Sharp/Flux29Uniform.lean)
+makes the convergence uniform over all sufficiently fine grids for
+this fixed input.
+
+On an interval $[s,s+h]$ choose an ordered coordinate pair and a
+vector of independent signs. Apply the corresponding
+[cold and hot rotations](Sharp/Roll29Average.lean), contract by
+$e^{-h}$ and add a centered Gaussian with diagonal variance
+$$
+1-e^{-2h}+(M_b(s)-1)\operatorname{driftWidth}_d(h)
+$$
+on coordinate $b$. The [averaged generator](Sharp/Roll29Leading.lean)
+and the [weighted increment](Sharp/Roll29Hot.lean) have exactly the
+coefficients of the prescribed backward equation and twice the
+signed equation. [One-step remainders](Sharp/Stage29Local.lean),
+[accumulated motion bounds](Sharp/Branch29Moment.lean), and
+[the exact diagonal heat](Sharp/Flux29Supply.lean) yield the
+[local estimates](Sharp/Branch29Scheme.lean) required by March.
+The [lower covariance bound](Sharp/Flux29End.lean) is
+$\operatorname{fisherClock}_d(T) I$ on every terminal path, including
+when the initial minimum diffusivity is zero.
+
+For any real $P$, [Flux.bound_iff](Sharp/Flux29Uniform.lean) gives
+$\mathcal P\le P$ exactly when every $\varepsilon>0$ admits a grid
+with positive increments below $\varepsilon$ on which the finite
+mixture action is at most $P+\varepsilon$. This still involves
+integrals of Gaussian mixture scores. [Vista.of_costs and
+Vista.of_trials](Sharp/Vista29Finite.lean) are sufficient criteria
+for the higher-dimensional bound. The construction of this physical
+endpoint leaves the quantitative estimate on the remaining strip open.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1713,12 +1752,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2863 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2898 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `5dd7c1a5ce9d25add0bbce9821828367b977c5076cc71ed34e4d2b882c324488` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `dc3a0de45ff10d743619cb67484dda99eaf61f8483b66ab5a13e6019798bc0fd` |
+| SHA256SUMS itself | `95f3fdcf0db6b4b8e85b9af4fa8a49bc51a3829504a2f82845d8c54180f19d23` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `cc09ee4d447e9553a10639372a516de28613a05f9aa45b0e48a5662ce7d4fae4` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1733,7 +1772,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2522 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2557 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1748,7 +1787,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2522
+assert len(files) == 2557
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
