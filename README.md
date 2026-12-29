@@ -16,12 +16,13 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 - [Two-beam lower bound and physical comparison](Beams/Results.lean)
 - [Conditional variances and explicit Taylor remainders](Beams/Moments.lean)
 - [Sharp planar constant](Sharp/Planar28Exact.lean) and [sharp three-dimensional constant](Sharp/Spatial29Exact.lean)
+- [Sharp initial interval in every dimension](Sharp/SplitHeat29TangentExact.lean) and [stability near lines](Sharp/Peak29FixedCombined.lean)
 
 ## Sharp all-time constant
 
 **The sharp uniform constant over all positive times is [3 in dimension two](Sharp/Planar28Exact.lean) and [4 in dimension three](Sharp/Spatial29Exact.lean).** In both dimensions the proof gives the upper bound on normalized weak solutions, including singular initial data. Smooth positive solutions approach the constant as time tends to zero. See the [planar proof](#sharp-planar-constant-at-all-positive-times) and the [three-dimensional proof](#sharp-constant-at-all-positive-times-in-dimension-three).
 
-For `d ≥ 4`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal here. The [two-beam lower bound](Beams/Results.lean) and the [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) hold in every dimension `d ≥ 2`. For initial laws on a line in `d ≥ 4`, a [strict quantitative bound](Sharp/SplitHeat29RectangleWeak.lean) holds up to time `1/5`. At every fixed positive time the supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below record the intermediate stages. Conditional reductions in dimensions two and three lead to the unconditional theorems linked above.
+For `d ≥ 4`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal here. The [two-beam lower bound](Beams/Results.lean) and the [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) hold in every dimension `d ≥ 2`. The [sharp bound for all data on a uniform initial interval](Sharp/SplitHeat29TangentExact.lean) also holds in every dimension `d ≥ 2`. For `d ≥ 4` a [strict improvement near a line](Sharp/Peak29FixedCombined.lean) holds up to time `1/5`. At every fixed positive time the supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below record the intermediate stages. Conditional reductions in dimensions two and three lead to the unconditional theorems linked above.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -1334,7 +1335,7 @@ For each $0<a\le 1/5$ there exists $\varepsilon>0$ such that the
 [same bound with $S(t)/50$](Sharp/Peak29FixedBand.lean) holds throughout
 $[a,1/5]$ whenever some unit vector $w$ satisfies
 $\int(|v|^2-(v\cdot w)^2)\,d\mu_0(v)\le\varepsilon$.
-The width can depend on $d$ and $a$. The compactness argument uses
+The next theorem removes the dependence on $a$. The compactness argument uses
 [approximation at exactly fixed covariance](Sharp/Peak29FixedApprox.lean)
 even at a boundary point with some zero masses. Thus the limiting
 [line estimate](Sharp/Peak29FixedLine.lean) also covers energy in labels
@@ -1351,6 +1352,43 @@ closed boxes. The actual integer equalities use kernel reduction.
 Finally [the trial](Sharp/SplitHeat29RectangleTrial.lean) transfers the
 estimates to the time-dependent comparison. No finite sampling of real
 parameters enters the argument.
+
+### Sharp initial interval for all data in every dimension
+
+In each dimension $d\ge 2$ there exists $a_d>0$ such that, for **every**
+$0<b\le a_d$, the supremum over the original smooth positive class and
+$0<t\le b$ is exactly $d+1$. The [theorem and physical bound](Sharp/SplitHeat29TangentExact.lean)
+are `Dual.SplitHeat.Tangent.sharp` and `physical_bound`. The upper bound
+also holds for normalized weak solutions with arbitrary initial measures.
+The time threshold is independent of the solution. The proof gives no
+explicit value for the full threshold.
+
+In dimensions $d\ge3$, [the stability estimate](Sharp/SplitHeat29TangentExact.lean)
+also supplies $a,\varepsilon>0$ depending only on the dimension. For
+each admissible solution there is a unit vector $w$, fixed over the whole
+time interval, such that for $0<t\le a$,
+
+$$
+(e^{2t}-1)D(t)+\frac{t}{4}
+ +\min\left\{\varepsilon,\,
+ \frac{\int(|v|^2-(v\cdot w)^2)\,d\mu_0(v)}{32(d-1)t}\right\}
+ \le d+1 .
+$$
+
+Consequently a deficit of order $t$ forces the mean squared distance
+to a line to be of order at most $t^2$. The [defect theorem](Sharp/SplitHeat29TangentExact.lean)
+gives an explicit one-sided inequality. The proof combines a
+[comparison for finite clouds](Sharp/SplitHeat29TangentCloud.lean),
+[control of the angular Fisher information](Sharp/Spin29UniformClose.lean)
+and a [transfer to weak solutions](Sharp/SplitHeat29TangentGap.lean).
+
+In dimensions $d\ge4$ the [combined bound](Sharp/Peak29FixedCombined.lean)
+also makes the preceding $S(t)/50$ improvement valid on $0<t\le1/5$
+for a single positive transverse width depending only on $d$.
+On every smaller positive width and horizon in this range,
+`Peak.Fixed.optimal` proves that the sharp uniform constant for the
+original class is $d+1$. The [lower witnesses](Sharp/Peak29FixedApproach.lean)
+belong to that class.
 
 ## Radial supremum with an initial cap
 
@@ -1370,12 +1408,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2379 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2450 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `2400bc1afd812a15f05c9c5ce82796b835a31e241915ab215e555c7fbe79e002` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `83e2cd3961d1e29d36a34b02171157120a544967078d6d390599e96801b4b472` |
+| SHA256SUMS itself | `5a707cf63ff8dc81ee3052483c618a42294916f31cf7d511c9a4b64963e1eed8` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `29ad1c74fe70a1ca3a85b73ae116dea0e544b5c220ec14306c3bc8b8c501a4b1` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1390,7 +1428,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2038 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2109 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1405,7 +1443,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2038
+assert len(files) == 2109
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
