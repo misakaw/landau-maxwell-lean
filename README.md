@@ -1885,6 +1885,44 @@ The abstract moment comparison still requires concrete limiting
 identifications. The labelwise joint limit and the uniform
 positive-parameter $5/4$ estimate remain open here.
 
+### Terminal moments and the fourth-order test
+
+The positive-parameter sign average now has an explicit limit. For
+$d\ge4$ on the remaining strip, [LimitCost.test_iff](Sharp/LimitCost29Finite.lean)
+proves an equivalence between the earlier deterministic cold-word
+test for one vertex and a bound on two fourth-order linear systems.
+The same two rates must still work for all vertices and all
+$0<\xi\le 1-\exp(-2T)$.
+
+* [Recursion.update_pack](Sharp/Recursion29State.lean) encodes the
+  finite affine update on a row with a constant coordinate. At
+  [positive width](Sharp/Recursion29Jet.lean) it carries the mean,
+  covariance and their actual parameter derivatives. The
+  [zero-endpoint comparison](Sharp/Recursion29Marked.lean) carries
+  the signed motion instead.
+* [March.solve_linear](Sharp/March29Solve.lean) supplies a solution
+  on the entire unit interval for any continuous family of bounded
+  linear operators. [Recursion.jet_limit](Sharp/Recursion29Reach.lean)
+  identifies the limiting moments of each fixed degree for arbitrary
+  refining grids, comparison widths tending to a positive limit and
+  arbitrary deterministic cold words. The [coefficient](Sharp/Recursion29Flow.lean)
+  and initial vector are independent of those words.
+* [LimitCost.corner_limit](Sharp/LimitCost29Corner.lean) evaluates
+  the limiting sign average with the original vertex weights.
+  The mean part uses at most three slots, the covariance part
+  [at most four](Sharp/LimitCost29Degree.lean). [Padding](Sharp/Moment29Pad.lean)
+  with the constant coordinate lets both use only fourth moments.
+* At zero, [Recursion.compare](Sharp/Recursion29Compare.lean)
+  compares every terminal moment to a [fixed-coordinate Euler
+  recursion](Sharp/Recursion29Shadow.lean) in which only the extra
+  signed coordinate retains the cold frames. The width and maximum
+  step tend to zero with no prescribed relative rate.
+
+[LimitCost.of_fourth](Sharp/LimitCost29Finite.lean) is a sufficient
+criterion for the all-time equality. The uniform $5/4$ inequality for
+the two systems and the labelwise joint limit at zero are still open
+in this development.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1903,12 +1941,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 3041 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 3089 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `202a028a063bd3074c8ce56eede337fb680b87a7d297a3acc7ca5669b37b3bfb` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `4d757a06e50b4003453e4629a569f95eedbaa1480839f36afac3cb302ef70a2c` |
+| SHA256SUMS itself | `0992730a43776292ad2216ddadc54788f4d42ab2d04f83e935fb28ed0a73ff13` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `19ec88b063b27a2d0f08931c746fa3b3a5da201af44e171ebeca7c08d9708c2f` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1923,7 +1961,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2700 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2748 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1938,7 +1976,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2700
+assert len(files) == 2748
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
