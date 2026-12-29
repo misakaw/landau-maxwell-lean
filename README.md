@@ -1138,6 +1138,26 @@ pointwise convergence and a uniform quadratic support. The finite
 tree estimates do not yet establish convergence to the physical
 kernel or the full positive-time upper bound in dimension three.
 
+### Entropy slopes and the three-dimensional rotation step
+
+For finite Gaussian mixtures the [quadratic lower support](Sharp/TriEntropy28Support.lean)
+controls the transverse dilation at one, including mixtures with zero
+prior weights. The [change of variables](Sharp/TriEntropy28Transfer.lean)
+and [uniform support on the tree](Sharp/TriEntropy28Uniform.lean)
+allow [passage to the limiting derivative](Sharp/TriEntropy28Weak.lean)
+provided the individual kernels converge against compactly supported
+continuous tests. The [covariance costs](Sharp/TriEntropy28Mixed.lean)
+also cover the unequal transverse temperatures.
+
+The [signed Fourier step](Sharp/TriPulse28Step.lean) uses two choices
+of longitudinal plane and an independent transverse sign.
+[The zero-step symbol](Sharp/TriPulse28Symbol.lean) is twice the
+physical generator on the corresponding plane wave, since the
+physical time increment is $-2\log(1-h)$. The [integrated identity](Sharp/TriPulse28Jump.lean)
+holds for every finite measure. These statements alone do not
+establish the kernel limit or the sharp positive-time estimate in
+dimension three.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1156,12 +1176,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2087 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2118 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `2fcf4b02c77ebae811a34f034ba30b4e230074770ba0a8dbec465fffbe82e443` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `efeb3d5a71bd0cae1d6a7b1a89da602beebefc1ddb04b7661bfd435a5a6a56af` |
+| SHA256SUMS itself | `4443d1f954bcb6a60a65b5980eed6eea0e1ae16f4641841a4a5e17ecc036f5e0` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `745a513d113beff6b7d19b08c36efda7d970d6807216272a6ebbd59ae56949d4` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1176,7 +1196,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1746 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 1777 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1191,7 +1211,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 1746
+assert len(files) == 1777
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
