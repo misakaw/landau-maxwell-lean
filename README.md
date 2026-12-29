@@ -1560,6 +1560,42 @@ The [scalar comparison](Sharp/SplitHeat29FlameEnvelope.lean) and
 are proved. The required estimate for the physical signed pairing
 on the whole strip remains open here.
 
+### Comparing signed score integrals in arbitrary dimension
+
+For a finite Gaussian mixture with means $Y_i$, positive definite
+covariances $C_i$ and fixed weights, let $H_i$ be a scalar attached
+to each component. Write $A$ for the average of $H_i\partial_k\log f(X)$
+when $f$ is the mixture density and $X$ is drawn from component $i$.
+The [moving frame derivative](Sharp/Sway29Differential.lean) and
+[axial estimate](Sharp/Sway29Square.lean) give
+$$
+(A'+M_k A)^2 \le 2cL\,\mathcal I
+$$
+for [smooth paths satisfying the stated bounds](Sharp/Sway29Track.lean).
+Here $M$ is a diagonal frame, $(C_i^{-1})_{kk}\le c$, and the second
+and fourth moments of the motion $H$ are at most $L$ and $3L^2$.
+For $V=Y'-MY$ and $D=C'-MC-CM$, the cost $\mathcal I$ averages
+$V^T C^{-1}V+\tfrac12\operatorname{tr}((D C^{-1})^2)$.
+[Aggregation](Sharp/Sway29Aggregate.lean) uses the mean of $L$ over
+initial labels. The fourth moment condition is imposed on the auxiliary
+motion conditional on each label.
+
+[Two successive comparisons](Sharp/Sway29Route.lean) give a bound
+that persists under [vanishing errors](Sharp/Sway29Approx.lean).
+The [scale estimates](Sharp/Vista29Scale.lean), [two predictors](Sharp/Vista29Predict.lean),
+[orientation cost](Sharp/Vista29Label.lean) and
+[aggregation over the given cloud](Sharp/Vista29Entrance.lean)
+supply the scalar inequalities used by this criterion.
+
+[Vista.of_comparisons](Sharp/Vista29Assembly.lean) is **conditional**.
+For each cloud in the remaining strip and every positive tolerance
+it requires finite paths satisfying the initial and terminal score
+comparisons, inverse covariance bounds and moment and cost estimates.
+In particular the limiting costs on the two paths are bounded by
+$5/4$ and $3\delta^2/2$, where $\delta$ is the minimum initial
+diffusivity. Constructing these approximations for the physical law
+remains open in this proof.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1578,12 +1614,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2696 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2751 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `794e7951c0c0089383a13b8270d9d9453010b5e661d121f6f25658a1d5f8dbb1` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `0c67dbbf965532af6cb94f123f3d14d6585e54f431adf93da55d64617655c256` |
+| SHA256SUMS itself | `02b118f5ad49723525c24911fb1deef5c5ad6ddbc48d56893181ce86ec699649` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `2eb1a992d1f6729c0474a8382d3ef78588e056d0a62598b1e7c4a4ca2a716efe` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1598,7 +1634,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2355 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2410 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1613,7 +1649,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2355
+assert len(files) == 2410
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
