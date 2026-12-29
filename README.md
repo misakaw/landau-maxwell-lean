@@ -1622,6 +1622,38 @@ polynomial limits it requires [controlled finite comparisons](Sharp/Chime29Trial
 including the initial estimate, on the remaining strip. It does not
 prove that such sequences exist.
 
+### From local moment errors to the terminal comparison
+
+[March.converge](Sharp/March29Converge.lean) controls variable-step
+approximations of a linear evolution. It uses continuity at time zero
+and a [reversed time interval](Sharp/March29Step.lean) to apply the
+mean value theorem at positive times. On the finite-dimensional space
+of pairs of polynomial tests the [joint generator](Sharp/March29Operator.lean)
+has the off-diagonal term $4\,\mathrm{twist}/(d-1)$ because the
+second readout tracks twice the signed functional.
+[March.Scheme.moments](Sharp/March29Moments.lean) derives both polynomial
+limits from the [two local residual bounds](Sharp/March29Scheme.lean).
+[March.Delivers.endpoint](Sharp/March29Delivers.lean) passes these
+limits to the score comparison. The resulting
+[mesh criterion](Sharp/Vista29Meshes.lean) still requires the construction
+of the controlled tracks and verification of the local errors.
+
+Two estimates for that construction are independent of the mesh
+criterion. For a fixed label, [independent random signs](Sharp/Coins29Moments.lean)
+give the [second and fourth motion moments](Sharp/Coins29Path.lean) on
+an arbitrary finite grid with fixed transverse lengths. For two finite
+mixtures $f,g$ of centered one-dimensional Gaussians with the same
+probability weights $p_i$ and standard deviations
+$\sigma_i,\tau_i\ge\sqrt c>0$, the
+[scale interpolation bound](Sharp/Veil29FiniteMixtureBound.lean) is
+$$
+\int f(x) \left(\partial_x\log f(x)-\partial_x\log g(x)\right)^2\,dx
+\le \frac{40}{3c^2}\sum_i p_i(\tau_i-\sigma_i)^2 .
+$$
+The [posterior formula](Sharp/Veil29MixtureDefinitions.lean) defines
+the two scores in this estimate. The proof integrates the derivative
+of their [difference weighted by the square root of the density](Sharp/Veil29MixturePathEndpoint.lean).
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1640,12 +1672,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2782 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2824 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `21e5b44031f228c8e1ccdd97bb0aa1740c9140520b5976ec72102fa68e595163` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `82477175a49f2c7322c913e63091b4a780fac897c6587e665e9a83a46a5b8a21` |
+| SHA256SUMS itself | `2311c478e7ba91bde71d60724ba37be8e60dd76591941ef5f88c817aecd92443` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `3ac5adab774cbb27ee8408402cc11581d4b4082b102e8f5ec7ed6bb1e8351e52` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1660,7 +1692,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2441 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2483 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1675,7 +1707,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2441
+assert len(files) == 2483
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
