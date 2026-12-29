@@ -2008,9 +2008,57 @@ then pays for the three errors with the larger rate.
 [LimitCost.payment](Sharp/LimitCost29Payment.lean) also allows a rate
 depending on the strip parameters.
 
-The criterion still leaves two tasks. One is to bound the systems over
-the entire strip. The other is to prove the remaining moment, tail and
-scalar prediction estimates at zero.
+The following results give partial proofs for the two tests in this criterion.
+
+### The bridge tail and weighted integral
+
+[ScoreChart.regularity](Sharp/ScoreChart29Endpoint.lean) proves the
+exponential integrability and polynomial moment conditions needed in
+the zero-width test for the Brownian observation. The estimates apply
+to every input vector on the strip. They require no additional
+moments of the initial distribution.
+
+For one coordinate $B$ of standard Brownian motion, set
+$P_t=B_t-tB_1$. [Trace29Pin.average_scalar](Sharp/Trace29Pin.lean)
+gives the mean and second moment of the weighted integral
+
+$$
+A=\int_0^1(1-t)P_t\,dt,\qquad
+\mathbb E A=0,\qquad \mathbb E A^2=\frac1{45}.
+$$
+
+[ScalarRisk.linear_error_risk](Sharp/ScalarRisk29LinearRisk.lean)
+evaluates the squared error of the affine predictor at a fixed
+direction. [ScoreChart.endpoint](Sharp/ScoreChart29Endpoint.lean)
+still needs the vector moment identity and the scalar estimates
+averaged over admissible frames.
+
+### A change of coordinates for the fourth moments
+
+The mean and its first variation use $F,H,G,J$. The
+covariance uses two vectors $R,U$ and two symmetric matrices $C,D$
+on the cold subspace. [Sill.step](Sharp/Sill29State.lean) specifies
+their increments. The hot initial amplitude is a fixed parameter.
+
+* [SingleAxis.same](Sharp/SingleAxis29Step.lean) replaces the sign
+  average by a uniform cold coordinate at the generator level. It
+  preserves the drift and the second moments of the first increment.
+* [LatticeFlow.law](Sharp/LatticeFlow29Law.lean) constructs a finite
+  set of evaluation points and **signed** weights for polynomial
+  tests. [LatticeFlow.Model.terminal](Sharp/LatticeFlow29Terminal.lean)
+  identifies the fourth tensor by uniqueness of the linear ODE.
+  [LatticeFlow.Model.prices](Sharp/LatticeFlow29Price.lean) then
+  recovers both original terminal costs.
+* [Sill.Prepared.cost_eq](Sharp/Sill29Cost.lean) gives an equality
+  with `LimitCost.amountAt` for the original two vertices and both
+  drift parameters. It assumes the [scalar identities, regularity
+  and initial values](Sharp/Sill29Recovery.lean) of the coordinate
+  change. [Sill.local_fit](Sharp/Sill29Local.lean) accounts for the
+  time derivative of the change as well as the evolution of the state.
+
+The positive-width bound still requires these scalar identities for
+the physical coefficients and a uniform estimate on the resulting
+fourth moments.
 
 ## Radial supremum with an initial cap
 
@@ -2030,12 +2078,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 3245 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 3306 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `688d07b70a61c6f5cb56ae41a35916430f06bf2051aad3999cb443cc5b5dd85f` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `77e8fdb5b2bac6374a31dffdd2e68bf8efe8be9661de3fc1f6572cb04013ec4e` |
+| SHA256SUMS itself | `937f0c31f882e4c1935a16a655dbb0eae1e7ec8ed1a62a0255d142a5684fa160` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `bc8b8dfd4af02c2868d0fb2fde3da7e393d0d7d5adadb7bc4d3605fcbde7f1d0` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -2050,7 +2098,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2904 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2965 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -2065,7 +2113,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2904
+assert len(files) == 2965
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
