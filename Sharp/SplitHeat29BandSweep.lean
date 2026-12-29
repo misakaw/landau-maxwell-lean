@@ -1,0 +1,58 @@
+module
+public import Sharp.SplitHeat29BandAlpha
+public import Sharp.SplitHeat29BandGamma
+public import Sharp.Pack29BandCert
+@[expose] public section
+namespace Landau.Sharp
+open Landau.Velocity MeasureTheory Set Filter Topology
+open scoped ENNReal Interval ContDiff
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 4096
+
+variable {d : ℕ} {ν : Curve d} {μ : Measure (Space d)}
+
+namespace Dual
+open Landau.Dynamics Landau.Velocity.Atom Landau.Angular
+
+namespace SplitHeat
+
+namespace Band
+open Turn Two Landau.Velocity.Walk BeamModel
+open Landau.Sharp.Digits.Vector.CoreBand
+namespace Tray
+variable {p : Tray} {g a : ℝ}
+namespace Good
+variable (hp : p.Good)
+include hp
+
+theorem enough (hg : g ∈ Icc (1/10:ℝ) (1/4)) (ha : a ∈ Icc (2:ℝ) 3) :
+    p.Enough g a := by
+  have hx := Ioc_subset_Icc_self hp.hx
+  have hj := Ioc_subset_Icc_self hp.hj
+  have h₁ : (1/10:ℝ) ∈ Icc (1/10) (1/4) := by norm_num
+  have h₂ : (1/4:ℝ) ∈ Icc (1/10) (1/4) := by norm_num
+  have k₁ : (2:ℝ) ∈ Icc 2 3 := by norm_num
+  have k₂ : (3:ℝ) ∈ Icc 2 3 := by norm_num
+  refine (along_g p a).sweep hp (by norm_num) ?_ ?_ (fun _ h => h) (fun _ _ => ha) hg
+  · exact (along_a p (1/10)).sweep hp (by norm_num)
+      (hp.corner h₁ k₁ (cert_first hx hp.hy hj hp.hw))
+      (hp.corner h₁ k₂ (cert_second hx hp.hy hj hp.hw))
+      (fun _ _ => h₁) (fun _ h => h) ha
+  · exact (along_a p (1/4)).sweep hp (by norm_num)
+      (hp.corner h₂ k₁ (cert_third hx hp.hy hj hp.hw))
+      (hp.corner h₂ k₂ (cert_fourth hx hp.hy hj hp.hw))
+      (fun _ _ => h₂) (fun _ h => h) ha
+
+#print axioms enough
+
+end Good
+end Tray
+
+end Band
+
+end SplitHeat
+end Dual
+end
+end Landau.Sharp
