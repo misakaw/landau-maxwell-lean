@@ -17,13 +17,13 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 - [Conditional variances and explicit Taylor remainders](Beams/Moments.lean)
 - [Sharp planar constant](Sharp/Planar28Exact.lean) and [sharp three-dimensional constant](Sharp/Spatial29Exact.lean)
 - [Sharp initial interval in every dimension](Sharp/SplitHeat29TangentExact.lean) and [stability near lines](Sharp/Peak29FixedCombined.lean)
-- [All initial data on an explicit interval](Sharp/SplitHeat29BandExact.lean) and [a transverse energy criterion](Sharp/SplitHeat29WingExact.lean)
+- [All initial laws from a common positive time onward](Sharp/SplitHeat29ArcExact.lean) and [the remaining finite-cloud test](Sharp/SplitHeat29ArcFinal.lean)
 
 ## Sharp all-time constant
 
 **The sharp uniform constant over all positive times is [3 in dimension two](Sharp/Planar28Exact.lean) and [4 in dimension three](Sharp/Spatial29Exact.lean).** In both dimensions the proof gives the upper bound on normalized weak solutions, including singular initial data. Smooth positive solutions approach the constant as time tends to zero. See the [planar proof](#sharp-planar-constant-at-all-positive-times) and the [three-dimensional proof](#sharp-constant-at-all-positive-times-in-dimension-three).
 
-For `d ≥ 4`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal here. The [two-beam lower bound](Beams/Results.lean) and the [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) hold in every dimension `d ≥ 2`. The [sharp bound for all data on a uniform initial interval](Sharp/SplitHeat29TangentExact.lean) also holds in every dimension `d ≥ 2`. For `d ≥ 4` a [strict improvement near a line](Sharp/Peak29FixedCombined.lean) holds up to time `1/5`. The [unrestricted upper bound](Sharp/SplitHeat29BandExact.lean) holds for `1/10 ≤ 1 − exp(−2t) ≤ 1/3`. For `0 < t ≤ 1/5`, a [possible violation](Sharp/SplitHeat29WingExact.lean) must have less than `1/320` of the energy transverse to some line. At every fixed positive time the supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below record the intermediate stages. Conditional reductions in dimensions two and three lead to the unconditional theorems linked above.
+For `d ≥ 4`, the equality `Landau.Velocity.Twin.bestConstant d = (d : ℝ) + 1` remains an open formal goal here. The [two-beam lower bound](Beams/Results.lean) and the [sharp short-time limit](#the-unrestricted-sharp-short-time-limit) hold in every dimension `d ≥ 2`. The [sharp bound for all data on a uniform initial interval](Sharp/SplitHeat29TangentExact.lean) also holds in every dimension `d ≥ 2`. For `d ≥ 4` a [strict improvement near a line](Sharp/Peak29FixedCombined.lean) holds up to time `1/5`. The [unrestricted upper bound](Sharp/SplitHeat29ArcExact.lean) holds for every `t ≥ log(10/9)/2`. At any positive time, a [possible violation](Sharp/SplitHeat29ArcFinal.lean) must have less than `1/320` of the energy transverse to some line. At every fixed positive time the supremum is a [maximum on a compact parameter space](#a-compact-maximum-at-every-positive-time). The sections below record the intermediate stages. Conditional reductions in dimensions two and three lead to the unconditional theorems linked above.
 
 - [Pointwise and extended-real formulations](Sharp/Target.lean) and [Fisher information](Sharp/Fisher.lean) relate the original supremum to a bound for each positive time.
 - [Entropy increments](Sharp/Entropy.lean) includes all normalized weak measure solutions, even with singular initial data.
@@ -1437,6 +1437,45 @@ both the minimum initial diffusivity and the running clock. The
 [passage to arbitrary weak data](Sharp/SplitHeat29WingWeak.lean)
 preserves the initial principal moments.
 
+### All initial laws from a common positive time onward
+
+Set $y=1-e^{-2t}$. For **every $d\ge2$ and every $t\ge\log(10/9)/2$**,
+the full scaled supremum is at most $d+1$. No restriction on the
+initial temperature eigenvalues is needed. [Arc.fixed, Arc.all_weak,
+Arc.physical_bound and Arc.late](Sharp/SplitHeat29ArcExact.lean)
+give the fixed-time, normalized weak, original extended-real and
+physical-time statements.
+
+For $d\ge4$, write $\delta=(d-T_{\max})/(d-1)$ with $T_{\max}$ the
+largest initial temperature eigenvalue. For $\delta\le1/4$ and
+$1/3\le y\le1/2$ the stronger upper bound $d+19/20$ follows from
+[Cool.full_flow](Sharp/SplitHeat29CoolCloud.lean) in principal axes.
+The [centered rotation estimate](Sharp/Turn29CoolingDirect.lean)
+keeps the exponential decay inside the integral. The
+[running and terminal inequalities](Sharp/Pack29CoolCert.lean)
+are polynomial sign certificates. The other branch and the later
+times use a [sharper differential inequality](Sharp/Tight29SliceCost.lean).
+It retains angular dissipation when the regularized value is high.
+[Comparison on excursions](Sharp/Spread29Continue.lean) permits a
+time-dependent source that can change sign. [Arc.full_flow](Sharp/SplitHeat29ArcFull.lean)
+joins the intervals and both initial-temperature regimes.
+
+[Arc.parabola, Arc.near and Arc.far](Sharp/SplitHeat29ArcFinal.lean)
+apply at every positive time. In particular, a violation in $d\ge4$
+requires a unit direction $w$ and a dimension-dependent $b_d>0$ with
+
+$$
+\frac{8b_d}{d}<y<\frac1{10}-\frac{8b_d}{d},\qquad
+ b_d<E(w)<\frac{d}{320},\qquad 8E(w)<d\,y(1-10y).
+$$
+
+Here $E(w)$ is the initial mean squared distance from the line through
+$w$. [Arc.original_iff](Sharp/SplitHeat29ArcFinal.lean) reduces equality
+for the original extended-real supremum to tests in this remaining
+region with at most $1+d+d(d+1)/2$ atoms. The weights, positions and
+times still vary continuously. The proof gives existence of a positive
+$b_d$ and leaves the upper bound inside this region open.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1455,12 +1494,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2548 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2595 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `8aa50a1e2b74c8aa9acb8caeed06859b9e019e587716d816df4072b8e50f4d70` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `57ab0e2e8d0b2e49f2aafa5303e6ac579413675cd53f64a91640c7ee9dc20325` |
+| SHA256SUMS itself | `6a6c29dfdd70d014753400af54c18b89787be473f76b232a1b71745cd0b6418f` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `88682531d526bb1cedb1ba75070e05cc7ed440c83ae915589b695b01d8a91fb7` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1475,7 +1514,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2207 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2254 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1490,7 +1529,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2207
+assert len(files) == 2254
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
