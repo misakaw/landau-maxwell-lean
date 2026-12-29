@@ -1654,6 +1654,47 @@ The [posterior formula](Sharp/Veil29MixtureDefinitions.lean) defines
 the two scores in this estimate. The proof integrates the derivative
 of their [difference weighted by the square root of the density](Sharp/Veil29MixturePathEndpoint.lean).
 
+### Covariance bounds for the second comparison
+
+For the [specified step variances](Sharp/Trace29PhysicalTrace.lean),
+write $Q$ for the sum of their orthogonal conjugates and $A$ for
+the derivative of this sum in the interpolation parameter. The
+[rotated mixture estimate](Sharp/Trace29PhysicalFisher.lean) gives
+$$
+\operatorname{tr}(A Q^{-1} A Q^{-1}) \le 3\varepsilon^2
+$$
+when the perturbation has Euclidean norm at most $\varepsilon$,
+the stepwise inequalities $\lvert l_i a_b\rvert\le\varepsilon v_{ib}$
+hold, and the stated sign, trace and size conditions are satisfied.
+The [Schur complement argument](Sharp/Trace29Schur.lean) allows the
+rotations to differ between increments.
+
+Separately, on $d\ge4$, $0<y=1-e^{-2t}\le1/10$, $0\le\delta\le y$,
+the [pathwise lower bound](Sharp/Trace29PhysicalPathPrecision.lean)
+is $Q\ge(39/40)(1+1/(d-1))y^2 I$ under the indicated assumptions
+on the weights and anisotropy, with $j=1/(d-1)$.
+[Rescaling](Sharp/Trace29SwayBridge.lean) supplies the inverse entry
+bound used in [Sway](Sharp/Trace29SwayPhysical.lean) for any such
+family with the required regularity and motion moments. These
+estimates do not construct the full comparison paths.
+
+### Uniform expansions at possibly singular starting points
+
+[Seed.Wick](Sharp/Seed29Wick.lean) expresses the Gaussian integration
+by parts rule on polynomials. It holds for a point mass and for
+[a Gaussian with positive definite covariance](Sharp/Seed29Gaussian.lean).
+For any polynomial test, [Seed.exists_rep](Sharp/Seed29Rep.lean) gives
+a smooth representative in the entries of the mean and covariance.
+Its derivative for $\dot m=A m$ and
+$\dot Q=AQ+QA^T+2\operatorname{diag}(a)$ is the expectation of the
+[linear drift and diagonal diffusion generator](Sharp/Seed29Generator.lean).
+The [segment estimates](Sharp/Seed29Control.lean) control the cubic
+Taylor remainder and the changes of the first two generator iterates
+on bounded sets. No uniform positive lower bound on the eigenvalues is
+needed for these estimates. [Finite mixtures](Sharp/Seed29Mixture.lean)
+recover the ordinary and signed polynomial integrals of the endpoint
+packet under the respective hypotheses.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1672,12 +1713,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2824 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2863 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `2311c478e7ba91bde71d60724ba37be8e60dd76591941ef5f88c817aecd92443` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `3ac5adab774cbb27ee8408402cc11581d4b4082b102e8f5ec7ed6bb1e8351e52` |
+| SHA256SUMS itself | `5dd7c1a5ce9d25add0bbce9821828367b977c5076cc71ed34e4d2b882c324488` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `dc3a0de45ff10d743619cb67484dda99eaf61f8483b66ab5a13e6019798bc0fd` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1692,7 +1733,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2483 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2522 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1707,7 +1748,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2483
+assert len(files) == 2522
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
