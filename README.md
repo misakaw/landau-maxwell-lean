@@ -2029,8 +2029,11 @@ $$
 
 [ScalarRisk.linear_error_risk](Sharp/ScalarRisk29LinearRisk.lean)
 evaluates the squared error of the affine predictor at a fixed
-direction. [ScoreChart.endpoint](Sharp/ScoreChart29Endpoint.lean)
-still needs the vector moment identity and the scalar estimates
+direction. [PinForm.centered_from_brownian](Sharp/Trace29Center.lean)
+combines the one-dimensional identity with
+[independence and the vanishing cross moments](Sharp/Trace29PinVector.lean).
+The resulting [ScoreChart.brownian](Sharp/ScoreChart29Brownian.lean)
+reduces the endpoint to a finite-dimensional prediction estimate
 averaged over admissible frames.
 
 ### A change of coordinates for the fourth moments
@@ -2056,9 +2059,33 @@ their increments. The hot initial amplitude is a fixed parameter.
   change. [Sill.local_fit](Sharp/Sill29Local.lean) accounts for the
   time derivative of the change as well as the evolution of the state.
 
-The positive-width bound still requires these scalar identities for
-the physical coefficients and a uniform estimate on the resulting
-fourth moments.
+[Rill.ready](Sharp/Rill29Prepared.lean) proves the hypotheses of
+this coordinate change for the original coefficients. The
+[mixed partials](Sharp/Rill29Mixed.lean) account for the derivatives
+of the varying hot and cold scalar blocks.
+
+### A closed system of 113 moments
+
+[Rill.realize](Sharp/Rill29Realize.lean) applies on the original
+strip at every positive width up to and including the outer width.
+It constructs the two signed polynomial evaluation rules and recovers
+`LimitCost.amountAt` exactly, for every pair of drift parameters,
+from the corresponding finite weighted costs.
+
+Both sets of moments satisfy the same [linear ODE](Sharp/Splice29System.lean).
+The dimension enters through the coefficients. The list of
+[113 scalar tests](Sharp/Splice29Book.lean) is fixed. The proof
+[contracts the summation indices](Sharp/Splice29Contract.lean)
+and [checks every row](Sharp/Splice29Table.lean) against the generator.
+The [initial values](Sharp/Splice29Seed.lean) follow by evaluating
+these tests on the two initial states.
+
+[Quarry.block_trace](Sharp/Quarry29Split.lean) expands the ordered
+matrix trace, keeping the two cold matrices in their original
+product order. [Crate.high](Sharp/Crate29Norm.lean) bounds the tail
+of an encoded polynomial after checking cancellation of its low
+degrees. The uniform terminal bound and the full endpoint estimate
+in dimensions four and above remain open in this formalization.
 
 ## Radial supremum with an initial cap
 
@@ -2078,12 +2105,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 3306 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 3369 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `937f0c31f882e4c1935a16a655dbb0eae1e7ec8ed1a62a0255d142a5684fa160` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `bc8b8dfd4af02c2868d0fb2fde3da7e393d0d7d5adadb7bc4d3605fcbde7f1d0` |
+| SHA256SUMS itself | `a606d3ab92a2047e7803c968b8975eedbba38eb678ecdf66ef03714528021836` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `eb2c93cac6cdf9a50037f1a19b2333b22e170052f288f8b026e83c8a8fca7fe4` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -2098,7 +2125,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2965 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 3028 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -2113,7 +2140,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2965
+assert len(files) == 3028
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
