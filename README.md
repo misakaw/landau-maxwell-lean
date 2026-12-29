@@ -1476,6 +1476,44 @@ region with at most $1+d+d(d+1)/2$ atoms. The weights, positions and
 times still vary continuously. The proof gives existence of a positive
 $b_d$ and leaves the upper bound inside this region open.
 
+### A signed moment estimate for the short-time problem
+
+For a finite initial cloud with diagonal covariance, choose a hottest
+axis $k$ and write $z$ for the projection of an initial point onto its
+orthogonal complement. For the law $\nu_s$ from that point with the
+prescribed coefficients of the entire cloud, define $W_0=0$ and
+
+$$
+\frac{d}{ds}W_s(f)=W_s(L_s f)+
+\frac1{d-1}\sum_{i\ne k}z_i \int R_{ik}f\,d\nu_s,
+\qquad R_{ik}=x_i\partial_k-x_k\partial_i.
+$$
+
+[Hot.construct](Sharp/Lift29HotGlue.lean) solves these equations for
+all polynomials at once. [Hot.model](Sharp/Lift29HotModel.lean)
+also bounds the second moment and constructs a continuous functional
+on $L^2$ at the terminal time. [Hot.laws](Sharp/Lift29HotActual.lean)
+applies this to each actual tagged law. The [uniqueness theorem](Sharp/Lift29HotUnique.lean)
+makes the value on the axial score independent of all extensions
+chosen in the construction.
+
+Let $P$ be twice the cloud average of $W_t(\partial_k\log f_t)$,
+where each score is taken for its own tagged density. Write
+$\delta=(d-T_{\max})/(d-1)$, $K=t e^{-2t}\delta$, and let $I,V$ be the
+averages of the tagged axial Fisher informations and variances.
+[Hot.projected](Sharp/Lift29HotPaid.lean) proves, for every real $a$,
+
+$$
+aP\le I+\tfrac12 a^2t\delta-\frac{(1+aK)^2}{V}.
+$$
+
+[Hot.matched](Sharp/Lift29HotSigned.lean) gives a bound on the
+dissipation of the **whole mixture** using $P$, an explicit cost and
+an extra terminal subtraction. It assumes a valid comparison profile
+and a scalar running estimate. The signed moment equations and their
+realization are proved internally. This result alone does not bound the
+full supremum in the remaining region for $d\ge4$.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1494,12 +1532,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2595 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2645 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `6a6c29dfdd70d014753400af54c18b89787be473f76b232a1b71745cd0b6418f` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `88682531d526bb1cedb1ba75070e05cc7ed440c83ae915589b695b01d8a91fb7` |
+| SHA256SUMS itself | `23cb16a63d7be0d32720594d7523765a03d1ee9c05bbbefbd622ec4fa3280a5d` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `82dc770007ee7e965817f8b2cc181472ca21e174f51f9e83e6cc8fbe23e1df18` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1514,7 +1552,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2254 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2304 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1529,7 +1567,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2254
+assert len(files) == 2304
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
