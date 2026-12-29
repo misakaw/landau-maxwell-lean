@@ -1812,6 +1812,41 @@ The zero-parameter signed estimate and the positive-parameter $5/4$
 bound are open here. In particular, the moment convergence used in
 [Vane.caps](Sharp/Vane29Packet.lean) is a hypothesis of that result.
 
+### Comparing scores before and after the cold rotation
+
+[Beryl.of_joint](Sharp/Beryl29Joint.lean) gives a further sufficient
+criterion for $d\ge4$. It retains the positive-parameter
+[corner bounds](Sharp/Keel29Corners.lean). At the other endpoint it
+uses a joint limit for each fixed input velocity. There is no restriction
+on that velocity. [Beryl.combine](Sharp/Beryl29Zero.lean) integrates the
+single-label bound using the original second moments.
+[Beryl.motion_eq](Sharp/Beryl29Signal.lean) checks that the signed
+motion is independent of the chosen heat input on every finite word.
+
+For each word let $Y_i$ be the normalized observation and $U_i$ its
+image under the [inverse accumulated cold rotation](Sharp/Beryl29Undo.lean).
+The [joint criterion](Sharp/Pearl29Joint.lean) uses ordinary mixed
+polynomial tests on both outputs and an upper signed test on $U_i$
+alone. [Pearl.before_of_sign](Sharp/Pearl29Prior.lean) supplies this
+last test given a square-integrable limiting motion and a sign
+inequality against the finer score.
+
+* [Pearl.common](Sharp/Pearl29Common.lean) constructs one polynomial
+  approximating the observed scores on all sufficiently fine meshes.
+  The [density argument](Sharp/Lyre29Dense.lean) assumes polynomial
+  determinacy for measures with one positive exponential moment.
+* [Pearl.Compared.upper](Sharp/Pearl29Orient.lean) bounds the upper
+  limit of the signed score action by $\sqrt{L D}$, where $L$ bounds
+  the second moment of the full motion and $D$ bounds the mean square
+  error of predicting the finer score from the rotated observation.
+  [Beryl.price_bound](Sharp/Beryl29Bill.lean) verifies the scalar
+  budget for that full second moment.
+
+The theorem takes [Pearl.Method](Sharp/Pearl29Joint.lean) as a
+hypothesis for determinacy and weak convergence. The required joint
+limit, signed test, score prediction bound and positive-parameter
+estimate are not established by this reduction.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1830,12 +1865,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2952 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2984 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `c61f7a742942be34e57b6dde6e2320660715a7a305f68d1342be4b681f9ec27f` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `fed30d53edd58129f0f309568ad42790a7c246b6b03274421d41c8b5ecad8acb` |
+| SHA256SUMS itself | `bb6119509b105a6c3f2cd27ca287862de9dd2946f08603407e397e9d47cf3eb5` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `53a6412ff28308d259dfa1320c297bafeba18cc5f28c093a1f500dca22d3bf14` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1850,7 +1885,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2611 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2643 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1865,7 +1900,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2611
+assert len(files) == 2643
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
