@@ -1923,6 +1923,38 @@ criterion for the all-time equality. The uniform $5/4$ inequality for
 the two systems and the labelwise joint limit at zero are still open
 in this development.
 
+### From sign words to the tangent process
+
+At the zero endpoint, [ShadowLaw.tests](Sharp/ShadowLaw29Tests.lean)
+identifies both expectations in [FrameLaw.Tests](Sharp/FrameLaw29Tests.lean).
+It works for every input velocity and every refining sequence of grids
+on the remaining strip. The observed velocity is an affine image of
+the actual terminal tangent process. The signed expectation uses the
+same Brownian drivers, with an explicit square-integrable weight.
+
+* [Orientation.first_axis and Orientation.axial](Sharp/Orientation29Axis.lean)
+  compute two limiting moments of the terminal rotation. Every sequence
+  has a [subsequence of frame laws](Sharp/FrameLaw29Frames.lean)
+  converging to a measure on the orthogonal matrices fixing the hot axis.
+* [Reference.ordinary and Reference.tilted](Sharp/Reference29Transfer.lean)
+  compare unrotated polynomial tests at vanishing width to the
+  zero-width recursion. The ordinary comparison allows arbitrary
+  deterministic cold words. For signed tests the cold rotations are
+  averaged, and [the damping cancels](Sharp/Reference29Cancellation.lean)
+  in the limiting weight.
+* [Finite quadrature](Sharp/Quadrature29Rule.lean) and the
+  [Gaussian moment identity](Sharp/WickSum29Wick.lean) give the
+  [same sign expectations](Sharp/SignKernel29Reconcile.lean) with
+  explicit heat innovations. [Draw.transfer](Sharp/Draw29Transfer.lean)
+  compares them to Brownian Euler sums at every fixed polynomial degree.
+  [ShadowLaw.approaches](Sharp/ShadowLaw29Approach.lean) proves the
+  terminal convergence used there from the tangent integral equation.
+
+[FrameLaw.limit](Sharp/FrameLaw29Limit.lean) also needs integrability,
+a distributional score with the sign estimate and an error estimate
+for prediction after rotation. This does not yet prove the full
+zero-endpoint condition or the uniform positive-width bound.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1941,12 +1973,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 3089 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 3160 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `0992730a43776292ad2216ddadc54788f4d42ab2d04f83e935fb28ed0a73ff13` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `19ec88b063b27a2d0f08931c746fa3b3a5da201af44e171ebeca7c08d9708c2f` |
+| SHA256SUMS itself | `81e307243ec3a45ac3782799d255c8ea94372b89636943820d7492fa04c79c4e` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `626fe968d7058bbcd44131083179f2bc2ba37a17eca5c1301eb13ab22be7e98b` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1961,7 +1993,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2748 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2819 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1976,7 +2008,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2748
+assert len(files) == 2819
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
