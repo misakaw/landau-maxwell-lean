@@ -1847,6 +1847,44 @@ hypothesis for determinacy and weak convergence. The required joint
 limit, signed test, score prediction bound and positive-parameter
 estimate are not established by this reduction.
 
+### Exact path formulas and the moment criterion
+
+[Beryl.of_endpoints](Sharp/Beryl29Endpoints.lean) removes the method
+hypothesis from the joint-limit reduction.
+[Pearl.method_of_one_exp](Sharp/Trace29WaveMethod.lean) uses
+[characteristic functions](Sharp/Trace29Wave.lean) to obtain determinacy
+and convergence against compactly supported continuous tests from
+polynomial moments and a single positive exponential moment of the
+limiting probability law.
+
+* [Intrinsic.grid](Sharp/Intrinsic29Grid.lean) uses one clock on
+  $[0,1]$ for all comparison parameters. The [two heat increments](Sharp/Intrinsic29Deposit.lean)
+  include the original terminal damping. The [normalized coefficients](Sharp/Intrinsic29Limits.lean)
+  have limits as both the parameter and step size vanish, with
+  no ordering of these two limits. Derivatives are taken at strictly
+  positive parameters.
+* For each finite word, [Hinge.point_eq and Hinge.spread_eq](Sharp/Hinge29Trace.lean)
+  recover the original centered mean and covariance from an affine
+  recursion and the terminal cold rotation. The [signed motion](Sharp/Hinge29Signal.lean)
+  keeps its original time scale. [Hinge.point_deriv and Hinge.spread_deriv](Sharp/Hinge29Jet.lean)
+  identify the actual parameter derivatives by differentiating the
+  same recursion.
+* [Hinge.bound_eq](Sharp/Hinge29Bound.lean) gives the exact prior
+  average for the polynomial precision majorant in a frame with
+  one axial and one common transverse rate. The final rotation cancels
+  in the score cost. Pulling back a sign direction preserves its
+  [first two moments](Sharp/Hinge29Sym.lean). The
+  [deterministic cold-word test](Sharp/Hinge29Criterion.lean) is a
+  sufficient condition for the positive-parameter estimates.
+* [Loom.Matching.moments](Sharp/Loom29Matching.lean) compares moment
+  recursions with matching limiting first and second coefficients.
+  [Loom.Paired.projection](Sharp/Loom29Projection.lean) permits a
+  closed system on selected moments.
+
+The abstract moment comparison still requires concrete limiting
+identifications. The labelwise joint limit and the uniform
+positive-parameter $5/4$ estimate remain open here.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1865,12 +1903,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2984 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 3041 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `bb6119509b105a6c3f2cd27ca287862de9dd2946f08603407e397e9d47cf3eb5` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `53a6412ff28308d259dfa1320c297bafeba18cc5f28c093a1f500dca22d3bf14` |
+| SHA256SUMS itself | `202a028a063bd3074c8ce56eede337fb680b87a7d297a3acc7ca5669b37b3bfb` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `4d757a06e50b4003453e4629a569f95eedbaa1480839f36afac3cb302ef70a2c` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1885,7 +1923,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2643 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2700 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1900,7 +1938,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2643
+assert len(files) == 2700
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
