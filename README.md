@@ -1734,6 +1734,49 @@ Vista.of_trials](Sharp/Vista29Finite.lean) are sufficient criteria
 for the higher-dimensional bound. The construction of this physical
 endpoint leaves the quantitative estimate on the remaining strip open.
 
+### Removing the cold anisotropy and comparing positive times
+
+The following results apply on the [remaining strip](Sharp/Vista29Strip.lean)
+with $d\ge4$, $y=1-e^{-2T}$, $j=1/(d-1)$ and
+$\delta=(1+j)yw$ the initial diffusivity of the distinguished
+coordinate $k$. They keep every initial label and its probability.
+
+* [Rim.difference](Sharp/Rim29Reduction.lean) bounds the cost of
+  restoring the actual cold diffusivities on **every** strictly
+  increasing finite grid. The initial prescription in this comparison
+  has the same hot diffusivity and uses the arithmetic mean of the cold
+  diffusivities. On the affine path between prescriptions the Gaussian
+  covariance contribution to the parameter Fisher information is at
+  most $3\delta^2/2$ on each label. [Rim.trace_le](Sharp/Rim29Rate.lean)
+  uses the [two-scale trace bound](Sharp/Trace29FisherTwoScale.lean).
+  The relative matrix bound uses $\delta/(1-\delta)$ while the squared
+  Frobenius estimate uses $\delta^2$. The [damped sum](Sharp/Rim29Discount.lean)
+  is at most $y(1-y)$ and $\delta\le y/6$, giving the
+  [remainder bound](Sharp/Rim29Budget.lean) $(1-\delta)^2$.
+  No inequality between $\delta$ and $2j$ is assumed.
+* [Arch.track](Sharp/Arch29Track.lean) is a concrete family of
+  finite Gaussian mixtures indexed by $0<\xi\le y$. The grid keeps
+  its fractions of the [intrinsic clock](Sharp/Arch29Warp.lean).
+  Only the hot rotation angle changes. The word, signed motion and
+  cold rotations are fixed. The intermediate starting labels are
+  rescaled along this comparison, and the [endpoint labels](Sharp/Arch29Label.lean)
+  are the original ones. The [conditional covariances](Sharp/Arch29Shape.lean)
+  are positive definite with normalized axial precision at most one.
+  The [derivatives](Sharp/Arch29Lift.lean) are taken from the actual paths,
+  and [Arch.joined](Sharp/Arch29Join.lean) identifies the final score
+  with the start of the cold comparison up to the stated price.
+* [Arch.of_endpoints](Sharp/Arch29Reduction.lean) is a sufficient
+  criterion for the original all-time equality. Two estimates are
+  open. [Arch.AtZero and Arch.AtPositive](Sharp/Arch29Separate.lean)
+  ask for an upper limit on the signed score as $\xi$ goes to zero
+  and a bound of $5/4$ on the limiting label-averaged parameter Fisher
+  information at positive $\xi$, respectively, along refining grids.
+  In the second estimate a diagonal frame velocity with nonnegative
+  axial entry can be chosen. The [compactness argument](Sharp/Arch29Limits.lean)
+  and [integration](Sharp/Arch29Comparison.lean) take place at strictly
+  positive parameters. These reductions do not prove the two estimates
+  or the full equality in dimensions four and higher.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1752,12 +1795,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2898 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2935 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `95f3fdcf0db6b4b8e85b9af4fa8a49bc51a3829504a2f82845d8c54180f19d23` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `cc09ee4d447e9553a10639372a516de28613a05f9aa45b0e48a5662ce7d4fae4` |
+| SHA256SUMS itself | `f35de53490b140fcd9c71953e47b4b78ee75c9c01b414e12a97f61beb887753b` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `bcb8e5040a469edd51a2427f0391b702b08f36a8ae79e2aa1e8466e9e5da21a8` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1772,7 +1815,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2557 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2594 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1787,7 +1830,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2557
+assert len(files) == 2594
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
