@@ -1955,6 +1955,63 @@ a distributional score with the sign estimate and an error estimate
 for prediction after rotation. This does not yet prove the full
 zero-endpoint condition or the uniform positive-width bound.
 
+### The axial score and its signed expectation
+
+Let $V,W$ be coupled measurable variances, both bounded below by
+$c>0$, with square-integrable difference. Write $f_V$ for the
+centered Gaussian mixture of variance $V$ and $p_V$ for its score.
+[AxialMix.risk](Sharp/AxialMix29Risk.lean) proves integrability and
+
+$$
+\int f_V(t)\left(p_V(t)-p_W(t)\right)^2\,dt
+\le \frac{10}{3c^3}\,\mathbb E (V-W)^2.
+$$
+
+The proof [interpolates the standard deviations](Sharp/Veil29MeasureRootEndpoint.lean)
+and controls the change of the score weighted by the square root of the
+density. It requires no upper bound on the component variances.
+
+* [PinForm.identity](Sharp/PinForm29Identity.lean) gives the bridge
+  energy using a common measurable vector and a quadratic expression.
+  [PinForm.fiber_eq and PinForm.slope_congr](Sharp/PinForm29Fiber.lean)
+  identify its Gaussian mixture with the spectral density and prove
+  pointwise invariance of its score under simultaneous rotations.
+* A [quadratic lower bound on the log density](Sharp/AxialMix29Lower.lean)
+  gives [integration by parts](Sharp/LogSupport29Parts.lean) on
+  polynomial tests. Coupling [the two displacements](Sharp/ShadowLaw29Displace.lean)
+  on the same Brownian paths gives [the sign inequality](Sharp/ShadowLaw29Sign.lean)
+  by the radial entropy comparison.
+* [ScoreChart.properties and ScoreChart.of_prediction](Sharp/ScoreChart29Support.lean)
+  apply these facts to the unrotated limiting observation. The
+  [rotation comparison](Sharp/ScoreChart29Bound.lean) integrates
+  against the actual normalized terminal law. [ScoreChart.prediction](Sharp/ScoreChart29Criterion.lean)
+  reduces the remaining prediction inequality to scalar estimates and
+  a second moment of a linear bridge functional.
+
+### A larger allowance for the fourth-order test
+
+[LimitCost.of_two](Sharp/LimitCost29Two.lean) proves that a common
+upper bound of **2** in the positive-width test suffices for the same
+all-time value $d+1$, provided the zero endpoint also holds. In
+particular the earlier $5/4$ target can be relaxed. Both drift
+corrections are still common to every cold vertex and every positive
+width in the interval. [LimitCost.uniform](Sharp/LimitCost29Uniform.lean)
+passes from the deterministic systems to a uniform bound on fine grids
+away from zero, with the original labels and second moments.
+
+The change comes from a sharper terminal estimate on the same strip.
+A [polynomial certificate](Sharp/Pack29WideCert.lean) increases the
+amount available for the signed pairing there.
+[Flame.wide_excess](Sharp/SplitHeat29WideCloud.lean) applies this
+estimate to the actual cloud. A [sixth-degree inequality](Sharp/SplitHeat29WideEnvelope.lean)
+then pays for the three errors with the larger rate.
+[LimitCost.payment](Sharp/LimitCost29Payment.lean) also allows a rate
+depending on the strip parameters.
+
+The criterion still leaves two tasks. One is to bound the systems over
+the entire strip. The other is to prove the remaining moment, tail and
+scalar prediction estimates at zero.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1973,12 +2030,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 3160 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 3245 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `81e307243ec3a45ac3782799d255c8ea94372b89636943820d7492fa04c79c4e` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `626fe968d7058bbcd44131083179f2bc2ba37a17eca5c1301eb13ab22be7e98b` |
+| SHA256SUMS itself | `688d07b70a61c6f5cb56ae41a35916430f06bf2051aad3999cb443cc5b5dd85f` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `77e8fdb5b2bac6374a31dffdd2e68bf8efe8be9661de3fc1f6572cb04013ec4e` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1993,7 +2050,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2819 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2904 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -2008,7 +2065,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2819
+assert len(files) == 2904
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
