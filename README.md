@@ -1919,9 +1919,10 @@ $0<\xi\le 1-\exp(-2T)$.
   step tend to zero with no prescribed relative rate.
 
 [LimitCost.of_fourth](Sharp/LimitCost29Finite.lean) is a sufficient
-criterion for the all-time equality. The uniform $5/4$ inequality for
-the two systems and the labelwise joint limit at zero are still open
-in this development.
+criterion for the all-time equality. The later criterion uses the weaker
+positive-width bound 2. The zero-width condition is now a theorem
+for every dimension at least four, as proved in
+[LimitCost.zero](Sharp/LimitCost29Reduction.lean).
 
 ### From sign words to the tangent process
 
@@ -2008,7 +2009,8 @@ then pays for the three errors with the larger rate.
 [LimitCost.payment](Sharp/LimitCost29Payment.lean) also allows a rate
 depending on the strip parameters.
 
-The following results give partial proofs for the two tests in this criterion.
+The next results prove the zero-width test and reduce the positive-width
+test to finitely many scalar moments.
 
 ### The bridge tail and weighted integral
 
@@ -2084,8 +2086,38 @@ these tests on the two initial states.
 matrix trace, keeping the two cold matrices in their original
 product order. [Crate.high](Sharp/Crate29Norm.lean) bounds the tail
 of an encoded polynomial after checking cancellation of its low
-degrees. The uniform terminal bound and the full endpoint estimate
-in dimensions four and above remain open in this formalization.
+degrees. The remaining question in this approach is
+the uniform cost bound at positive widths.
+
+### Proof of the zero-width estimate
+
+[ScalarRisk.frame_predictor_choice](Sharp/ScalarRisk29Choice.lean)
+computes the risks of two predictors under the same observation law
+and selects one of them. The proof includes integrability for every
+frame and for the outer average. [ScoreChart.limit_strip](Sharp/ScoreChart29Limit.lean)
+uses the result to prove the original endpoint condition for every
+initial velocity in dimensions at least four.
+
+[LimitCost.of_positive](Sharp/LimitCost29Reduction.lean) now needs
+one estimate. With the correction pair fixed at $(2/5,0)$, the cost
+must be at most 2 on the entire positive interval for each cold
+direction. The theorem retains the original all-time conclusion.
+This implication alone does not establish the equality for $d\ge4$.
+
+### Estimates for the moving coefficients
+
+[Splice.cold_course](Sharp/Splice29Course.lean) restricts the second
+system to its relevant coordinates. [Quarry.matrix_cov and
+Quarry.matrix_mean](Sharp/Quarry29Total.lean) express both terminal
+matrix quantities in the moment basis. [Calm.wave_approx](Sharp/Calm29Wave.lean)
+bounds a scalar coefficient and its derivative by applying a
+[differential inequality](Sharp/Calm29Control.lean) to the remainder
+of the degree-five expansion.
+
+The [cubic tables](Sharp/Crate29Catalog.lean) give candidate
+approximations. [Crate.Chart.valid_bound](Sharp/Crate29Valid.lean)
+turns a successful arithmetic check into a residual estimate for one
+row. The full row checks and the terminal inequality are separate steps.
 
 ## Radial supremum with an initial cap
 
@@ -2105,12 +2137,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 3369 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 3401 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `a606d3ab92a2047e7803c968b8975eedbba38eb678ecdf66ef03714528021836` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `eb2c93cac6cdf9a50037f1a19b2333b22e170052f288f8b026e83c8a8fca7fe4` |
+| SHA256SUMS itself | `6d9f48c5bc639de46a0ca3efdc44b7dd1fb26ac0fe3996efa8b547216d2b5673` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `3d440b0eecb9bd685e1dd29cec5bfd1bb0957c88c50cc1fb084874224a24a276` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -2125,7 +2157,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 3028 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 3060 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -2140,7 +2172,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 3028
+assert len(files) == 3060
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
