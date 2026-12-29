@@ -1777,6 +1777,41 @@ coordinate $k$. They keep every initial label and its probability.
   positive parameters. These reductions do not prove the two estimates
   or the full equality in dimensions four and higher.
 
+### Two-coordinate tests and precision near zero
+
+[Keel.of_corners](Sharp/Keel29Corners.lean) separates the two remaining
+estimates for $d\ge4$. The positive-parameter test now has no input
+cloud. Its prior on words, heat prescription and derivatives all come
+from the [normalized finite comparison](Sharp/Arch29Track.lean).
+
+* [Keel.exact_rate](Sharp/Keel29Average.lean) proves that the
+  label-averaged rate depends on the initial law through its diagonal
+  second moments. The mean velocity is linear in the original label
+  even after taking the parameter derivative.
+  [Keel.total_le](Sharp/Keel29Weights.lean) reduces the test to weights
+  $d-(d-1)\delta$ on the axis $k$ and $(d-1)\delta$ on one other
+  coordinate $b$. The same frame must work for every $b\ne k$.
+* If $lI\le Q\le uI$ with $l>0$, the [matrix chord bound](Sharp/Trace29Chord.lean)
+  gives $Q^{-1}\le((l+u)I-Q)/(lu)$.
+  [Keel.path_bound](Sharp/Keel29Chord.lean) justifies the replacement
+  in **both** the mean and covariance parts of the Gaussian score
+  cost. The [resulting test](Sharp/Keel29Majorant.lean) is polynomial
+  in the path means, covariances and their parameter derivatives.
+* Near $\xi=0$ the proof uses the [exact trace](Sharp/Vane29Trace.lean)
+  $\operatorname{tr}Q=l+(d-1)u$ of each unnormalized covariance.
+  For the normalized covariance $C$ and $b\ne k$,
+  [Vane.off_precision](Sharp/Vane29Leak.lean) gives
+  $(C^{-1})_{bb}\le C_{kk}$. Its prior average is bounded by the
+  [observed axial second moment](Sharp/Vane29Moment.lean).
+  [Vane.caps](Sharp/Vane29Packet.lean) obtains the required bounds
+  from ordinary polynomial moment convergence for a fixed label.
+  The [variation bound](Sharp/Vane29BV.lean) uses only average
+  precision off the axis.
+
+The zero-parameter signed estimate and the positive-parameter $5/4$
+bound are open here. In particular, the moment convergence used in
+[Vane.caps](Sharp/Vane29Packet.lean) is a hypothesis of that result.
+
 ## Radial supremum with an initial cap
 
 For mass one, zero mean and second moment `d`, take any `t > 0` and `0 ≤ E ≤ ∞`. In `Landau.Velocity.Round`, `roughSup d t E` takes the supremum of the closed production at time `t` over weak solutions whose initial production is at most `E` and whose initial density agrees almost everywhere with a radial function.
@@ -1795,12 +1830,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 2935 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 2952 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `f35de53490b140fcd9c71953e47b4b78ee75c9c01b414e12a97f61beb887753b` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `bcb8e5040a469edd51a2427f0391b702b08f36a8ae79e2aa1e8466e9e5da21a8` |
+| SHA256SUMS itself | `c61f7a742942be34e57b6dde6e2320660715a7a305f68d1342be4b681f9ec27f` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `fed30d53edd58129f0f309568ad42790a7c246b6b03274421d41c8b5ecad8acb` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -1815,7 +1850,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2594 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 2611 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -1830,7 +1865,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 2594
+assert len(files) == 2611
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
