@@ -1,0 +1,266 @@
+module
+public import Sharp.Crate29First
+public import Sharp.Crate29RowsA
+public import Sharp.Crate29RowsB
+public import Sharp.Crate29RowsC
+public import Sharp.Crate29RowsD
+public import Sharp.Crate29RowsE
+public import Sharp.Crate29RowsF
+public import Sharp.Crate29RowsG
+public import Sharp.Crate29RowsH
+public import Sharp.Crate29RowsI
+public import Sharp.Crate29RowsJ
+public import Mathlib.Tactic.FinCases
+@[expose] public section
+namespace Landau.Sharp
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 4096
+
+namespace Crate
+
+open Splice (ID)
+
+theorem confirmed_hot (i : ID) : inspect false i = true := by
+  fin_cases i
+  · exact row_hot_0
+  · exact row_hot_1
+  · exact row_hot_2
+  · exact row_hot_3
+  · exact row_hot_4
+  · exact row_hot_5
+  · exact row_hot_6
+  · exact row_hot_7
+  · exact row_hot_8
+  · exact row_hot_9
+  · exact row_hot_10
+  · exact row_hot_11
+  · exact row_hot_12
+  · exact row_hot_13
+  · exact row_hot_14
+  · exact row_hot_15
+  · exact row_hot_16
+  · exact row_hot_17
+  · exact row_hot_18
+  · exact row_hot_19
+  · exact row_hot_20
+  · exact row_hot_21
+  · exact row_hot_22
+  · exact row_hot_23
+  · exact first
+  · exact row_hot_25
+  · exact row_hot_26
+  · exact row_hot_27
+  · exact row_hot_28
+  · exact row_hot_29
+  · exact row_hot_30
+  · exact row_hot_31
+  · exact row_hot_32
+  · exact row_hot_33
+  · exact row_hot_34
+  · exact row_hot_35
+  · exact row_hot_36
+  · exact row_hot_37
+  · exact row_hot_38
+  · exact row_hot_39
+  · exact row_hot_40
+  · exact row_hot_41
+  · exact row_hot_42
+  · exact row_hot_43
+  · exact row_hot_44
+  · exact row_hot_45
+  · exact row_hot_46
+  · exact row_hot_47
+  · exact row_hot_48
+  · exact row_hot_49
+  · exact row_hot_50
+  · exact row_hot_51
+  · exact row_hot_52
+  · exact row_hot_53
+  · exact row_hot_54
+  · exact row_hot_55
+  · exact row_hot_56
+  · exact row_hot_57
+  · exact row_hot_58
+  · exact row_hot_59
+  · exact row_hot_60
+  · exact row_hot_61
+  · exact row_hot_62
+  · exact row_hot_63
+  · exact row_hot_64
+  · exact row_hot_65
+  · exact row_hot_66
+  · exact row_hot_67
+  · exact row_hot_68
+  · exact row_hot_69
+  · exact row_hot_70
+  · exact row_hot_71
+  · exact row_hot_72
+  · exact row_hot_73
+  · exact row_hot_74
+  · exact row_hot_75
+  · exact row_hot_76
+  · exact row_hot_77
+  · exact row_hot_78
+  · exact row_hot_79
+  · exact row_hot_80
+  · exact row_hot_81
+  · exact row_hot_82
+  · exact row_hot_83
+  · exact row_hot_84
+  · exact row_hot_85
+  · exact row_hot_86
+  · exact row_hot_87
+  · exact row_hot_88
+  · exact row_hot_89
+  · exact row_hot_90
+  · exact row_hot_91
+  · exact row_hot_92
+  · exact row_hot_93
+  · exact row_hot_94
+  · exact row_hot_95
+  · exact row_hot_96
+  · exact row_hot_97
+  · exact row_hot_98
+  · exact row_hot_99
+  · exact row_hot_100
+  · exact row_hot_101
+  · exact row_hot_102
+  · exact row_hot_103
+  · exact row_hot_104
+  · exact row_hot_105
+  · exact row_hot_106
+  · exact row_hot_107
+  · exact row_hot_108
+  · exact row_hot_109
+  · exact row_hot_110
+  · exact row_hot_111
+  · exact row_hot_112
+
+theorem confirmed_cold (i : ID) : inspect true i = true := by
+  fin_cases i
+  · exact row_cold_0
+  · exact row_cold_1
+  · exact row_cold_2
+  · exact row_cold_3
+  · exact row_cold_4
+  · exact row_cold_5
+  · exact row_cold_6
+  · exact row_cold_7
+  · exact row_cold_8
+  · exact row_cold_9
+  · exact row_cold_10
+  · exact row_cold_11
+  · exact row_cold_12
+  · exact row_cold_13
+  · exact row_cold_14
+  · exact row_cold_15
+  · exact row_cold_16
+  · exact row_cold_17
+  · exact row_cold_18
+  · exact row_cold_19
+  · exact row_cold_20
+  · exact row_cold_21
+  · exact row_cold_22
+  · exact row_cold_23
+  · exact row_cold_24
+  · exact row_cold_25
+  · exact row_cold_26
+  · exact row_cold_27
+  · exact row_cold_28
+  · exact row_cold_29
+  · exact row_cold_30
+  · exact row_cold_31
+  · exact row_cold_32
+  · exact row_cold_33
+  · exact row_cold_34
+  · exact row_cold_35
+  · exact row_cold_36
+  · exact row_cold_37
+  · exact row_cold_38
+  · exact row_cold_39
+  · exact row_cold_40
+  · exact row_cold_41
+  · exact row_cold_42
+  · exact row_cold_43
+  · exact row_cold_44
+  · exact row_cold_45
+  · exact row_cold_46
+  · exact row_cold_47
+  · exact row_cold_48
+  · exact row_cold_49
+  · exact row_cold_50
+  · exact row_cold_51
+  · exact row_cold_52
+  · exact row_cold_53
+  · exact row_cold_54
+  · exact row_cold_55
+  · exact row_cold_56
+  · exact row_cold_57
+  · exact row_cold_58
+  · exact row_cold_59
+  · exact row_cold_60
+  · exact row_cold_61
+  · exact row_cold_62
+  · exact row_cold_63
+  · exact row_cold_64
+  · exact row_cold_65
+  · exact row_cold_66
+  · exact row_cold_67
+  · exact row_cold_68
+  · exact row_cold_69
+  · exact row_cold_70
+  · exact row_cold_71
+  · exact row_cold_72
+  · exact row_cold_73
+  · exact row_cold_74
+  · exact row_cold_75
+  · exact row_cold_76
+  · exact row_cold_77
+  · exact row_cold_78
+  · exact row_cold_79
+  · exact row_cold_80
+  · exact row_cold_81
+  · exact row_cold_82
+  · exact row_cold_83
+  · exact row_cold_84
+  · exact row_cold_85
+  · exact row_cold_86
+  · exact row_cold_87
+  · exact row_cold_88
+  · exact row_cold_89
+  · exact row_cold_90
+  · exact row_cold_91
+  · exact row_cold_92
+  · exact row_cold_93
+  · exact row_cold_94
+  · exact row_cold_95
+  · exact row_cold_96
+  · exact row_cold_97
+  · exact row_cold_98
+  · exact row_cold_99
+  · exact row_cold_100
+  · exact row_cold_101
+  · exact row_cold_102
+  · exact row_cold_103
+  · exact row_cold_104
+  · exact row_cold_105
+  · exact row_cold_106
+  · exact row_cold_107
+  · exact row_cold_108
+  · exact row_cold_109
+  · exact row_cold_110
+  · exact row_cold_111
+  · exact row_cold_112
+
+theorem checked (b : Bool) (i : ID) : inspect b i = true := by
+  cases b
+  · exact confirmed_hot i
+  · exact confirmed_cold i
+
+#print axioms checked
+
+end Crate
+end
+end Landau.Sharp

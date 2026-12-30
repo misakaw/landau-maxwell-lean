@@ -2117,7 +2117,47 @@ of the degree-five expansion.
 The [cubic tables](Sharp/Crate29Catalog.lean) give candidate
 approximations. [Crate.Chart.valid_bound](Sharp/Crate29Valid.lean)
 turns a successful arithmetic check into a residual estimate for one
-row. The full row checks and the terminal inequality are separate steps.
+row. The next results verify all the rows and apply them to
+the two systems of moments.
+
+### Identification at fixed and random endpoints
+
+[BridgeSpectrum.pinned](Sharp/Brownian30Pinned.lean) identifies the
+explicit pinned mixture for **every** endpoint, including zero added
+variance. [BridgeSpectrum.identify](Sharp/Brownian30Canonical.lean)
+uses the same spectral family for all shifts and variances. For each
+fixed shift and variance, the equality for a regular conditional
+distribution holds for Lebesgue-almost every endpoint.
+
+[Tangent.bridge_identification](Sharp/Tangent30Bridge.lean) relates the
+actual tangent law, the conditional law from independent Brownian
+coordinates, the pinned mixture and the spectral convolution in one
+statement. It includes the transverse marginal.
+
+### Enclosures for the positive-width estimate
+
+[Crate.checked](Sharp/Crate29All.lean) verifies 113 rows in each of the
+two moment systems. [Delta.endpoint](Sharp/Delta29Course.lean)
+uses the [comparison theorem](Sharp/Deficit29BarrierCourse.lean)
+and the [coefficient estimates](Sharp/Calm29Chart.lean) to bound the
+errors at the endpoint of both systems. These estimates apply to the
+original signed moment curves, with the cold projection justified by
+[Market.projected](Sharp/Market29Outcome.lean).
+
+[Delta.charge](Sharp/Delta29Charge.lean) gives the bound 2 for the
+weighted scalar expression whenever its thirteen coefficients satisfy
+the indicated enclosures. The arithmetic behind this step is
+$1.03\cdot0.51+0.125\cdot1.11+2.57/2=1.94905<2$.
+[Facet.checked](Sharp/Facet29Checked.lean) certifies the 24 polynomial
+inequalities for the twelve variable coefficients. The last coefficient
+is constant. [Delta.controlled](Sharp/Delta29Local.lean) explains how
+the bounds on scalar functions and derivatives enter these estimates.
+
+[Delta.basin](Sharp/Delta29Basin.lean) identifies the two scalar
+functions using the physical clock. [Lagoon.System.errors](Sharp/Lagoon30Four.lean)
+bounds two remainders and their derivatives from the numerator
+equations. Applying these results still requires matching those
+equations and the matrix cost with the scalar expressions.
 
 ## Radial supremum with an initial cap
 
@@ -2137,12 +2177,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 3401 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 3470 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `6d9f48c5bc639de46a0ca3efdc44b7dd1fb26ac0fe3996efa8b547216d2b5673` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `3d440b0eecb9bd685e1dd29cec5bfd1bb0957c88c50cc1fb084874224a24a276` |
+| SHA256SUMS itself | `a8bab3f733c327c5eb5b73bcaf8f32714ca397b00ecbe66cf06561fa3d4c8456` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `2d28d4fe1a2877b2fb49622252c31307fb741a630a7a4e54a2059c21821854e4` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -2157,7 +2197,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 3060 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 3129 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -2172,7 +2212,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 3060
+assert len(files) == 3129
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
