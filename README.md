@@ -9,6 +9,7 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 - [Sharp all-time constant in all dimensions](Sharp/Optimal30Exact.lean), [expanded statement](Sharp/Optimal30Audit.lean) and [initial densities](Sharp/Optimal30Evolution.lean)
 - [Classical PDE trajectories](Review/DirectPath.lean) and [the sharp value for the two-particle integral](Review/DirectValue.lean)
 - [Continuous version of the Brownian bridge conditional law](Review/BridgeVersion.lean)
+- [Gaussian mixture risk with coefficient 423/128](Review/GaussianRisk.lean) and [the centering counterexample](Review/Centering.lean)
 - [Weak solutions and the closed functional](Lean/Landau/PaperStatement.lean)
 - [No waiting time, optimal multiplier, and well-posedness](Lean/Landau/Paper.lean)
 - [Comparison with the normalized question](SemanticAudit/Verified.lean)
@@ -1685,8 +1686,10 @@ $\sigma_i,\tau_i\ge\sqrt c>0$, the
 [scale interpolation bound](Sharp/Veil29FiniteMixtureBound.lean) is
 $$
 \int f(x) \left(\partial_x\log f(x)-\partial_x\log g(x)\right)^2\,dx
-\le \frac{40}{3c^2}\sum_i p_i(\tau_i-\sigma_i)^2 .
+\le \frac{423}{32c^2}\sum_i p_i(\tau_i-\sigma_i)^2 .
 $$
+The theorem named `scaleMixture_score_energy_le_423` gives this estimate.
+The original `scaleMixture_score_energy_le` follows by rounding up to $40/3$.
 The [posterior formula](Sharp/Veil29MixtureDefinitions.lean) defines
 the two scores in this estimate. The proof integrates the derivative
 of their [difference weighted by the square root of the density](Sharp/Veil29MixturePathEndpoint.lean).
@@ -1991,19 +1994,35 @@ zero-endpoint condition or the uniform positive-width bound.
 
 ### The axial score and its signed expectation
 
-Let $V,W$ be coupled measurable variances, both bounded below by
-$c>0$, with square-integrable difference. Write $f_V$ for the
-centered Gaussian mixture of variance $V$ and $p_V$ for its score.
-[AxialMix.risk](Sharp/AxialMix29Risk.lean) proves integrability and
+Let $V,W$ be measurable variances on one probability space with
+$V,W\ge c>0$ almost surely and $\mathbb E[(V-W)^2]<\infty$.
+Each component in $f_V$ is a centered Gaussian with variance $V$,
+and likewise for $f_W$. The theorem
+[log_derivative_risk](Review/GaussianRisk.lean#L70) proves integrability and
 
 $$
-\int f_V(t)\left(p_V(t)-p_W(t)\right)^2\,dt
-\le \frac{10}{3c^3}\,\mathbb E (V-W)^2.
+\int_{\mathbb R} f_V(x)\left|\partial_x\log f_V(x)-\partial_x\log f_W(x)\right|^2\,dx
+\le \frac{423}{128c^3}\,\mathbb E[(V-W)^2].
 $$
 
-The proof [interpolates the standard deviations](Sharp/Veil29MeasureRootEndpoint.lean)
-and controls the change of the score weighted by the square root of the
-density. It requires no upper bound on the component variances.
+The [posterior score](Review/GaussianRisk.lean#L53) equals the derivative
+of the log density. The proof [interpolates the standard deviations](Sharp/Veil29MeasureRootEndpoint.lean)
+and uses the [quadratic majorant](Sharp/Veil29Algebra.lean#L12)
+$M(z)=(z-1)^2+(3z-16)^2/32$. For a standard normal $Z$ the
+[Gaussian moment](Sharp/Veil29GeneralMoments.lean#L61) is
+$\mathbb E[Z^2M(Z^2)]=423/32$. The inequality
+$(\sqrt V-\sqrt W)^2\le (V-W)^2/(4c)$ then gives
+[AxialMix.component_risk](Sharp/AxialMix29Risk.lean#L25). There is no upper
+bound on $V,W$ and no optimality claim for this auxiliary coefficient.
+[AxialMix.risk](Sharp/AxialMix29Risk.lean#L55) retains the coefficient $10/3$
+used in the [conditional comparison](Sharp/ScoreChart29Cost.lean#L41).
+It follows from the new estimate since $10/3-423/128=11/384$.
+
+A shared translation can be removed before applying the estimate.
+[CenteringTest.aggregate_centering_fails](Review/Centering.lean#L124)
+compares the equal mixture of $N(-1,1)$ and $N(1,1)$ with $N(0,1)$.
+Both distributions have mean zero and all component variances are one,
+yet their score discrepancy is strictly positive.
 
 * [PinForm.identity](Sharp/PinForm29Identity.lean) gives the bridge
   energy using a common measurable vector and a quadratic expression.
@@ -2220,12 +2239,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 3500 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 3,502 Lean files, two Lean audit templates, three build inputs and the [proof export selection](Review/ProofSelection.json). The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `97adbb3c162c61c398aadf0d93a54f6d1e115c07d116ac89334202e74e819a9b` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `5b3e821abdd1b6163ac7e1c698577b19dbbbf448de8939ca7ef4121e001cbae1` |
+| SHA256SUMS itself | `b936f022c77d490229d8394b9bd6655d6db85528b2ed792273c48b619d981ff8` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `c275358427347254548c06e3dc1aa91f8d128c613db8476b44bd7c46e0fbd812` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -2240,13 +2259,15 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 3159 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 3,161 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+
+To reproduce the selected proof export, install the compatible `leanexport` binary (lean4export 3.1.0) on the path and set `LANDAU_EXPORT` to a new output file before running this block. The file requires about 2.4 GB of disk space. The module and root order come from [Review/ProofSelection.json](Review/ProofSelection.json).
 
 ```bash
 lake env python3 - <<'PY'
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import os, re, subprocess
+import hashlib, json, os, re, subprocess
 
 root = Path.cwd().parent
 files = {}
@@ -2255,7 +2276,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 3159
+assert len(files) == 3161
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
@@ -2283,11 +2304,50 @@ with TemporaryDirectory() as tmp:
     subprocess.run(["lean", "--root=" + str(out), "-o", str(out / "Replay.olean"), str(replay)],
                    env=env, check=True)
     subprocess.run(["leanchecker", "--fresh", "-v", "Replay"], env=env, check=True)
+    if target := os.environ.get("LANDAU_EXPORT"):
+        selection = json.loads((root / "Review/ProofSelection.json").read_text(encoding="utf-8"))
+        with Path(target).open("xb") as stream:
+            subprocess.run(["leanexport", *selection["entries"], "--", *selection["roots"]],
+                           env=dict(env, LEAN_NUM_THREADS="1"), stdout=stream, check=True)
+        digest = hashlib.sha256()
+        with Path(target).open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+        print("Export SHA-256", digest.hexdigest())
 PY
 ```
 
-For this snapshot, all 3,495 project modules were rebuilt from source with the pinned third-party dependencies precompiled. The five audit and export programs were also typechecked. A single `leanchecker --fresh` replay covered the full project.
+For this revision, all 71 modules affected by the change of envelope were recompiled with warnings treated as errors. The two new review modules each compiled twice with identical object hashes. The remaining 3,424 modules were checked against source and object hashes from the previous clean build. The five audit and export programs were typechecked again. A fresh kernel replay covered all 3,497 project modules.
 
-A separate check followed types and proof bodies from 44 entry points, including `Landau.Paper.no_wait`, `Landau.Sharp.Optimal.exact_value`, `DirectCheck.history_iff`, `DirectCheck.exact_value` and `Landau.Sharp.BridgeSpectrum.tangent_iff`. The proof export contained 108,248 constants including complete inductive groups, with only `propext`, `Classical.choice` and `Quot.sound` as axioms. Nanoda and Lean4Lean both checked the export. The cached and rebuilt exports for this selection were byte-for-byte identical.
+The [54 selected roots](Review/ProofSelection.json) include the sharp production result, the bridge law, the explicit log-derivative estimate and the centering counterexample. The export contained 108,317 constants including complete inductive groups. Its only axioms were `propext`, `Classical.choice` and `Quot.sound`. Nanoda, Lean4Lean and con-ron in verified mode checked this selection. The export SHA-256 is `ac37c93378661376d68361ed20ade42ce5b8858574a0ca9873de33b01cc17a77`.
+
+### Independent checks of the selected export
+
+The full replay includes both versions of the finite-mixture bound. The separate export selects the stronger finite-mixture theorem and both general risk bounds. It also includes the explicit log-derivative formulation and a counterexample to centering the mixture as a whole.
+
+With `LANDAU_EXPORT` set to the file created above and compatible builds of `nanoda_bin`, `con-ron` and `lean4lean` on the path, the following commands reproduce the external checks. The three programs read the same uncompressed NDJSON file.
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json, os, subprocess
+
+p = Path(os.environ["LANDAU_EXPORT"]).resolve(strict=True)
+cfg = dict(use_stdin=False, export_file_path=str(p),
+           permitted_axioms=["propext", "Classical.choice", "Quot.sound"],
+           unpermitted_axiom_hard_error=True, num_threads=2,
+           nat_extension=True, string_extension=True)
+env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_ABORT_ON_PANIC="1")
+with TemporaryDirectory() as tmp:
+    config = Path(tmp) / "nanoda.json"
+    config.write_text(json.dumps(cfg), encoding="utf-8")
+    subprocess.run(["nanoda_bin", str(config)], env=env, check=True)
+subprocess.run(["con-ron", "--verified", "--jobs=2", str(p)], env=env, check=True)
+subprocess.run(["lean4lean", "--import", str(p)], env=env, check=True)
+PY
+```
+
+### Earlier verification
 
 The original checks used the pinned Lean toolchain on Windows. The base library, semantic audit, NewBounds aggregate and Brief.Results were replayed together using `leanchecker --fresh`. The separate Review.Checks file was subsequently compiled with warnings treated as errors. The seven Beams modules were compiled with warnings treated as errors. All 20 axiom queries in `Beams.Results` and `Beams.Statement` report only `propext`, `Classical.choice` and `Quot.sound`. Running `leanchecker --fresh -v Beams.Results` replayed the new entry point and its imports from a fresh environment. The separate check `leanchecker -v Beams.Statement` replayed the physical statement over these imports. The new module `NewBounds.RoughRadial` compiled with warnings treated as errors and passed `leanchecker -v NewBounds.RoughRadial` over the previously replayed imports. Its four axiom queries report only the same three axioms. The source snapshot does not include build caches or third-party sources.

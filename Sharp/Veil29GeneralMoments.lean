@@ -59,7 +59,7 @@ theorem mean_gauss_coord_six_any {d : ℕ} (i : Fin d) :
   linarith
 
 theorem mean_gauss_scale_envelope_1d :
-    Mean volume (40 / 3 : ℝ)
+    Mean volume (423 / 32 : ℝ)
       (fun x : Space 1 => x 0 ^ 2 * envelope (x 0 ^ 2) * gauss (d := 1) 1 x) := by
   have h2raw := Landau.Velocity.mean_gauss_pair (d := 1) (0 : Fin 1) 0
     (by norm_num : (0:ℝ) < 1)
@@ -78,50 +78,50 @@ theorem mean_gauss_scale_envelope_1d :
   have h6 := mean_gauss_coord_six_any (d := 1) (0:Fin 1)
   have hpoly : ∀ x : Space 1,
       x 0 ^ 2 * envelope (x 0 ^ 2) =
-        (11 / 9 : ℝ)*x 0^6-(14/3:ℝ)*x 0^4+9*x 0^2 := by
+        (41 / 32 : ℝ)*x 0^6-(5:ℝ)*x 0^4+9*x 0^2 := by
     intro x
     unfold envelope
     ring
   have hfun : (fun x : Space 1 => x 0^2*envelope (x 0^2)*gauss (d := 1) 1 x) =
-      fun x => ((11/9:ℝ)*x 0^6-(14/3:ℝ)*x 0^4+9*x 0^2)*gauss (d := 1) 1 x := by
+      fun x => ((41 / 32:ℝ)*x 0^6-(5:ℝ)*x 0^4+9*x 0^2)*gauss (d := 1) 1 x := by
     funext x
     rw [hpoly]
   have hi : Integrable (fun x : Space 1 =>
-      ((11/9:ℝ)*x 0^6-(14/3:ℝ)*x 0^4+9*x 0^2)*gauss (d := 1) 1 x) := by
-    have h := ((h6.integrable.const_mul (11/9:ℝ)).sub
-      (h4.integrable.const_mul (14/3:ℝ))).add (h2.integrable.const_mul 9)
+      ((41 / 32:ℝ)*x 0^6-(5:ℝ)*x 0^4+9*x 0^2)*gauss (d := 1) 1 x) := by
+    have h := ((h6.integrable.const_mul (41 / 32:ℝ)).sub
+      (h4.integrable.const_mul (5:ℝ))).add (h2.integrable.const_mul 9)
     exact h.congr (ae_of_all _ fun x => by
-      change (11/9:ℝ)*(x 0^6*gauss (d := 1) 1 x)-
-        (14/3:ℝ)*(x 0^4*gauss (d := 1) 1 x)+9*(x 0^2*gauss (d := 1) 1 x)=_
+      change (41 / 32:ℝ)*(x 0^6*gauss (d := 1) 1 x)-
+        (5:ℝ)*(x 0^4*gauss (d := 1) 1 x)+9*(x 0^2*gauss (d := 1) 1 x)=_
       ring)
   have hval : (∫ x : Space 1,
-      ((11/9:ℝ)*x 0^6-(14/3:ℝ)*x 0^4+9*x 0^2)*gauss (d := 1) 1 x)=40/3 := by
+      ((41 / 32:ℝ)*x 0^6-(5:ℝ)*x 0^4+9*x 0^2)*gauss (d := 1) 1 x)=423 / 32 := by
     calc
-      _ = ∫ x : Space 1, (11/9:ℝ)*(x 0^6*gauss (d := 1) 1 x)-
-          (14/3:ℝ)*(x 0^4*gauss (d := 1) 1 x)+9*(x 0^2*gauss (d := 1) 1 x) := by
+      _ = ∫ x : Space 1, (41 / 32:ℝ)*(x 0^6*gauss (d := 1) 1 x)-
+          (5:ℝ)*(x 0^4*gauss (d := 1) 1 x)+9*(x 0^2*gauss (d := 1) 1 x) := by
             apply integral_congr_ae
             filter_upwards [] with x
             ring
-      _ = (11/9:ℝ)*(∫ x : Space 1, x 0^6*gauss (d := 1) 1 x)-
-          (14/3:ℝ)*(∫ x : Space 1, x 0^4*gauss (d := 1) 1 x)+
+      _ = (41 / 32:ℝ)*(∫ x : Space 1, x 0^6*gauss (d := 1) 1 x)-
+          (5:ℝ)*(∫ x : Space 1, x 0^4*gauss (d := 1) 1 x)+
           9*(∫ x : Space 1, x 0^2*gauss (d := 1) 1 x) := by
             rw [integral_add]
             · rw [integral_sub]
               · rw [integral_const_mul, integral_const_mul, integral_const_mul,
                   h6.value, h4.value, h2.value]
-              · exact h6.integrable.const_mul (11/9:ℝ)
-              · exact h4.integrable.const_mul (14/3:ℝ)
-            · exact ((h6.integrable.const_mul (11/9:ℝ)).sub
-                (h4.integrable.const_mul (14/3:ℝ)))
+              · exact h6.integrable.const_mul (41 / 32:ℝ)
+              · exact h4.integrable.const_mul (5:ℝ)
+            · exact ((h6.integrable.const_mul (41 / 32:ℝ)).sub
+                (h4.integrable.const_mul (5:ℝ)))
             · exact h2.integrable.const_mul 9
-      _ = 40/3 := by rw [h6.value,h4.value,h2.value]; norm_num
+      _ = 423 / 32 := by rw [h6.value,h4.value,h2.value]; norm_num
   have hi' : Integrable (fun x : Space 1 => x 0^2*envelope (x 0^2)*gauss (d := 1) 1 x) :=
     hi.congr (ae_of_all _ fun x => (congrFun hfun x).symm)
   refine ⟨hi', ?_⟩
   calc
     (∫ x : Space 1, x 0^2*envelope (x 0^2)*gauss (d := 1) 1 x) =
-      ∫ x : Space 1, ((11/9:ℝ)*x 0^6-(14/3:ℝ)*x 0^4+9*x 0^2)*gauss (d := 1) 1 x := by rw [hfun]
-    _ = 40/3 := hval
+      ∫ x : Space 1, ((41 / 32:ℝ)*x 0^6-(5:ℝ)*x 0^4+9*x 0^2)*gauss (d := 1) 1 x := by rw [hfun]
+    _ = 423 / 32 := hval
 
 end Veil29
 end

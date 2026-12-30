@@ -23,7 +23,7 @@ theorem measure_path_envelope_integrable
     Integrable (fun ω => p ω * (δ ω ^ 2 / c ^ 2 *
       ((x / w ω)^2 * envelope ((x / w ω)^2)))) μ := by
   let R : ℝ := x ^ 2 / c
-  let C : ℝ := P * (R * (18 + (22 / 9 : ℝ) * R ^ 2) / c ^ 2)
+  let C : ℝ := P * (R * (9 + (41 / 32 : ℝ) * R ^ 2) / c ^ 2)
   have hR0 : 0 ≤ R := by dsimp [R]; positivity
   have hwPos : ∀ ω, 0 < w ω := fun ω =>
     lt_of_lt_of_le (Real.sqrt_pos.mpr hc) (hw ω)
@@ -42,21 +42,18 @@ theorem measure_path_envelope_integrable
       rw [div_pow]
       exact div_le_div_of_nonneg_left (sq_nonneg x) hc (hwSq ω)
   have henvBound : ∀ y, 0 ≤ y → y ≤ R →
-      y * envelope y ≤ R * (18 + (22 / 9 : ℝ) * R ^ 2) := by
+      y * envelope y ≤ R * (9 + (41 / 32 : ℝ) * R ^ 2) := by
     intro y hy0 hyR
-    have henv : envelope y ≤ 18 + (22 / 9 : ℝ) * R ^ 2 := by
+    have henv : envelope y ≤ 9 + (41 / 32 : ℝ) * R ^ 2 := by
       unfold envelope
       have hySq : y ^ 2 ≤ R ^ 2 := by nlinarith
-      have h1 : (y - 1)^2 ≤ 2 * (y^2 + 1) := by nlinarith [sq_nonneg (y + 1)]
-      have h2 : (1 - y / 6)^2 ≤ 2 * (1 + y^2 / 36) := by
-        nlinarith [sq_nonneg (1 + y / 6)]
-      nlinarith [h1, h2, hySq]
+      nlinarith [hySq, sq_nonneg R]
     have henv0 : 0 ≤ envelope y := by
       unfold envelope
       positivity
     calc
       y * envelope y ≤ R * envelope y := mul_le_mul_of_nonneg_right hyR henv0
-      _ ≤ R * (18 + (22 / 9 : ℝ) * R ^ 2) := mul_le_mul_of_nonneg_left henv hR0
+      _ ≤ R * (9 + (41 / 32 : ℝ) * R ^ 2) := mul_le_mul_of_nonneg_left henv hR0
   have hEnvMeas : Measurable envelope := by
     have hcont : Continuous envelope := by unfold envelope; fun_prop
     exact hcont.measurable
@@ -81,16 +78,16 @@ theorem measure_path_envelope_integrable
       _ = p ω * (δ ω ^ 2 *
           ((x / w ω)^2 * envelope ((x / w ω)^2)) / c ^ 2) := by ring
       _ ≤ p ω * (δ ω ^ 2 *
-          (R * (18 + (22 / 9 : ℝ) * R ^ 2)) / c ^ 2) := by
+          (R * (9 + (41 / 32 : ℝ) * R ^ 2)) / c ^ 2) := by
         exact mul_le_mul_of_nonneg_left
           (div_le_div_of_nonneg_right
             (mul_le_mul_of_nonneg_left hEnv (sq_nonneg (δ ω))) (sq_nonneg c))
           (hp0 ω)
       _ ≤ P * (δ ω ^ 2 *
-          (R * (18 + (22 / 9 : ℝ) * R ^ 2)) / c ^ 2) := by
+          (R * (9 + (41 / 32 : ℝ) * R ^ 2)) / c ^ 2) := by
         apply mul_le_mul_of_nonneg_right (hpBound ω)
         positivity
-      _ = P * (R * (18 + (22 / 9 : ℝ) * R ^ 2) / c ^ 2) * δ ω ^ 2 := by ring
+      _ = P * (R * (9 + (41 / 32 : ℝ) * R ^ 2) / c ^ 2) * δ ω ^ 2 := by ring
   have hdomInt : Integrable (fun ω => C * δ ω ^ 2) μ := hδ2.const_mul C
   exact hdomInt.mono' hmeas.aestronglyMeasurable (ae_of_all _ hdom)
 

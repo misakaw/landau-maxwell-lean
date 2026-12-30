@@ -40,7 +40,7 @@ private theorem interval_unit_integral_sq_le_of_integrable (g : ℝ → ℝ)
   dsimp [m] at hvar
   linarith
 
-/-- The density-weighted endpoint score discrepancy has the `40/3` L²
+/-- The density-weighted endpoint score discrepancy has the `423/32` L²
 bound for every probability law on labels. -/
 theorem jointScale_root_score_endpoint_integral_bound
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -55,7 +55,7 @@ theorem jointScale_root_score_endpoint_integral_bound
       ∫ x : Space 1,
         jointScaleDensity μ σ τ 0 x *
           (jointScaleScore μ σ τ 0 x - jointScaleScore μ τ τ 0 x)^2 ∂volume ≤
-        ∫ ω, (τ ω - σ ω)^2 / c^2 * (40 / 3 : ℝ) ∂μ := by
+        ∫ ω, (τ ω - σ ω)^2 / c^2 * (423 / 32 : ℝ) ∂μ := by
   let ν : Measure ℝ := volume.restrict (Icc (0:ℝ) 1)
   let f : Space 1 × ℝ → ℝ := fun p =>
     jointScaleRootScorePath μ σ τ p.1 (jointScaleScore μ τ τ 0 p.1) p.2
@@ -275,7 +275,7 @@ theorem jointScale_root_score_endpoint_integral_bound
       integral_mono_ae hleft hprod.integral_prod_left hendpointWeighted
     _ = ∫ p : Space 1 × ℝ, g p ^ 2 ∂(volume.prod ν) :=
       (integral_prod _ hprod).symm
-    _ ≤ ∫ ω, (τ ω - σ ω)^2 / c^2 * (40 / 3 : ℝ) ∂μ := henergy
+    _ ≤ ∫ ω, (τ ω - σ ω)^2 / c^2 * (423 / 32 : ℝ) ∂μ := henergy
 
 end Veil29
 end

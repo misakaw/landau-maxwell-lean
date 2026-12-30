@@ -8,7 +8,8 @@ set_option autoImplicit false
 
 namespace Veil29
 
-def envelope (x : ℝ) : ℝ := (x - 1)^2 + 8 * (1 - x / 6)^2
+/-- This quadratic majorizes all four squared corner values on the unit square. -/
+def envelope (x : ℝ) : ℝ := (x - 1)^2 + (3 * x - 16)^2 / 32
 
 private theorem envelope_nonneg (x : ℝ) : 0 ≤ envelope x := by
   unfold envelope
@@ -19,14 +20,14 @@ private theorem endpoint_bounds (x : ℝ) (hx : 0 ≤ x) :
       4 ≤ envelope x := by
   unfold envelope
   constructor
-  · nlinarith [sq_nonneg (x - 1)]
+  · nlinarith [sq_nonneg x]
   constructor
-  · nlinarith [sq_nonneg (1 - x / 6)]
-  · nlinarith [sq_nonneg (x - 21 / 11)]
+  · nlinarith [sq_nonneg (3 * x - 16)]
+  · nlinarith [sq_nonneg (x - 80 / 41)]
 
 /-- A convex-combination bound for the two Gaussian scale score coefficients.
 The right side is the low-degree envelope whose standard-normal moment is
-`40/3`. -/
+`423/32`. -/
 theorem scale_score_bracket_sq_le (x a b : ℝ)
     (hx : 0 ≤ x) (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
     (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :

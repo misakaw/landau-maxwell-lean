@@ -12,7 +12,7 @@ namespace Veil29
 /-- Scale invariance of the Gaussian envelope integral. -/
 theorem scale_gauss_envelope_integral (w : ℝ) (hw : 0 < w) :
     ∫ x : Space 1, gauss (d := 1) (w^2) x *
-      ((x 0 / w)^2 * envelope ((x 0 / w)^2)) = 40 / 3 := by
+      ((x 0 / w)^2 * envelope ((x 0 / w)^2)) = 423 / 32 := by
   let F : Space 1 → ℝ := fun x => (x 0 / w)^2 * envelope ((x 0 / w)^2)
   rw [gaussian_substitution (sq_pos_of_pos hw) F]
   have hsqrt : Real.sqrt (w^2) = w := Real.sqrt_sq hw.le

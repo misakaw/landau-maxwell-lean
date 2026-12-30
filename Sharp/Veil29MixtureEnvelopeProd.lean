@@ -41,8 +41,8 @@ theorem scale_gauss_envelope_integrable (w : ℝ) (hw : 0 < w) :
     ring
   have hpoly : (fun x : Space 1 => gauss (d := 1) (w^2) x *
       ((x 0 / w)^2 * envelope ((x 0 / w)^2))) =
-      fun x => (11 / (9*w^6) : ℝ) * (x 0 ^ 6 * gauss (d := 1) (w^2) x) -
-        (14 / (3*w^4) : ℝ) * (x 0 ^ 4 * gauss (d := 1) (w^2) x) +
+      fun x => (41 / (32*w^6) : ℝ) * (x 0 ^ 6 * gauss (d := 1) (w^2) x) -
+        (5 / w^4 : ℝ) * (x 0 ^ 4 * gauss (d := 1) (w^2) x) +
         (9 / w^2 : ℝ) * (x 0 ^ 2 * gauss (d := 1) (w^2) x) := by
     funext x
     unfold envelope
@@ -50,8 +50,8 @@ theorem scale_gauss_envelope_integrable (w : ℝ) (hw : 0 < w) :
     ring
   rw [hpoly]
   have hsum : Integrable (fun x : Space 1 =>
-      (11 / (9*w^6) : ℝ) * (x 0 ^ 6 * gauss (d := 1) (w^2) x) -
-        (14 / (3*w^4) : ℝ) * (x 0 ^ 4 * gauss (d := 1) (w^2) x) +
+      (41 / (32*w^6) : ℝ) * (x 0 ^ 6 * gauss (d := 1) (w^2) x) -
+        (5 / w^4 : ℝ) * (x 0 ^ 4 * gauss (d := 1) (w^2) x) +
         (9 / w^2 : ℝ) * (x 0 ^ 2 * gauss (d := 1) (w^2) x)) := by
     exact ((h6.integrable.const_mul _).sub (h4.integrable.const_mul _)).add
       (h2.integrable.const_mul _)
@@ -106,7 +106,7 @@ theorem scaleMixtureEnvelope_integrable_prod {n : ℕ}
     funext x
     ring
   · have hconst : Integrable (fun _ : ℝ => ∑ i, weight i *
-        ((τ i - σ i)^2 / c^2) * (40 / 3 : ℝ))
+        ((τ i - σ i)^2 / c^2) * (423 / 32 : ℝ))
         (volume.restrict (Icc (0:ℝ) 1)) := integrable_const _
     refine hconst.congr ?_
     filter_upwards [ae_restrict_mem measurableSet_Icc] with q hq
@@ -119,9 +119,9 @@ theorem scaleMixtureEnvelope_integrable_prod {n : ℕ}
       filter_upwards with x
       rw [Real.norm_eq_abs, abs_of_nonneg (hnon x)]
     calc
-      (∑ i, weight i * ((τ i - σ i)^2 / c^2) * (40 / 3 : ℝ)) =
+      (∑ i, weight i * ((τ i - σ i)^2 / c^2) * (423 / 32 : ℝ)) =
           ∫ x : Space 1, scaleMixtureEnvelope weight σ τ c (x,q) := by
-        change (∑ i, weight i * ((τ i - σ i)^2 / c^2) * (40 / 3 : ℝ)) =
+        change (∑ i, weight i * ((τ i - σ i)^2 / c^2) * (423 / 32 : ℝ)) =
           ∫ x : Space 1, ∑ i, weight i * gauss (d := 1)
             (scalePath σ τ q i ^ 2) x * ((τ i - σ i)^2 / c^2 *
               ((x 0 / scalePath σ τ q i)^2 *

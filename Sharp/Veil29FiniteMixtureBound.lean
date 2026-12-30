@@ -10,13 +10,13 @@ set_option maxHeartbeats 2000000
 
 namespace Veil29
 
-theorem scaleMixture_score_energy_le
+theorem scaleMixture_score_energy_le_423
     {n : ℕ} (weight σ τ : Fin n → ℝ) (c : ℝ)
     (hw : ∀ i, 0 ≤ weight i) (hsum : ∑ i, weight i = 1)
     (hc : 0 < c) (hσ : ∀ i, Real.sqrt c ≤ σ i)
     (hτ : ∀ i, Real.sqrt c ≤ τ i) :
     ∫ x : Space 1, (scaleMixtureRootScorePath weight σ τ x 0)^2 ≤
-      (40 / 3 : ℝ) * ∑ i, weight i * ((τ i - σ i)^2 / c^2) := by
+      (423 / 32 : ℝ) * ∑ i, weight i * ((τ i - σ i)^2 / c^2) := by
   have hprod := scaleMixtureEnvelope_integrable_prod weight σ τ c hw hc hσ hτ
   have hR : Integrable (fun x : Space 1 =>
       ∫ q in (0:ℝ)..1, scaleMixtureEnvelope weight σ τ c (x,q)) volume := by
@@ -128,7 +128,7 @@ theorem scaleMixture_score_energy_le
         (integral_prod _ hprod).symm
   have htotal : (∫ x : Space 1,
       ∫ q in (0:ℝ)..1, scaleMixtureEnvelope weight σ τ c (x,q)) =
-      (40 / 3 : ℝ) * ∑ i, weight i * ((τ i - σ i)^2 / c^2) := by
+      (423 / 32 : ℝ) * ∑ i, weight i * ((τ i - σ i)^2 / c^2) := by
    calc
     _ = ∫ q, ∫ x : Space 1, scaleMixtureEnvelope weight σ τ c (x,q)
           ∂volume ∂(volume.restrict (Icc (0:ℝ) 1)) := by
@@ -137,7 +137,7 @@ theorem scaleMixture_score_energy_le
               ∂(volume.prod (volume.restrict (Icc (0:ℝ) 1))) := hprodEq
         _ = ∫ q, ∫ x : Space 1, scaleMixtureEnvelope weight σ τ c (x,q)
               ∂volume ∂(volume.restrict (Icc (0:ℝ) 1)) := integral_prod_symm _ hprod
-    _ = ∫ q, ∑ i, weight i * ((τ i - σ i)^2 / c^2) * (40 / 3 : ℝ)
+    _ = ∫ q, ∑ i, weight i * ((τ i - σ i)^2 / c^2) * (423 / 32 : ℝ)
           ∂(volume.restrict (Icc (0:ℝ) 1)) := by
       apply integral_congr_ae
       filter_upwards [ae_restrict_mem measurableSet_Icc] with q hq
@@ -165,20 +165,34 @@ theorem scaleMixture_score_energy_le
         convert hbase.const_mul (weight i * ((τ i - σ i)^2 / c^2)) using 1
         funext x
         ring
-    _ = (40 / 3 : ℝ) * ∑ i, weight i * ((τ i - σ i)^2 / c^2) := by
+    _ = (423 / 32 : ℝ) * ∑ i, weight i * ((τ i - σ i)^2 / c^2) := by
       rw [integral_Icc_eq_integral_Ioc,
         ← intervalIntegral.integral_of_le (by norm_num : (0:ℝ) ≤ 1)]
       simp
       calc
-        ∑ i, weight i * ((τ i - σ i)^2 / c^2) * (40 / 3 : ℝ) =
-            ∑ i, (40 / 3 : ℝ) * (weight i * ((τ i - σ i)^2 / c^2)) := by
+        ∑ i, weight i * ((τ i - σ i)^2 / c^2) * (423 / 32 : ℝ) =
+            ∑ i, (423 / 32 : ℝ) * (weight i * ((τ i - σ i)^2 / c^2)) := by
           apply Finset.sum_congr rfl
           intro i hi
           ring
-        _ = (40 / 3 : ℝ) * ∑ i, weight i * ((τ i - σ i)^2 / c^2) := by
+        _ = (423 / 32 : ℝ) * ∑ i, weight i * ((τ i - σ i)^2 / c^2) := by
           rw [← Finset.mul_sum]
   exact hmono.trans (le_of_eq htotal)
 
+/-- The earlier finite-mixture estimate, with its original statement. -/
+theorem scaleMixture_score_energy_le
+    {n : ℕ} (weight σ τ : Fin n → ℝ) (c : ℝ)
+    (hw : ∀ i, 0 ≤ weight i) (hsum : ∑ i, weight i = 1)
+    (hc : 0 < c) (hσ : ∀ i, Real.sqrt c ≤ σ i)
+    (hτ : ∀ i, Real.sqrt c ≤ τ i) :
+    ∫ x : Space 1, (scaleMixtureRootScorePath weight σ τ x 0)^2 ≤
+      (40 / 3 : ℝ) * ∑ i, weight i * ((τ i - σ i)^2 / c^2) := by
+  refine (scaleMixture_score_energy_le_423 weight σ τ c hw hsum hc hσ hτ).trans ?_
+  exact mul_le_mul_of_nonneg_right (by norm_num : (423 / 32 : ℝ) ≤ 40 / 3)
+    (Finset.sum_nonneg fun i _ => mul_nonneg (hw i)
+      (div_nonneg (sq_nonneg _) (sq_nonneg _)))
+
+#print axioms scaleMixture_score_energy_le_423
 #print axioms scaleMixture_score_energy_le
 
 end Veil29

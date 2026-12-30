@@ -11,7 +11,7 @@ set_option maxHeartbeats 2000000
 namespace Veil29
 
 /-- A jointly measurable family of root-score derivatives, dominated pointwise
-by the posterior envelope, has the sharp integrated `40/3` cost. -/
+by the posterior envelope, has the integrated `423/32` cost. -/
 theorem jointScale_root_derivative_integral_bound_time
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     [IsProbabilityMeasure μ] (σ τ δ : Ω → ℝ) (c : ℝ)
@@ -27,7 +27,7 @@ theorem jointScale_root_derivative_integral_bound_time
             envelope ((x 0 / jointScalePath σ τ q ω)^2))) ∂μ) :
     ∫ p : Space 1 × ℝ, g p ^ 2
         ∂(volume.prod (volume.restrict (Icc (0:ℝ) 1))) ≤
-      ∫ ω, δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ) ∂μ := by
+      ∫ ω, δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ) ∂μ := by
   let ν : Measure ℝ := volume.restrict (Icc (0:ℝ) 1)
   let E : (Space 1 × ℝ) × Ω → ℝ := fun p =>
     jointScalePathEnvelope σ τ δ c (p.1.1,(p.1.2,p.2))
@@ -69,7 +69,7 @@ theorem jointScale_root_derivative_integral_bound_time
       rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (g (x,q)))]
       simpa [E, jointScalePathEnvelope, jointScaleComponent] using h
   have hcalc : ∫ p : Space 1 × ℝ, g p ^ 2 ∂(volume.prod ν) ≤
-      ∫ _q in (0:ℝ)..1, ∫ ω, δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ) ∂μ := by
+      ∫ _q in (0:ℝ)..1, ∫ ω, δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ) ∂μ := by
     calc
       _ ≤ ∫ p : Space 1 × ℝ, ∫ ω, E (p,ω) ∂μ
             ∂(volume.prod ν) :=
@@ -79,7 +79,7 @@ theorem jointScale_root_derivative_integral_bound_time
           exact hpoint x q hp.2)
       _ = ∫ z : (Space 1 × ℝ) × Ω, E z ∂((volume.prod ν).prod μ) :=
         (integral_prod E hE).symm
-      _ = ∫ _q in (0:ℝ)..1, ∫ ω, δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ) ∂μ := by
+      _ = ∫ _q in (0:ℝ)..1, ∫ ω, δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ) ∂μ := by
         have hmap : Measure.map
             (MeasurableEquiv.prodAssoc : ((Space 1 × ℝ) × Ω) ≃ᵐ Space 1 × (ℝ × Ω))
             ((volume.prod ν).prod μ) = volume.prod (ν.prod μ) := by
@@ -104,9 +104,9 @@ theorem jointScale_root_derivative_integral_bound_time
             σ τ δ c hc hσ hτ hσm hτm hδm hδ2
   calc
     _ ≤ ∫ _q in (0:ℝ)..1,
-        ∫ ω, δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ) ∂μ := by
+        ∫ ω, δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ) ∂μ := by
       simpa only [ν] using hcalc
-    _ = ∫ ω, δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ) ∂μ := by
+    _ = ∫ ω, δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ) ∂μ := by
       rw [intervalIntegral.integral_const]
       norm_num
 

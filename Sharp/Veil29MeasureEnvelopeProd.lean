@@ -73,19 +73,19 @@ theorem jointScale_path_envelope_integrable_prod
         ring
       rw [heq]
       exact hbase.const_mul _
-    · have houterMeas : Measurable (fun y : ℝ × Ω => δ y.2 ^ 2 / c ^ 2 * (40 / 3 : ℝ)) := by
+    · have houterMeas : Measurable (fun y : ℝ × Ω => δ y.2 ^ 2 / c ^ 2 * (423 / 32 : ℝ)) := by
         fun_prop
-      have houter : Integrable (fun y : ℝ × Ω => δ y.2 ^ 2 / c ^ 2 * (40 / 3 : ℝ))
+      have houter : Integrable (fun y : ℝ × Ω => δ y.2 ^ 2 / c ^ 2 * (423 / 32 : ℝ))
           (ν.prod μ) := by
-        have hω : Integrable (fun ω => δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ)) μ := by
-          have hb := hδ2.const_mul ((c⁻¹)^2 * (40 / 3 : ℝ))
+        have hω : Integrable (fun ω => δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ)) μ := by
+          have hb := hδ2.const_mul ((c⁻¹)^2 * (423 / 32 : ℝ))
           apply hb.congr
           filter_upwards [] with ω
           field_simp [hc.ne']
-        have hval : ∫ ω, δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ) ∂μ =
-            ((c⁻¹)^2 * (40 / 3 : ℝ)) * ∫ ω, δ ω ^ 2 ∂μ := by
+        have hval : ∫ ω, δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ) ∂μ =
+            ((c⁻¹)^2 * (423 / 32 : ℝ)) * ∫ ω, δ ω ^ 2 ∂μ := by
           calc
-            _ = ∫ ω, ((c⁻¹)^2 * (40 / 3 : ℝ)) * δ ω ^ 2 ∂μ := by
+            _ = ∫ ω, ((c⁻¹)^2 * (423 / 32 : ℝ)) * δ ω ^ 2 ∂μ := by
               apply integral_congr_ae
               filter_upwards [] with ω
               field_simp [hc.ne']
@@ -93,7 +93,7 @@ theorem jointScale_path_envelope_integrable_prod
         apply (integrable_prod_iff houterMeas.aestronglyMeasurable).mpr
         refine ⟨ae_of_all _ (fun _ => hω), ?_⟩
         have hconst : Integrable (fun _ : ℝ =>
-            ((c⁻¹)^2 * (40 / 3 : ℝ)) * ∫ ω, δ ω ^ 2 ∂μ) ν := integrable_const _
+            ((c⁻¹)^2 * (423 / 32 : ℝ)) * ∫ ω, δ ω ^ 2 ∂μ) ν := integrable_const _
         exact hconst.congr (ae_of_all _ fun q => by simp [hval])
       have hI : Integrable (fun y : ℝ × Ω => ∫ x : Space 1, ‖F (x,y)‖)
           (ν.prod μ) := by
@@ -127,14 +127,14 @@ theorem jointScale_path_envelope_integral_prod
     (hδm : Measurable δ) (hδ2 : Integrable (fun ω => δ ω ^ 2) μ) :
     ∫ p : Space 1 × (ℝ × Ω), jointScalePathEnvelope σ τ δ c p
         ∂(volume.prod ((volume.restrict (Icc (0:ℝ) 1)).prod μ)) =
-      ∫ _q in (0:ℝ)..1, ∫ ω, δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ) ∂μ := by
+      ∫ _q in (0:ℝ)..1, ∫ ω, δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ) ∂μ := by
   let ν : Measure ℝ := volume.restrict (Icc (0:ℝ) 1)
   let F : Space 1 × (ℝ × Ω) → ℝ := jointScalePathEnvelope σ τ δ c
   have hprod : Integrable F (volume.prod (ν.prod μ)) := by
     simpa [F, ν] using jointScale_path_envelope_integrable_prod
       σ τ δ c hc hσ hτ hσm hτm hδm hδ2
   have hsection : ∀ᵐ y ∂(ν.prod μ),
-      ∫ x : Space 1, F (x,y) = δ y.2 ^ 2 / c ^ 2 * (40 / 3 : ℝ) := by
+      ∫ x : Space 1, F (x,y) = δ y.2 ^ 2 / c ^ 2 * (423 / 32 : ℝ) := by
     have hsupp : ∀ᵐ y ∂(ν.prod μ), y.1 ∈ Icc (0:ℝ) 1 := by
       have hset : ∀ᵐ y ∂(ν.prod μ), y ∈ (Icc (0:ℝ) 1) ×ˢ Set.univ := by
         apply (Measure.ae_prod_mem_iff_ae_ae_mem
@@ -158,37 +158,37 @@ theorem jointScale_path_envelope_integral_prod
       unfold F jointScalePathEnvelope
       ring
     rw [hfun, integral_const_mul, hval]
-  have hG : Integrable (fun y : ℝ × Ω => δ y.2 ^ 2 / c ^ 2 * (40 / 3 : ℝ))
+  have hG : Integrable (fun y : ℝ × Ω => δ y.2 ^ 2 / c ^ 2 * (423 / 32 : ℝ))
       (ν.prod μ) := by
-    have hω : Integrable (fun ω => δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ)) μ := by
-      have hb := hδ2.const_mul ((c⁻¹)^2 * (40 / 3 : ℝ))
+    have hω : Integrable (fun ω => δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ)) μ := by
+      have hb := hδ2.const_mul ((c⁻¹)^2 * (423 / 32 : ℝ))
       apply hb.congr
       filter_upwards [] with ω
       field_simp [hc.ne']
-    have hval : ∫ ω, δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ) ∂μ =
-        ((c⁻¹)^2 * (40 / 3 : ℝ)) * ∫ ω, δ ω ^ 2 ∂μ := by
+    have hval : ∫ ω, δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ) ∂μ =
+        ((c⁻¹)^2 * (423 / 32 : ℝ)) * ∫ ω, δ ω ^ 2 ∂μ := by
       calc
-        _ = ∫ ω, ((c⁻¹)^2 * (40 / 3 : ℝ)) * δ ω ^ 2 ∂μ := by
+        _ = ∫ ω, ((c⁻¹)^2 * (423 / 32 : ℝ)) * δ ω ^ 2 ∂μ := by
           apply integral_congr_ae
           filter_upwards [] with ω
           field_simp [hc.ne']
         _ = _ := integral_const_mul _ _
-    have hm : Measurable (fun y : ℝ × Ω => δ y.2 ^ 2 / c ^ 2 * (40 / 3 : ℝ)) := by
+    have hm : Measurable (fun y : ℝ × Ω => δ y.2 ^ 2 / c ^ 2 * (423 / 32 : ℝ)) := by
       fun_prop
     apply (integrable_prod_iff hm.aestronglyMeasurable).mpr
     refine ⟨ae_of_all _ (fun _ => hω), ?_⟩
     have hconst : Integrable (fun _ : ℝ =>
-        ((c⁻¹)^2 * (40 / 3 : ℝ)) * ∫ ω, δ ω ^ 2 ∂μ) ν := integrable_const _
+        ((c⁻¹)^2 * (423 / 32 : ℝ)) * ∫ ω, δ ω ^ 2 ∂μ) ν := integrable_const _
     exact hconst.congr (ae_of_all _ fun q => by simp [hval])
   calc
     _ = ∫ y, ∫ x : Space 1, F (x,y) ∂volume ∂(ν.prod μ) :=
       integral_prod_symm _ hprod
-    _ = ∫ y, δ y.2 ^ 2 / c ^ 2 * (40 / 3 : ℝ) ∂(ν.prod μ) := by
+    _ = ∫ y, δ y.2 ^ 2 / c ^ 2 * (423 / 32 : ℝ) ∂(ν.prod μ) := by
       apply integral_congr_ae
       exact hsection
-    _ = ∫ q, ∫ ω, δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ) ∂μ ∂ν :=
+    _ = ∫ q, ∫ ω, δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ) ∂μ ∂ν :=
       integral_prod _ hG
-    _ = ∫ _q in (0:ℝ)..1, ∫ ω, δ ω ^ 2 / c ^ 2 * (40 / 3 : ℝ) ∂μ := by
+    _ = ∫ _q in (0:ℝ)..1, ∫ ω, δ ω ^ 2 / c ^ 2 * (423 / 32 : ℝ) ∂μ := by
       simp only [ν]
       rw [integral_Icc_eq_integral_Ioc,
         ← intervalIntegral.integral_of_le (by norm_num : (0:ℝ) ≤ 1)]
