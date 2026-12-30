@@ -7,6 +7,8 @@ This repository records an AI-assisted formalization for the spatially homogeneo
 ## Proof entry points
 
 - [Sharp all-time constant in all dimensions](Sharp/Optimal30Exact.lean), [expanded statement](Sharp/Optimal30Audit.lean) and [initial densities](Sharp/Optimal30Evolution.lean)
+- [Classical PDE trajectories](Review/DirectPath.lean) and [the sharp value for the two-particle integral](Review/DirectValue.lean)
+- [Continuous version of the Brownian bridge conditional law](Review/BridgeVersion.lean)
 - [Weak solutions and the closed functional](Lean/Landau/PaperStatement.lean)
 - [No waiting time, optimal multiplier, and well-posedness](Lean/Landau/Paper.lean)
 - [Comparison with the normalized question](SemanticAudit/Verified.lean)
@@ -50,6 +52,16 @@ Optimality is uniform over the stated variables. The separate [comparison retain
 The proof joins the [planar result](Sharp/Planar28Exact.lean), the [three-dimensional result](Sharp/Spatial29Exact.lean) and the [proof for every higher dimension](Sharp/Finish30Positive.lean). The [two-beam lower bound](Beams/Results.lean) gives sharpness. The [short-time limit](Sharp/SharpStatement28.lean) also identifies when the constant can be approached. A [summary of the last estimates](#the-positive-width-bound-and-the-all-time-equality) explains how the higher-dimensional proof closes.
 
 The exponential comparison from time zero answers the question in [Jiang, Qiu, Hao and Liu, §8](https://arxiv.org/html/2611.40863v1#S8). The value of $C_d^*$ is a further optimization problem. See [the weak equation and closed production](Lean/Landau/PaperStatement.lean) and [the comparison of formulations](SemanticAudit/Verified.lean).
+
+### Direct check on classical trajectories
+
+The [pointwise equation](SemanticAudit/Literal.lean) uses the divergence of the original two-particle flux. In [DirectCheck.correspondence](Review/DirectPath.lean), every admissible density of positive mass admits a classical solution for all positive times, with the prescribed initial trace. It is pointwise unique at positive times in `Article.TabaryCauchy`, which includes a locally bounded second moment, the initial trace against compactly supported continuous tests and an integrable collision flux. The proof constructs this representative from the weak solution without adding these regularity requirements to the initial density. Every weak solution with that input agrees with it almost everywhere in velocity at each nonnegative time. No choice of principal axes is imposed on the initial covariance.
+
+[DirectCheck.history_iff](Review/DirectValue.lean) identifies the entire positive-time production history for each positive-mass input, using the log-product integral for the classical solution. [DirectCheck.range_eq](Review/DirectValue.lean) gives equality of the sets of attainable values at each positive time in the smooth normalized class. At positive times, `exists_path` also verifies finiteness before any conversion from extended nonnegative reals to reals. The same file proves the all-time value `d+1` in this formulation (`exact_value`), the optimal bound on every open initial interval (`sharp_iff`) and the arbitrary-mass estimate (`physical`).
+
+### The continuous version of the Brownian bridge law
+
+[BridgeVersion](Review/BridgeVersion.lean) identifies a Markov kernel by disintegrating the [joint law](Sharp/PathDensity.lean) of the scaled Brownian endpoint and the [scalar signal](Sharp/PathSpectrum.lean) (`path_iff`) and, for $q>0$ and a nonnegative tangent parameter, the normalized tangent law (`tangent_iff`). Among weakly continuous versions this kernel is unique at every endpoint. It equals the pinned mixture there, and depends jointly and weakly continuously on the endpoint, shift and additional variance, including variance zero. For each fixed shift and variance, an arbitrary regular conditional distribution still agrees with this kernel almost everywhere in the endpoint. The exceptional set may depend on the two parameters. The [original identification](Sharp/Tangent30Bridge.lean) and the [Brownian realization](Sharp/TangentSpectral28.lean) give the underlying laws.
 
 ### Proof development
 
@@ -2208,12 +2220,12 @@ The argument uses the derivative formula, coordinate-plane estimates and regular
 
 ## Snapshot integrity
 
-[SHA256SUMS](SHA256SUMS) covers 3497 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
+[SHA256SUMS](SHA256SUMS) covers 3500 Lean files, two Lean audit templates and three build inputs. The lockfile pins nine dependencies, including Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Documentation and Git settings are outside the manifest. Each entry has the SHA-256 of the exact file bytes, two spaces, its repository-relative path and LF. Entries are sorted by path using ASCII order.
 
 | Digest | SHA-256 |
 |---|---|
-| SHA256SUMS itself | `ffded581c3cb697cce37101f3a7f080f2baa381fdde01766270528d2b560359a` |
-| Lines of SHA256SUMS ending in `.lean`, including LF | `aea9730c8e80ebe8e1975c3117206732a52b1562191042987de801c5457dfcce` |
+| SHA256SUMS itself | `97adbb3c162c61c398aadf0d93a54f6d1e115c07d116ac89334202e74e819a9b` |
+| Lines of SHA256SUMS ending in `.lean`, including LF | `5b3e821abdd1b6163ac7e1c698577b19dbbbf448de8939ca7ef4121e001cbae1` |
 
 From the repository root on a system with GNU coreutils, Lean 4.37.0 via elan, and Python 3.10 or newer, run the following commands. The first three verify the snapshot. Lake downloads the pinned dependencies if needed.
 
@@ -2228,7 +2240,7 @@ lake --wfail build Landau
 
 ## Extension checks
 
-From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 3156 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
+From the same `Lean` directory, this optional Bash block builds the extension modules in dependency order and checks the proof entry points. It then runs the semantic audit and replays the base library, all 3159 extension modules and their dependencies in a fresh kernel environment. It uses a temporary directory and keeps all project sources unchanged. The two optional exporter programs that import `LeanExport.Basic` are outside the proof dependency graph.
 
 ```bash
 lake env python3 - <<'PY'
@@ -2243,7 +2255,7 @@ for group in ("SemanticAudit", "NewBounds", "Brief", "Review", "Beams", "Sharp")
         if path.name in {"ExportAll.lean", "Audit.lean"}:
             continue
         files[".".join(path.relative_to(root).with_suffix("").parts)] = path
-assert len(files) == 3156
+assert len(files) == 3159
 deps = {name: set(re.findall(r"^(?:public )?import ([\w.]+)", p.read_text(encoding="utf-8"), re.M)) & files.keys()
         for name, p in files.items()}
 
@@ -2273,5 +2285,9 @@ with TemporaryDirectory() as tmp:
     subprocess.run(["leanchecker", "--fresh", "-v", "Replay"], env=env, check=True)
 PY
 ```
+
+For this snapshot, all 3,495 project modules were rebuilt from source with the pinned third-party dependencies precompiled. The five audit and export programs were also typechecked. A single `leanchecker --fresh` replay covered the full project.
+
+A separate check followed types and proof bodies from 44 entry points, including `Landau.Paper.no_wait`, `Landau.Sharp.Optimal.exact_value`, `DirectCheck.history_iff`, `DirectCheck.exact_value` and `Landau.Sharp.BridgeSpectrum.tangent_iff`. The proof export contained 108,248 constants including complete inductive groups, with only `propext`, `Classical.choice` and `Quot.sound` as axioms. Nanoda and Lean4Lean both checked the export. The cached and rebuilt exports for this selection were byte-for-byte identical.
 
 The original checks used the pinned Lean toolchain on Windows. The base library, semantic audit, NewBounds aggregate and Brief.Results were replayed together using `leanchecker --fresh`. The separate Review.Checks file was subsequently compiled with warnings treated as errors. The seven Beams modules were compiled with warnings treated as errors. All 20 axiom queries in `Beams.Results` and `Beams.Statement` report only `propext`, `Classical.choice` and `Quot.sound`. Running `leanchecker --fresh -v Beams.Results` replayed the new entry point and its imports from a fresh environment. The separate check `leanchecker -v Beams.Statement` replayed the physical statement over these imports. The new module `NewBounds.RoughRadial` compiled with warnings treated as errors and passed `leanchecker -v NewBounds.RoughRadial` over the previously replayed imports. Its four axiom queries report only the same three axioms. The source snapshot does not include build caches or third-party sources.
